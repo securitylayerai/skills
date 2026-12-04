@@ -47,7 +47,7 @@ in docs. Check every `ENV[`/`process.env` conditional around security code for w
 sets it.
 **Check:** grep for env-gated security code, then read each environment's deployed
 config; every gate is explicitly set where the code runs.
-**Found:**
+**Found:** powr engagement 2026-12-04 (F-021 rack-attack rules off in prod only; F-022 Wix webhook signature/brand-check/consent flags set nowhere in-repo).
 
 ### A client IP taken from the first `X-Forwarded-For` entry
 **Rule:** rate limits, bans, and allowlists key on the IP derived from the trusted
@@ -120,7 +120,7 @@ params are scoped to the signed-in caller.
 **Rule:** the server computes every price, total, discount, and tax from its own
 data; a client value is at most checked against it.
 **Check:** the same request with a lower price is refused or charged the real price.
-**Found:**
+**Found:** powr engagement 2026-12-04 (F-008/F-009/F-010) — Stripe charge amount, circular backend math for non-form apps, subscription create paths; a checkout tab even skipped the check.
 
 ### A webhook that doesn't verify the sender
 **Rule:** every webhook verifies the provider's signature over the **raw body** before
@@ -169,7 +169,7 @@ Never a 2xx, an outer order status, or what the browser reports. No payment meth
 is exempt.
 **Check:** a sandbox decline that still answers 2xx on the outer object leaves the
 payment unpaid and no fulfillment runs.
-**Found:**
+**Found:** powr engagement 2026-12-04 (F-011 PayPal-standard buyer POST, F-012 Braintree presence, F-030 smart-buttons ACK + Appointments browser-confirm) — fixes were per-flow; these flows never got them.
 
 ### A check that a token is present, without verifying it
 **Rule:** where a route requires a bearer token, identity comes from that token:
