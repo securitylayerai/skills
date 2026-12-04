@@ -199,4 +199,52 @@ prior way in is cut first (password reset, sessions, API tokens, app grants)
 before the new owner is signed in.
 **Check:** pre-register an address on a legacy form; sign in via a magic link
 elsewhere; the pre-registrant's session and password no longer work.
-**Found:**
+**Found:** powr engagement 2026-12-04 (F-015) — the lock-out fix existed for one
+handoff door; legacy Google sign-in and platform verification emails never got it.
+
+---
+
+### `eval` on content stored as data
+**Rule:** tenant-stored strings (campaign fields, tags, action strings) never
+reach `eval`/`system`/string-built Ruby; compute with coercion
+(`value.to_i.days`) or dispatch on fixed symbols.
+**Check:** grep `eval(` over stored-content paths; a campaign field containing
+Ruby runs no code.
+**Found:** powr engagement 2026-12-04 (F-001, F-002) — campaign `delayCount`
+eval'd in cron; `PendingEvent.action` eval'd via emailed links.
+
+### A provider secret posted to a caller-named URL
+**Rule:** an OAuth/callback flow never takes the token-exchange URL from the
+request — the provider's endpoint is fixed or derived from signed state.
+**Check:** the callback with an attacker-host URL completes without the secret
+leaving for that host.
+**Found:** powr engagement 2026-12-04 (F-004 ePages, F-024 Weebly) — client
+secrets POSTed to `params[:access_token_url]`/`params[:callback_url]`.
+
+### An OAuth callback that signs in an id from the URL
+**Rule:** an OAuth/callback flow resolves the account from the verified provider
+identity (token exchange), never a `user_id`/email request param.
+**Check:** the flow with another user's `user_id` appended signs in the
+attacker's own account.
+**Found:** powr engagement 2026-12-04 (F-005 BigCartel) — with a provider
+overwrite before the gate so any victim id worked.
+
+### Identity resolved from a request header
+**Rule:** a sign-in never resolves its account from `Referer`/`Origin` or any
+caller-controlled header.
+**Check:** the route with a foreign store's `Referer` refuses to sign in.
+**Found:** powr engagement 2026-12-04 (F-006 Nuvemshop `manage`).
+
+### Notes/labels stored as HTML and rendered raw
+**Rule:** merchant/consumer-supplied text stored for staff or merchant views is
+data — the view escapes it and constructs any links itself; `html_safe` on
+stored content is a stored-XSS in the reader's session.
+**Check:** a label/note containing an `<img onerror>` renders as inert text.
+**Found:** powr engagement 2026-12-04 (F-016 dephish labels on the staff page;
+F-034 family on merchant-facing surfaces).
+
+### An auth filter defined with an empty body
+**Rule:** a controller's guard methods have the guard's body — an empty
+`def requires_valid_user` silently unguards every action relying on it.
+**Check:** each action hit signed-out is refused; grep for empty guard defs.
+**Found:** powr engagement 2026-12-04 (F-026 affiliate_infos).
