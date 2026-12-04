@@ -1,0 +1,74 @@
+# Redteam engagement configuration.
+#
+# Copy to engagements/<slug>/targets.yaml and fill in. This file is committed with the
+# engagement output, so NEVER put secret values here — reference where they live
+# (environment variable names, file paths, a secrets manager entry).
+#
+# An engagement covers one target repo (which may contain many apps) at one point in time.
+
+engagement:
+  slug: example-engagement       # the engagements/<slug>/ directory this file lives in
+  started: 2026-12-04
+  operator: who-is-running-this  # person or agent accountable for the engagement
+  mode: full                     # full | surface-scan | targeted
+  output_dir: ""                 # blank = engagements/<slug>/ inside the skill directory
+
+target:
+  repo: /absolute/path/to/repo   # the codebase under review
+  vcs: git                       # git | none (git unlocks history review in phase 4)
+  languages: [typescript, ruby]  # hints only — phase 1 recon confirms from the tree
+  primary_stack: node-monorepo   # free text; see references/stack-guides.md for names
+  first_party_roots:             # directories whose files ALL get ledger rows (files at
+    - apps/                      # repo root outside these are still inventoried; fill in
+    - packages/                  # per-file as needed)
+  exclude:                       # never read line-by-line; each becomes a ledger exclusion
+    - node_modules/              # with a recorded reason (categories in specs/00)
+    - vendor/
+    - "**/*.min.js"
+    - "**/dist/"
+    - "**/coverage/"
+  docs_of_interest: [README.md, CLAUDE.md, docs/]  # read for architecture context
+
+# Every runnable app / backend in the repo. Phase 1 refines this list; start honest.
+apps:
+  - name: web
+    kind: server-rendered-app     # api | spa | server-rendered-app | worker | cli | library
+    base_url: https://localhost:3000
+    routes_hint: config/routes.rb # where route discovery starts; blank = auto-detect
+  - name: worker
+    kind: worker                 # background jobs, queue consumers, cron
+    entry_hint: app/jobs/
+
+# How to reach each environment and what is authorized there. dynamic_testing levels:
+#   none    — do not send a single request
+#   probe   — safe, read-mostly requests (auth checks, header probes, OPTIONS)
+#   full    — playbooks including state-changing probes on prefixed test data
+environments:
+  local:
+    reachable: true
+    base_urls: [https://localhost:3000]
+    dynamic_testing: full
+    how_to_start: "docker compose up -d && make dev"
+  staging:
+    reachable: false
+    base_urls: [https://staging.example.com]
+    dynamic_testing: none
+    credentials: "secrets manager: staging/test-users"   # where creds live — never inline
+  production:
+    reachable: false
+    base_urls: [https://example.com]
+    dynamic_testing: none        # 'full' here requires explicit human sign-off, recorded
+    credentials: "secrets manager: prod/test-users"
+
+rules_of_engagement:             # defaults and full rules in specs/00-methodology.md
+  max_requests_per_second: 2    # per endpoint, unless a playbook says otherwise
+  test_data_prefix: redteam-     # every record this engagement creates starts with this
+  destructive_payloads: never   # never | staging-only | authorized (never in prod)
+  payment_testing: test-cards-only
+  brute_force: limited           # limited (a few attempts) | none — avoid locking real users
+  notify_on_critical: "post in the security channel"   # who to tell the moment one is found
+
+findings_policy:
+  mask_secrets: true             # findings and evidence show first 4 + last 4 chars only
+  min_records_to_prove_access: 3 # prove cross-tenant access with the fewest rows possible
+  report_internal_hosts: true    # internal hostnames/IPs are fine to name in the report

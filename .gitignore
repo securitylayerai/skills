@@ -1,0 +1,9 @@
+# Engagement output: targets.yaml names local paths, evidence may hold masked
+# secrets, ledgers hold work-in-progress. Keep the skill committed; keep the
+# engagements out (an org may choose to track them elsewhere).
+engagements/
+
+# Tooling noise
+tool-output/
+.DS_Store
+*.log
