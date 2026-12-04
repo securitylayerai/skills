@@ -1,0 +1,93 @@
+---
+name: redteam-phase-6-remediation
+description: Phase 6 of a redteam engagement — an engineering agent resolves findings from the findings index. Each finding file is a self-contained work order (reproduce, implement the suggested solution, verify with the acceptance test, update status). Load when asked to fix, resolve, or remediate security findings from an engagement.
+---
+
+# Phase 6 — Remediation (engineering agent)
+
+**Input:** `engagements/<slug>/findings/` (INDEX.md + finding files) · **Output:**
+fixed code, regression checks, updated findings and index · **You are:** the
+engineering agent resolving findings.
+
+Each finding file is written to be sufficient on its own: impact, the exact flaw
+with its code path, steps to reproduce, a suggested solution, and an acceptance
+test. Work the file, not a conversation with whoever found it.
+
+## Pickup order
+
+From `findings/INDEX.md`'s **remediation queue**: severity first, then `Blocks:`
+dependencies, then exploit ease. Consult the **shape rollup** before fanning out —
+when several findings share a root cause, one fix (helper, base class, shared
+guard) resolves them together; fix the shape, update every finding file it
+resolves.
+
+One finding at a time. Verified before the next.
+
+## Per-finding loop
+
+1. **Read the finding file fully.** If something needed to act is genuinely
+   missing (no reproduction, no location, ambiguous fix), fix the finding file
+   first — a work order that can't be executed is a bug in the report; record it.
+
+2. **Reproduce before fixing.**
+   - Dynamic findings: run the reproduction steps against the same environment the
+     finder used (or record why static verification is used instead — e.g., the
+     environment is gone).
+   - Static (Likely) findings: walk the code path and confirm the trace as
+     written.
+   You must see the flaw before you fix it. A fix for a flaw you never observed
+   is a guess.
+
+3. **Implement the suggested solution** — or a better one, recording the
+   deviation and why in the finding file's Resolution note. Follow the target
+   repo's own conventions (its patterns, its test framework, its review rules);
+   this phase is normal development inside the target, just driven by a work
+   order.
+
+4. **Verify with the acceptance test.** Re-run the reproduction steps: the proof
+   observation must flip to the fixed behavior. Where the repo takes tests, add
+   the regression check the finding names — asserting the defense (the attack is
+   refused), never the implementation. Run the repo's suite for what you touched.
+
+5. **Update the finding file**: status → `verified`, append `## Resolution`
+   (date, what changed, deviations). Update the INDEX row. Never delete evidence.
+
+6. **Known trap.** The shape's entry in `references/known-traps.md` (in the skill
+   repo) must exist and match the fix — it lands in the same PR as the fix. This
+   is what stops the shape from being rebuilt.
+
+7. **Re-check related findings** the verification section names — fixes interact,
+   and one finding's fix can break another's defense.
+
+## Rules
+
+- **Don't widen scope.** Fix the named flaw; adjacent improvements are separate
+  PRs. A shared shape across findings is one fix and one PR, updating every
+  finding file it resolves.
+- **Don't weaken other defenses** to make an acceptance test pass. If the test
+  can only pass by loosening something else, stop and record the conflict in the
+  finding file.
+- **The acceptance test is the definition of resolved** — not "the code looks
+  right", not "the tests are green".
+- If the finding proves **false on reproduction**: mark `false-positive` with the
+  evidence and tell the index. Refuting cleanly is valuable; deleting is not.
+- If the fix is **too large for now**: implement the interim mitigation the finding
+  names (marked interim), status stays `fix-ready` with the follow-up noted —
+  don't call an interim `verified`.
+- **Commit per finding (or per shape)**, message referencing the id:
+  `fix(F-012): scope contact lookup to signed-in user`.
+
+## Exit gate (per finding)
+
+- [ ] Flaw reproduced (or statically confirmed) before fixing
+- [ ] Suggested solution implemented — or deviation recorded
+- [ ] Acceptance test passes; regression check added where the repo takes tests
+- [ ] Finding file: status + Resolution note; INDEX row updated
+- [ ] Known-trap entry exists and matches the fix
+- [ ] One commit referencing the finding id
+
+## Exit gate (engagement)
+
+- [ ] Queue empty or every remaining finding deferred with a recorded reason
+- [ ] INDEX matches finding files
+- [ ] Deferred findings have owners/dates
