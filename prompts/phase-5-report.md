@@ -1,0 +1,72 @@
+---
+name: redteam-phase-5-report
+description: Phase 5 of a redteam engagement — assemble, calibrate, and deliver the report; update known-traps. Load when asked to "write the security report", "summarize findings", or when an engagement's phases are done.
+---
+
+# Phase 5 — Report
+
+**Input:** findings + ledger + evidence · **Output:** `report.md` +
+`references/known-traps.md` updates · **Spec:** `specs/17-reporting-and-remediation.md`
+· **Templates:** `templates/report.md`, `templates/finding.md`
+
+## Procedure
+
+### 1. Compute coverage (before writing a word)
+
+From the ledger, not from memory: files inventoried / reviewed per depth / excluded
+(with reasons); endpoints inventoried / reviewed / probed; environments exercised;
+playbooks run vs skipped-with-reason. If coverage was partial, the report says so in
+its first paragraph of scope. The coverage statement is the report's license.
+
+### 2. Calibrate every finding
+
+- Severity + confidence against `references/severity-and-confidence.md`. Critical
+  requires Confirmed (dynamic reproduction) or Likely (complete code trace).
+- Merge duplicates into **one shape-level finding** listing every location (a shape
+  found in 12 controllers is one finding, not twelve).
+- Suspected findings: complete the trace now, or downgrade to a follow-up.
+- Every finding names its attack, reproduction/trace, fix shape, and regression
+  check. Anything missing → back to the finding file, not a workaround in prose.
+
+### 3. Assemble `report.md` (`templates/report.md`)
+
+- Executive summary: worst three, in operator language (data, money, access).
+- Scope and coverage (from step 1).
+- Findings by severity (ties: exploit ease), rendered from finding files.
+- Blocked attacks: the defenses proven during the engagement, with file:line —
+  this is the completeness evidence and next engagement's starting map.
+- Remediation roadmap: risk-reduction per effort, shapes over spots, interim
+  mitigations marked interim, dependencies between fixes noted.
+- Known-traps additions (next step, summarized here).
+- Appendices: evidence index, tool output summary, test-data inventory (for
+  cleanup).
+
+### 4. Update `references/known-traps.md`
+
+Every confirmed finding adds its **shape** — one line for the shape, the rule new
+code must follow, the check that proves it. Same PR as the eventual fix or when its
+story is filed; never "later". Format is at the top of that file.
+
+### 5. Deliver
+
+- Notify per `notify_on_critical` if any Critical is open.
+- Hand over: report path, findings directory, cleanup list for test data, re-test
+  protocol (each finding's regression check is the re-test).
+
+## Calibration traps (the honest-report checks)
+
+- No finding padded to Critical by fear; none softened to protect feelings.
+  The rubric decides.
+- No speculation presented as fact; every confidence label earned.
+- Blocked attacks are not findings; coverage gaps are not hidden.
+- The report must be reproducible by a stranger: reproduction steps complete,
+  evidence files present, secrets masked everywhere.
+
+## Exit gate (engagement done)
+
+- [ ] `report.md` complete and calibrated
+- [ ] Coverage statement computed from the ledger
+- [ ] Known-traps updated for every confirmed finding
+- [ ] Test-data cleanup list delivered
+- [ ] Criticals notified
+- [ ] Engagement log closed out with dates and final stats

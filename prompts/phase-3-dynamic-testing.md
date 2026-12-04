@@ -1,0 +1,79 @@
+---
+name: redteam-phase-3-dynamic-testing
+description: Phase 3 of a redteam engagement — runtime probing of an authorized environment using the playbooks. Load when an app is running locally or an environment is authorized for testing, or when asked to "test this live".
+---
+
+# Phase 3 — Dynamic testing
+
+**Input:** ledger + findings from phase 2 · **Output:** confirmed findings with
+evidence · **Playbooks:** `playbooks/*.md` · **Safety:** `specs/00` § "Rules of
+engagement"
+
+Only against environments authorized in `targets.yaml`. If no environment is
+reachable, skip this phase — statically-confirmed findings stand on their traces, and
+the report says dynamic coverage was zero.
+
+## Setup
+
+1. **Bring up (or confirm) the environment** per `targets.yaml` (`how_to_start`).
+   Local is preferred; staging only as configured; production only with recorded
+   sign-off.
+2. **Create test accounts** with the `test_data_prefix` (two at least — the
+   two-account matrix needs a victim and an attacker; add a same-tenant member and
+   a staff account if the product has those roles).
+3. **Establish measurement:** a way to check state (admin screen, DB access,
+   response diffs). Without ground truth, dynamic findings can't be confirmed.
+4. **Re-read the rules of engagement** (`specs/00`): rate limits, no destructive
+   payloads, data minimization, stop-after-proof, incident rule for prod.
+
+## Playbook order (highest yield first)
+
+1. **`two-account-authz.md`** — the core loop over every priority endpoint.
+   Authorization findings are the most common and most damaging; confirm them live.
+2. **`session-and-csrf-probes.md`** — cookie audit, cross-site writes, session
+   lifecycle, JWT tampering, login redirects.
+3. **`injection-probes.md`** — only on the endpoints phase 2 marked as candidates
+   (targeted, twin-payload proofs).
+4. **`race-conditions.md`** — on the check-then-act sites phase 2 marked.
+5. **`api-discovery-and-fuzzing.md`** — discovery of undocumented surfaces, then
+   bounded fuzzing on priority endpoints.
+6. Upload/path and SSRF probes (in `specs/08`/`specs/09` § Probes) on the surfaces
+   the static pass flagged.
+7. **Payment/money probes** last (test cards only, minimal amounts).
+
+Every playbook has its own discipline — read it before running it, not during.
+
+## Per-probe loop
+
+```
+1. Baseline request (clean) — record response + timing
+2. Payload — one change at a time
+3. Compare; on hit: reproduce once, capture evidence, write/upgrade the finding
+4. On refusal: one line in the endpoint row (blocked-attacks inventory)
+5. Rate-limit yourself; pause on 429/5xx and check app health
+```
+
+## Finding integration
+
+- A static finding confirmed live: **confidence → Confirmed**, evidence attached.
+- A new dynamic-only finding: write it with the same template; back-fill the static
+  trace (find the code path) when possible — the fix needs the trace.
+- A static finding *refuted* live (defense works): downgrade to blocked-attacks
+  with the mechanism named. Don't mourn it; it's real coverage data.
+
+## Stop conditions
+
+- Environment instability (crashes you didn't cause): stop, note in log, decide
+  whether findings from it are fair (prefer static-only verdicts then)
+- Rate limit tripped repeatedly: slow down, don't push
+- A live critical in production: incident rule — stop, document, notify
+- All playbooks run or consciously skipped with a recorded reason (in the log)
+
+## Exit gate
+
+- [ ] Every playbook run or skipped-with-reason
+- [ ] Every dynamic finding has request/response evidence (secrets masked)
+- [ ] Static findings are Confirmed / refuted / untested (recorded which)
+- [ ] Blocked-attacks lines collected per endpoint
+- [ ] Test data identifiable for cleanup (all prefixed)
+- [ ] Ledger endpoint rows updated with probe outcomes
