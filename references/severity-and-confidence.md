@@ -1,0 +1,60 @@
+# Severity and confidence
+
+Every finding carries both. Severity is the damage; confidence is how sure we are
+the damage is real. They are independent axes, and Critical has a minimum confidence.
+
+## Severity
+
+Judge impact at the worst *realistic* case, assuming the attack works as described.
+
+| Level | Means | Typical examples |
+|---|---|---|
+| **Critical** | Direct compromise of data, money, or systems: an unauthenticated attacker, any tenant, or a trivially-positioned insider gets in | auth bypass, account takeover, cross-tenant read/write of sensitive data, SQLi, RCE, payment theft or forgery, stored XSS on staff surfaces |
+| **High** | Real exploit path, one degree from Critical (needs a specific position, an insider, or a narrow window) | IDOR on non-sensitive records, unbounded cost amplification, secrets exposed, SSRF into internal networks, CSRF on privileged writes, supply-chain RCE-in-CI |
+| **Medium** | Attack requires unusual circumstances, or the impact is contained | DoS with clear amplification, enumeration oracles, weak flags/config, log/PII leakage, missing rate limit on a low-value endpoint |
+| **Low** | Defense-in-depth and hygiene gaps; not exploitable alone | missing headers, weak cookie flags, placeholder secrets, non-constant-time comparisons |
+| **Info** | Observations worth recording | coverage notes, upgrade hygiene, architectural risks |
+
+Calibration rules:
+
+- **Scope multipliers:** the same flaw is worse where more attackers can reach it —
+  unauthenticated > authenticated > staff-only > internal-only. Same flaw, different
+  severity by position.
+- **Data class multipliers:** credentials, payment data, health data, and
+  consent-bearing PII outrank operational data.
+- **Money is Critical-adjacent:** anything that lets an attacker pay less, be paid
+  more, or be marked paid without paying is at least High, usually Critical.
+- **DoS** ranks by ease: trivially-triggered and unauthenticated outranks
+  resource-heavy and authenticated.
+
+## Confidence
+
+| Level | Means | Requirement |
+|---|---|---|
+| **Confirmed** | Reproduced dynamically | Evidence: request/response or state before/after, captured |
+| **Likely** | Proven by code reading | Evidence: complete trace input → sink with file:line at each hop, and the enabling precondition verified (route reachable, guard absent) |
+| **Suspected** | Pattern present, trace incomplete | Evidence: the pattern and what's missing from the trace |
+
+Rules:
+
+- **Critical requires Confirmed or Likely.** A Suspected Critical is a homework
+  assignment: finish the trace or downgrade.
+- Suspected caps at Medium.
+- Dynamic refutation of a static finding flips it to a blocked attack (with the
+  mechanism named), not a silent deletion.
+- "The tool said so" is not confidence. Tools produce leads; confidence comes from
+  your trace or your reproduction.
+
+## The blocked-attacks inventory
+
+Attacks tried and cleanly defended are recorded (endpoint, attack, mechanism,
+file:line). Purpose: proof of thoroughness, and the next engagement's map of what's
+already known-solid. A finding that turns out blocked *during review* moves here
+with its mechanism named — it stays valuable, it just stops being a finding.
+
+## Duplicate handling
+
+The same *shape* in many places is one finding (every location listed inside it).
+The same *instance* found twice is one finding, once. Two findings with different
+root causes are two findings even if they look alike — check the fix shape: same fix
+shape → merge candidates.
