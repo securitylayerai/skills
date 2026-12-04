@@ -18,8 +18,13 @@ One engagement = one target codebase at one point in time. Output lives in
 - `ledger.md` — the **coverage ledger**: every first-party file and every endpoint, its
   assigned review depth, status, and notes. Nothing is silently skipped; exclusions are
   explicit, with reasons
-- `findings/F-NNN.md` — one file per finding: severity, confidence, reproduction, evidence,
-  fix shape, regression check
+- `findings/` — the deliverable engineering agents work from:
+  - `INDEX.md` — every finding, severity-sorted, with the remediation queue and
+    shape rollup (one helper fix resolving five findings beats five PRs)
+  - `F-NNN.md` — one **work order** per finding: severity, confidence, impact,
+    detailed spec (root cause, code path, every location), numbered steps to
+    reproduce, suggested solution, and an acceptance test as the definition of
+    resolved
 - `evidence/F-NNN/` — HTTP transcripts, payloads, screenshots (secrets masked)
 - `tool-output/` — raw scanner output
 - `report.md` — the deliverable: executive summary, coverage statement, findings by
@@ -40,10 +45,13 @@ One engagement = one target codebase at one point in time. Output lives in
    | 2 | `prompts/phase-2-static-analysis.md` | line-by-line findings |
    | 3 | `prompts/phase-3-dynamic-testing.md` | runtime findings + evidence |
    | 4 | `prompts/phase-4-supply-chain-and-infra.md` | dependency/CI/deploy findings |
-   | 5 | `prompts/phase-5-report.md` | `report.md` + known-traps updates |
+   | 5 | `prompts/phase-5-report.md` | `report.md`, `findings/INDEX.md`, traps updates |
+   | 6 | `prompts/phase-6-remediation.md` | fixed code + verified findings (engineering agents, in the target repo) |
 
    Phases 1, 2, and 4 are read-only and safe on any checkout. Phase 3 respects the rules of
    engagement in the targets file — see `specs/00-methodology.md` § "Rules of engagement".
+   Phase 5 hands over `findings/INDEX.md` as a work queue; phase 6 is how engineering
+   agents resolve it — each finding file is self-contained (reproduce → fix → verify).
 3. **Feed confirmed findings back** into `references/known-traps.md` (format is inside).
 
 ## Installing as a skill
@@ -67,7 +75,8 @@ redteam/
 │   ├── phase-2-static-analysis.md
 │   ├── phase-3-dynamic-testing.md
 │   ├── phase-4-supply-chain-and-infra.md
-│   └── phase-5-report.md
+│   ├── phase-5-report.md
+│   └── phase-6-remediation.md
 ├── specs/                   # The knowledge base — one per vulnerability class
 │   ├── 00-methodology.md
 │   ├── 01-recon-attack-surface.md
@@ -99,7 +108,9 @@ redteam/
 │   ├── api-discovery-and-fuzzing.md
 │   └── secrets-sweep.md
 ├── templates/               # Output formats
-│   ├── finding.md
+│   ├── finding.md           # the per-finding work order
+│   ├── findings-index.md    # the deliverable queue: sorted table, remediation
+│   │                       #   order, shape rollup
 │   ├── report.md
 │   └── coverage-ledger.md
 ├── references/              # Calibration and cross-cutting knowledge

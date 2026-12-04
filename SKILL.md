@@ -40,7 +40,11 @@ engagements/<slug>/
 ├── targets.yaml        # copied from config/targets.example.yaml and filled in
 ├── attack-surface.md   # phase 1 output
 ├── ledger.md           # the coverage ledger — source of truth for what was reviewed
-├── findings/F-NNN.md   # one file per finding
+├── findings/
+│   ├── INDEX.md        # the deliverable queue: every finding, severity-sorted,
+│   │                   #   remediation order, shape rollup
+│   └── F-NNN.md        # one work order per finding: impact, detailed spec,
+│                       #   steps to reproduce, suggested solution, acceptance test
 ├── evidence/F-NNN/     # transcripts, payloads, screenshots (secrets masked)
 ├── tool-output/        # raw scanner output
 └── report.md           # phase 5 deliverable
@@ -58,10 +62,14 @@ any of these files — mask per `specs/02-secrets-and-configuration.md`.
 | 2 Static | `prompts/phase-2-static-analysis.md` | line-by-line findings | read-only |
 | 3 Dynamic | `prompts/phase-3-dynamic-testing.md` | runtime findings + evidence | authorized environments only |
 | 4 Supply chain & infra | `prompts/phase-4-supply-chain-and-infra.md` | dependency/CI/deploy findings | read-only (+ scans) |
-| 5 Report | `prompts/phase-5-report.md` | `report.md` + known-traps updates | — |
+| 5 Report | `prompts/phase-5-report.md` | `report.md`, `findings/INDEX.md`, known-traps updates | — |
+| 6 Remediation | `prompts/phase-6-remediation.md` | fixed code + verified findings | runs in the target repo |
 
-Run them in order. Phase 3 may run alongside 2 and 4 when environments allow. Every phase
-updates `ledger.md`, and every phase can be stopped and resumed from the ledger.
+Run phases 1–5 in order. Phase 3 may run alongside 2 and 4 when environments allow.
+Phase 6 runs **in the target repo** by engineering agents after handover: they work
+`findings/INDEX.md` as a queue, each finding file as a self-contained work order
+(reproduce → implement the suggested solution → pass the acceptance test). Every
+phase updates `ledger.md`, and every phase can be stopped and resumed from the ledger.
 
 ## The coverage honesty rule
 
@@ -82,9 +90,16 @@ Depth assignment rules and exclusion categories: `specs/00-methodology.md`. Ledg
 
 ## Findings discipline
 
-- Every finding names a concrete attack — an attacker, an action, and what they get.
-  "Input validation could be improved" is not a finding.
+- **Findings are work orders.** Every finding names a concrete attack — an
+  attacker, an action, and what they get — and is written so an engineering agent
+  can resolve it from the file alone: detailed spec (root cause, code path, every
+  location), numbered steps to reproduce, a suggested solution, and an acceptance
+  test as the definition of resolved. "Input validation could be improved" is not a
+  finding.
 - One file per finding, format in `templates/finding.md`.
+- **`findings/INDEX.md`** (phase 5, `templates/findings-index.md`) organizes them
+  for pickup: severity-sorted, remediation queue, shape rollup. Resolution workflow:
+  `prompts/phase-6-remediation.md`.
 - Severity and confidence per `references/severity-and-confidence.md`. Critical requires
   confirmation or a fully traced code path.
 - Evidence: the exact request/payload and response. Secrets masked, data minimized

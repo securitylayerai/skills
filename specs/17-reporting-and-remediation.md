@@ -27,18 +27,31 @@ Structure per `templates/report.md`:
 
 ## Findings
 
-Per `templates/finding.md`, non-negotiables:
+Per `templates/finding.md`, non-negotiables — every finding is a **self-contained
+work order** an engineering agent can resolve without any other context:
 
 - **A named attack.** An attacker, an action, a result. If it can't be said in one
   sentence, it isn't understood yet.
-- **Reproduction.** The exact request(s)/steps — someone else must be able to run
-  it and see the same result. For code-path findings (not dynamically confirmed),
-  the trace: input field → transformation → sink, with file:line at each hop.
-- **The fix shape.** Not a patch, but the shape of the fix and where it belongs
-  (which layer, which pattern). Name the spec section that governs it.
-- **The regression check.** The request or test that proves it fixed — this is what
-  turns a finding into a permanent improvement (the known-traps check).
+- **A detailed specification.** Root cause with the full code path (input field →
+  transformation → sink, file:line at every hop), every location, current
+  defenses, and the preconditions for exploitation.
+- **Steps to reproduce.** Numbered and exact — someone else (or an agent) must be
+  able to run them and see the same result, including setup. For code-path findings
+  (not dynamically confirmed), the trace is the reproduction. Every finding carries
+  a single **proof observation** that distinguishes vulnerable from fixed.
+- **A suggested solution.** The fix shape plus per-location guidance, the governing
+  rule (spec section), and interim mitigations marked interim. Not a patch — but
+  actionable without re-doing the analysis. Deviations by the implementer are
+  normal; unrecorded ones are not.
+- **An acceptance test.** The request or test that proves it fixed — the definition
+  of resolved and the regression guard that turns the finding into a permanent
+  improvement (the known-traps check).
 - **Evidence referenced, not inlined** — `evidence/F-NNN/`, secrets masked.
+
+Findings are organized for pickup in **`findings/INDEX.md`**
+(`templates/findings-index.md`): severity-sorted table, the remediation queue
+(severity first, then `Blocks:` dependencies), the shape rollup, and follow-ups.
+The index is derived from finding files — a view, never a second source of truth.
 
 ## Calibration pass
 
@@ -52,17 +65,22 @@ Before the report is final (`prompts/phase-5-report.md` walks this):
 
 ## Remediation guidance
 
-Order fixes by risk-reduction-per-effort, and prefer shapes over spots:
+Resolution is phase 6 (`prompts/phase-6-remediation.md`): engineering agents work
+`findings/INDEX.md` as a queue — reproduce, implement the suggested solution, pass
+the acceptance test, update the finding's status with a Resolution note, land the
+known-trap entry in the same PR. The roadmap here decides the order:
 
 1. **Unauthenticated criticals first** (anyone can do it).
 2. **Horizontal fixes over point fixes:** when the same shape appears in N places, fix
    the shape (a scoped-lookup helper, a guard in the base controller, a serializer
-   allowlist) — and add the known-trap entry so it can't return.
+   allowlist) — and add the known-trap entry so it can't return. The INDEX's shape
+   rollup surfaces these before agents fan out.
 3. **Defense in depth where the primary fix is slow:** interim mitigations (a WAF
    rule, a proxy header check, a temporary rate limit) buy time and are named as
    interim.
-4. **Re-test protocol:** each finding names its regression check; after fixes land,
-   re-running the checks (a targeted re-engagement, not a full one) closes the loop.
+4. **Re-test protocol:** each finding's acceptance test is the re-test — after fixes
+   land, re-running them (a targeted re-engagement, not a full one) closes the
+   loop.
 
 ## Known-traps loop
 
