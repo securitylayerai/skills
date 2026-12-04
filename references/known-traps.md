@@ -128,7 +128,8 @@ reading it, and checks the event's account/topic against what the signature
 authorizes. Processing is idempotent (providers retry).
 **Check:** an unsigned or wrongly signed POST is refused and changes nothing; a
 replayed signed POST takes effect once.
-**Found:**
+**Found:** powr engagement 2026-12-04 (F-007 Nuvemshop LGPD destructive + SQLi;
+F-079 Wix billing webhooks — v1 unsigned, v2 behind an unset flag).
 
 ### An access check written as "missing OR allowed"
 **Rule:** refuse unless the record exists **and** the caller may use it
@@ -248,3 +249,11 @@ F-034 family on merchant-facing surfaces).
 `def requires_valid_user` silently unguards every action relying on it.
 **Check:** each action hit signed-out is refused; grep for empty guard defs.
 **Found:** powr engagement 2026-12-04 (F-026 affiliate_infos).
+
+### An authentication path whose only proof is public data
+**Rule:** a sign-in requires a secret the attacker can't derive (a token the
+integration holds, an HMAC over the payload, a platform signature). Public
+attributes (email, site URL, username) may locate the user — never
+authenticate them.
+**Check:** the flow with correct public data but no/invalid token is refused.
+**Found:** powr engagement 2026-12-04 (F-078 WordPress "seamless sign-in").
