@@ -61,6 +61,25 @@ Statuses: pending | in-progress | reviewed | excluded.>
 middleware only" (= finding candidate per specs/04). Statuses: mapped | reviewed |
 probed | n/a.>
 
+## Input inventory (dispositions — no silent drops)
+
+<One row per caller-supplied input field on every reviewed endpoint: every
+input ends the review with an explicit disposition. Candidates are hypotheses
+until dispositioned.>
+
+| App | Endpoint | Input (param/body/header/cookie) | Disposition | Evidence / finding |
+|-----|----------|-----------------------------------|------------|-------------------|
+| api | POST /api/widgets | widget.name (body) | traced-to-sink (rendered escaped) | defense-catalog: output sanitizer |
+| api | POST /api/widgets | widget.sort (query) | traced-to-sink (allowlist) | endpoint row #12 |
+| api | GET /api/orders | order.id (path) | eliminated (scoped lookup) | F-004 spec |
+| web | POST /hooks/pay | body (webhook) | traced-to-sink (F-007) | F-007 |
+
+Dispositions: `traced-to-sink` (followed to its sink, verdict recorded) ·
+`tested-safe` (defense verified, catalog citation) · `eliminated` (citation:
+defense file:line, type constraint, or non-attacker origin — no citation, no
+elimination). An input used in three places is three traces; a safe path never
+clears the other paths.
+
 ## Exclusions
 
 | Path / pattern | Reason |

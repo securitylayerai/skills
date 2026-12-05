@@ -12,6 +12,10 @@ after the file review of the handler, or as the file review when the handler is 
 - [ ] Authorization check: what proves the caller may act? Name it — "auth
   middleware" is not an answer (`specs/04`)
 - [ ] Caller-supplied identifiers (path, query, body, header): list every one
+- [ ] **Input fields — every one dispositioned** (`templates/coverage-ledger.md` §
+  Input inventory): each field ends `traced-to-sink`, `tested-safe`, or
+  `eliminated` (with citation). An input used in three places is three traces;
+  a safe path never clears the other paths; no input is silently dropped
 - [ ] Input validation: schema/allowlist, sizes, types, pagination, sort fields
 - [ ] Side effects: what this changes (whose records), what it sends (email,
   webhook, charge, publish)
