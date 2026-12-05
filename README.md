@@ -124,12 +124,61 @@ Start at [`skills/SKILL.md`](skills/SKILL.md) - it routes everything. The map:
 
 ### The rest of the kit
 
-- **Phase prompts** - [skills/prompts/](skills/prompts/) - standalone-runnable: [1 recon](skills/prompts/phase-1-recon.md) · [2 static](skills/prompts/phase-2-static-analysis.md) · [3 dynamic](skills/prompts/phase-3-dynamic-testing.md) · [4 supply chain & infra](skills/prompts/phase-4-supply-chain-and-infra.md) · [5 report](skills/prompts/phase-5-report.md) · [6 remediation](skills/prompts/phase-6-remediation.md)
-- **Dynamic-testing playbooks** - [skills/playbooks/](skills/playbooks/): [two-account authz](skills/playbooks/two-account-authz.md) · [injection probes](skills/playbooks/injection-probes.md) · [session & CSRF probes](skills/playbooks/session-and-csrf-probes.md) · [race conditions](skills/playbooks/race-conditions.md) · [API discovery & fuzzing](skills/playbooks/api-discovery-and-fuzzing.md) · [secrets sweep](skills/playbooks/secrets-sweep.md)
-- **Review checklists** - [skills/checklists/](skills/checklists/): [per-file, line by line](skills/checklists/file-review.md) · [per-endpoint attack matrix](skills/checklists/endpoint-review.md) · [repo hygiene](skills/checklists/repo-hygiene.md)
-- **Output templates** - [skills/templates/](skills/templates/): [finding work order](skills/templates/finding.md) · [findings index](skills/templates/findings-index.md) · [defense catalog](skills/templates/defense-catalog.md) · [report](skills/templates/report.md) · [coverage ledger](skills/templates/coverage-ledger.md)
-- **References** - [skills/references/](skills/references/): [severity & confidence rubric](skills/references/severity-and-confidence.md) · [standards mapping - OWASP Top 10 / API Top 10 / ASVS / WSTG](skills/references/standards-mapping.md) · [stack guides & safe twins](skills/references/stack-guides.md) · [known traps - 27 seeded shapes](skills/references/known-traps.md)
-- **Tools** - [skills/tools/](skills/tools/): [scanner toolchain catalog](skills/tools/toolchain.md) · [findings validator](skills/tools/validate-findings.cjs) (zero-dependency Node)
+**Phase prompts** · [skills/prompts/](skills/prompts/) · standalone-runnable
+
+| Prompt | What it does |
+|---|---|
+| [Phase 1 · Recon](skills/prompts/phase-1-recon.md) | map the attack surface, trust model, ledger seed |
+| [Phase 2 · Static analysis](skills/prompts/phase-2-static-analysis.md) | tools first, then the line-by-line loop at depth |
+| [Phase 3 · Dynamic testing](skills/prompts/phase-3-dynamic-testing.md) | playbooks against authorized environments |
+| [Phase 4 · Supply chain & infra](skills/prompts/phase-4-supply-chain-and-infra.md) | dependencies, CI/CD, containers, deploy config |
+| [Phase 5 · Report](skills/prompts/phase-5-report.md) | calibration, verification, machine validation, the INDEX |
+| [Phase 6 · Remediation](skills/prompts/phase-6-remediation.md) | engineering agents resolve the queue |
+
+**Dynamic-testing playbooks** · [skills/playbooks/](skills/playbooks/)
+
+| Playbook | What it does |
+|---|---|
+| [Two-account authz](skills/playbooks/two-account-authz.md) | the core cross-tenant attack loop |
+| [Injection probes](skills/playbooks/injection-probes.md) | twin-payload SQL / command / SSTI proofs |
+| [Session & CSRF probes](skills/playbooks/session-and-csrf-probes.md) | cookies, cross-site writes, JWT tampering, redirects |
+| [Race conditions](skills/playbooks/race-conditions.md) | concurrency bursts on check-then-act sites |
+| [API discovery & fuzzing](skills/playbooks/api-discovery-and-fuzzing.md) | undocumented routes, type confusion, error differentials |
+| [Secrets sweep](skills/playbooks/secrets-sweep.md) | tree, git history, client bundles, image layers |
+
+**Review checklists** · [skills/checklists/](skills/checklists/)
+
+| Checklist | What it does |
+|---|---|
+| [File review](skills/checklists/file-review.md) | the per-file, line-by-line protocol |
+| [Endpoint review](skills/checklists/endpoint-review.md) | the per-endpoint attack matrix |
+| [Repo hygiene](skills/checklists/repo-hygiene.md) | repo, git history, CI pipelines |
+
+**Output templates** · [skills/templates/](skills/templates/)
+
+| Template | What it is |
+|---|---|
+| [Finding](skills/templates/finding.md) | the per-finding work order |
+| [Findings index](skills/templates/findings-index.md) | the severity-sorted deliverable queue |
+| [Defense catalog](skills/templates/defense-catalog.md) | shared protective-code inventory |
+| [Report](skills/templates/report.md) | the engagement deliverable |
+| [Coverage ledger](skills/templates/coverage-ledger.md) | every file, depth, status, notes |
+
+**References** · [skills/references/](skills/references/)
+
+| Reference | What it is |
+|---|---|
+| [Severity & confidence](skills/references/severity-and-confidence.md) | the calibration rubric and the adversarial gate |
+| [Standards mapping](skills/references/standards-mapping.md) | OWASP Top 10 / API Top 10 / ASVS / WSTG |
+| [Stack guides](skills/references/stack-guides.md) | per-stack routes, sinks, and safe twins |
+| [Known traps](skills/references/known-traps.md) | 27 seeded vulnerability shapes |
+
+**Tools** · [skills/tools/](skills/tools/)
+
+| Tool | What it is |
+|---|---|
+| [Toolchain](skills/tools/toolchain.md) | optional scanners: install, invoke, interpret |
+| [Findings validator](skills/tools/validate-findings.cjs) | machine-check findings and INDEX (zero-dependency Node) |
 
 ## Installation
 
