@@ -34,12 +34,27 @@ Calibration rules:
 | **Confirmed** | Reproduced dynamically | Evidence: request/response or state before/after, captured |
 | **Likely** | Proven by code reading | Evidence: complete trace input → sink with file:line at each hop, and the enabling precondition verified (route reachable, guard absent) |
 | **Suspected** | Pattern present, trace incomplete | Evidence: the pattern and what's missing from the trace |
+| **needs-validation** | Complete trace, blocked by an unobservable fact | Evidence: the full trace + exact `Blockers` + a `Validation plan`; carries **no severity** |
 
 Rules:
 
 - **Critical requires Confirmed or Likely.** A Suspected Critical is a homework
   assignment: finish the trace or downgrade.
 - Suspected caps at Medium.
+- **needs-validation is not the weakest rung — it's a different kind of record.**
+  Suspected means *you haven't finished reading*; needs-validation means *you
+  finished, and the deciding fact is outside what the engagement can see* (a
+  deployment control, an Infisical-held env value, a provider behavior, a live
+  environment state). It has no severity, exact blockers, and a validation plan
+  a local check or the owner can run. It resolves by observing the fact —
+  never by assuming it.
+- **Source visibility:** deployment controls, proxy behavior, provider
+  settings, browser/identity policy, and topology are real controls. If one is
+  required to confirm or refute a finding and is absent from the repository,
+  assume **neither presence nor absence** — file needs-validation naming the
+  exact missing fact and the owner-observed check that would settle it.
+  (An unset env flag is the classic case: the code gate is real; whether any
+  environment sets it is the blocked fact.)
 - Dynamic refutation of a static finding flips it to a blocked attack (with the
   mechanism named), not a silent deletion.
 - "The tool said so" is not confidence. Tools produce leads; confidence comes from

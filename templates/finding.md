@@ -12,10 +12,16 @@ shape-level finding listing all locations.
 ```markdown
 # F-<NNN> — <one-line title, the attack in plain words>
 
-- **Severity:** Critical | High | Medium | Low | Info
-- **Confidence:** Confirmed | Likely | Suspected
-- **Proof basis:** executed-live | executed-lab | static-unexecuted
+- **Severity:** Critical | High | Medium | Low | Info | none (when needs-validation)
+- **Confidence:** Confirmed | Likely | Suspected | needs-validation
+- **Proof basis:** executed-live | executed-lab | static-unexecuted | source-only
 - **Retest:** untested | still-reproducible | fixed | cannot-confirm (<date>)
+- **Fingerprint:** <stable root-cause key, `^[A-Za-z0-9][A-Za-z0-9._:/@+-]*$` — same key for
+  the same root cause in every state and every run; never contains a line number,
+  wave, agent, severity, or verdict>
+- **Blockers:** <when needs-validation: the exact missing facts, one per line>
+- **Validation plan:** <when needs-validation: the local or owner-observed check that
+  would settle it — never "probe prod">
 - **Category:** <OWASP Top 10 2021 code> · <OWASP API Top 10 2023 code> · <CWE-nnn>
 - **Spec:** specs/<NN>-<name>.md § <section>
 - **Status:** open | in-progress | fix-ready | verified | accepted-risk | false-positive
@@ -126,7 +132,18 @@ Check. Written at reporting time; lands with the fix.>
   real target this engagement), `executed-lab` (triggered in a local/lab copy),
   `static-unexecuted` (traced in code, never fired). An executed proof outranks
   a static conclusion; anything never actually triggered is at most
-  Likely — never report it as triggered.
+  Likely — never report it as triggered. `source-only` marks a
+  needs-validation record whose evidence is the trace alone.
+- **`needs-validation` is a record type, not a weak finding:** a complete,
+  source-grounded trace blocked by a fact the engagement cannot observe (a
+  deployment control, provider setting, live environment state). It carries
+  **no severity**, exact `Blockers`, and a `Validation plan` (local check or
+  owner-observed — never "probe prod"). Never resolve it by guessing the
+  blocked fact; never present it as a low-confidence confirmed finding.
+- **Fingerprint** is the root cause's stable key — the same key for the same
+  root cause in every state and every run. Duplicates across lanes merge by
+  fingerprint first, then by prose shape; the INDEX's shape rollup groups by
+  it. Never embed line numbers, severity, agent, or verdict in it.
 - **Measured impact** is required — number + denominator, or the recorded
   reason it's not measurable (see Impact).
 - **Retest** records the last re-run outcome (`still-reproducible` /
