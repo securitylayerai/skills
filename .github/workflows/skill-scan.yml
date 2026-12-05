@@ -8,8 +8,9 @@ name: Skill security scan
 # PR changes skills/ or this workflow; other PRs pass the check without
 # spending a scan. Content reaching main was already scanned in its PR, so
 # pushes to main are not re-scanned. Run it by hand with workflow_dispatch.
-# Hitting the limit (X007) fails the check on purpose: an unscanned skill
-# change must not merge.
+# Snyk's analysis API being unavailable or out of quota (X007) does not
+# block the merge: the job passes with a warning annotation saying the skill
+# was NOT scanned. Real findings (W007, W011, E-codes, ...) still fail it.
 #
 # Required: repo secret SNYK_TOKEN (https://app.snyk.io/account -> API Token).
 # Branch protection on main requires the "snyk-agent-scan" check to pass.
@@ -70,6 +71,8 @@ jobs:
 
       # 0.5.x reports the same issue codes skills.sh shows (W007, W011, ...).
       # --ci exits 1 when any issue or scan failure remains.
+      # --ignore-issues-codes X007: an unreachable/out-of-quota analysis API
+      # is not a finding, so it doesn't fail CI (warned about below).
       # --dangerously-run-mcp-servers is required with --ci in non-interactive
       # runs; this runner has no MCP servers configured, and only the skill
       # path below is scanned.
@@ -78,8 +81,13 @@ jobs:
         env:
           SNYK_TOKEN: ${{ secrets.SNYK_TOKEN }}
         run: |
+          set -o pipefail
           uvx snyk-agent-scan@0.5.17 \
             --ci \
+            --ignore-issues-codes X007 \
             --dangerously-run-mcp-servers \
             --print-full-descriptions \
-            skills/SKILL.md
+            skills/SKILL.md 2>&1 | tee scan-output.txt
+          if grep -q "X007" scan-output.txt; then
+            echo "::warning title=Skill NOT scanned::Snyk Agent Scan could not analyze the skill (X007: analysis API unavailable or daily limit reached). The check passed without a security scan - re-run it later from the Actions tab."
+          fi
