@@ -65,8 +65,9 @@ One finding at a time. Verified before the next.
    each retest appends (date, outcome, observation). A finding may cycle
    `still-reproducible → fix → fixed`; the history is the point.
 
-5. **Known trap.** The shape's entry in `references/known-traps.md` (in the skill
-   repo) must exist and match the fix - it lands in the same PR as the fix. This
+5. **Known trap.** The shape's entry in `.security-layer/known-traps.md` (in the
+   target repo, beside the code) must exist and match the fix - it lands in the same
+   PR as the fix. This
    is what stops the shape from being rebuilt.
 
 6. **Re-check related findings** the verification section names - fixes interact,
@@ -98,7 +99,7 @@ One finding at a time. Verified before the next.
 - [ ] Retest field updated: fixed / still-reproducible (iterate) / cannot-confirm
       (blocker noted) - original evidence never replaced, retests append
 - [ ] Finding file: status + Resolution note; INDEX row updated
-- [ ] Known-trap entry exists and matches the fix
+- [ ] Known-trap entry exists in `.security-layer/known-traps.md` and matches the fix
 - [ ] One commit referencing the finding id
 
 ## Exit gate (engagement)

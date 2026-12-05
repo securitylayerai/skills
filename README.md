@@ -55,7 +55,8 @@ Every phase is resumable from the ledger. A run ends in exactly one of two
 states: **complete**, or **incomplete with an exact reason** - never silently.
 
 The engagement workspace lands in your repo (gitignored), never inside the
-skill:
+skill. The shapes your engagements confirm land beside it in a tracked file,
+so they survive skill updates and stay with the code they describe:
 
 ```
 .security-layer/engagements/<slug>/
@@ -64,6 +65,8 @@ skill:
 ├── findings/F-NNN.md        # one work order per finding
 ├── findings/INDEX.md        # the severity-sorted work queue
 └── report.md                # the deliverable
+
+.security-layer/known-traps.md   # tracked: this repo's confirmed shapes
 ```
 
 ## What makes it different
@@ -82,8 +85,10 @@ skill:
   the resolution loop with retest statuses (`fixed` /
   `still-reproducible` / `cannot-confirm`).
 - **It learns.** Every confirmed finding adds its *shape* - the rule and the
-  check that proves it - to a known-traps list the next engagement checks by
-  name. Holes found once are never rebuilt quietly.
+  check that proves it - to `.security-layer/known-traps.md` in your repo,
+  which the next engagement checks by name alongside the skill's seed list.
+  Holes found once are never rebuilt quietly, and updating the skill never
+  erases what your repo has learned.
 - **Precise about uncertainty.** A `needs-validation` record is a complete
   source trace blocked by an unobservable fact (a deployment control, an
   env value, provider behavior): exact blockers, a validation plan, and no
@@ -171,7 +176,7 @@ Start at [`skills/SKILL.md`](skills/SKILL.md) - it routes everything. The map:
 | [Severity & confidence](skills/references/severity-and-confidence.md) | the calibration rubric and the adversarial gate |
 | [Standards mapping](skills/references/standards-mapping.md) | OWASP Top 10 / API Top 10 / ASVS / WSTG |
 | [Stack guides](skills/references/stack-guides.md) | per-stack routes, sinks, and safe twins |
-| [Known traps](skills/references/known-traps.md) | 27 seeded vulnerability shapes |
+| [Known traps](skills/references/known-traps.md) | 28 seeded vulnerability shapes - the read-only seed list; your repo's confirmed shapes live in `.security-layer/known-traps.md` |
 
 **Tools** · [skills/tools/](skills/tools/)
 
@@ -220,13 +225,14 @@ cp -r securitylayer-skills/skills <your-skills-directory>/security-layer-skills/
 2. The first run writes
    `.security-layer/engagements/<slug>/targets.yaml` - fill in the repo
    path, apps, environments, and how much dynamic testing is authorized.
-   Add `.security-layer/` to your `.gitignore` (the skill reminds you).
+   Add `.security-layer/engagements/` to your `.gitignore` (the skill
+   reminds you). Keep `.security-layer/known-traps.md` tracked.
 3. Phases run in order. Each is resumable from the ledger; interrupt and
    re-invoke freely - the run picks up where it stopped.
 4. The deliverable is `findings/INDEX.md`: a severity-sorted work queue.
    Hand it to your engineering agents - each finding file is self-contained
-   (phase 6 is the resolution loop), and every resolved finding can add its
-   shape to the known-traps list so it never comes back.
+   (phase 6 is the resolution loop), and every resolved finding adds its
+   shape to `.security-layer/known-traps.md` so it never comes back.
 
 ## Safety, by design
 
@@ -248,6 +254,15 @@ No code was copied - their licenses are theirs, our gratitude is real:
 - **[ARTEX](https://github.com/BaaRai/ARTEX)** (AGPL-3.0) - measured impact with denominators, the adversarial gate, defense catalogs, structured retest statuses, and noise profiles.
 
 If this skill helps you, go star those three.
+
+## Development
+
+The validator has zero-dependency tests (Node 18+). They live outside `skills/`,
+so they aren't installed with the skill:
+
+```bash
+node --test tests/*.test.cjs
+```
 
 ## License
 

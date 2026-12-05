@@ -1,23 +1,33 @@
 # Known traps
 
 Vulnerability **shapes** (not instances) that have bitten somewhere before. Every
-engagement checks new and reviewed code against every entry here - a shape found again
-is a repeat finding, which is worse than a new one.
+engagement checks new and reviewed code against every entry here **and** every entry in
+the target repo's `.security-layer/known-traps.md` - a shape found again is a repeat
+finding, which is worse than a new one.
+
+This file is the **generic seed list** shipped with the skill. Engagements never write to
+it: the skill directory may be a global or read-only install, `npx skills update`
+replaces it, and it must stay free of target-specific content. Shapes an engagement
+confirms go to the target repo's `.security-layer/known-traps.md` (same entry format,
+committed with the code).
 
 ## Keeping this list
 
-- **A confirmed finding adds its shape** - in the same PR as the fix, or when its
-  story is filed if the fix comes later. Audits, pen tests, reviews, and incidents
-  all count.
+- **A confirmed finding adds its shape** to the target repo's
+  `.security-layer/known-traps.md` - in the same PR as the fix, or when its story is
+  filed if the fix comes later. Audits, pen tests, reviews, and incidents all count.
+  Create the file on first use with a one-line header and the entry format below.
+- **Upstreaming:** a shape with nothing target-specific in it (no paths, product
+  names, or internal hosts) can be proposed for this seed list as a PR to the skill.
 - **Name the shape, not the instance.** "Contacts controller skips CSRF" fixes one
   controller; "a cookie-authenticated write with no cross-site check" stops the next
   one.
 - **Each entry names its check** - the request or test that proves the code complies.
 - Entries are removed only when the shape can no longer be built (a lint rule, a
   type, a shared helper every route must pass through) - and the PR says which.
-- Generic seed shapes below have **Found:** blank; fill the date/engagement when one
-  bites. The list grows per organization and per engagement; it is never trimmed for
-  tidiness.
+- Seed shapes below have **Found:** blank. When one bites, record it in the target
+  repo's list (copy the entry and fill **Found:**) rather than editing this file. The
+  target list grows per engagement; it is never trimmed for tidiness.
 
 ## Entry format
 

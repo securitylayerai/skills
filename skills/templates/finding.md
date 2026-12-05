@@ -122,7 +122,7 @@ known-trap entry exists.
 
 ## Known-trap shape
 
-<One line: the entry for references/known-traps.md - `### <shape>` → Rule →
+<One line: the entry for the target repo's .security-layer/known-traps.md - `### <shape>` → Rule →
 Check. Written at reporting time; lands with the fix.>
 ```
 
