@@ -156,7 +156,9 @@ read-only everywhere.
 
 **Secrets.** Secret values are never printed into tool output or the conversation:
 scanners run with redaction and greps mask matches (`playbooks/secrets-sweep.md` §
-"Credential handling rule"). Findings and evidence mask secrets (first 4 + last 4 characters). Found
+"Credential handling rule"). The same applies to test-account credentials during dynamic
+testing: session cookies, bearer tokens, and API keys live in shell variables, never in
+printed output, and are masked in saved transcripts. Findings and evidence mask secrets (first 4 + last 4 characters). Found
 credentials are verified only to the extent `targets.yaml` authorizes (existence, not
 exploitation - e.g., `whoami` on a found AWS key is a decision, not a reflex). Never move
 a found secret out of the engagement workspace.
