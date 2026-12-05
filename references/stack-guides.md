@@ -4,6 +4,12 @@ Per-stack orientation for phases 1 and 2: how to enumerate entry points, where t
 dangerous sinks live, what correct authorization looks like. When a construct here is
 unfamiliar, learn it before judging code that uses it.
 
+**Safe twins:** for every dangerous pattern there is a safe twin that differs by one
+token — flag the dangerous form, never the safe one. The table at the end of this file
+pairs them per stack; read a sink's safe twin before eliminating or flagging (a lane
+that only knows the dangerous half produces both false positives and missed patterns).
+Adapted from deepsec's matcher counter-examples.
+
 ## JavaScript / TypeScript
 
 **Route discovery:** Express/Koa/Fastify (`app.get(`, `router.post(`, decorators
@@ -148,6 +154,36 @@ brute-force/limit bypass), subscriptions auth per event.
 consumer registrations. **Checks:** auth via interceptors must cover **every**
 method (a method added without the interceptor is unauthenticated), message size
 limits, reflection exposure, consumer-side scoping of producer-supplied fields.
+
+## Safe twins — dangerous pattern ↔ its safe twin
+
+Before flagging, confirm which side of the pair the code is on. One token apart,
+opposite verdicts.
+
+| Stack | Dangerous | Safe twin |
+|---|---|---|
+| JS/TS | `child_process.exec("…" + x)` (string command) | `execFile(bin, [args])` (argv array) |
+| JS/TS | `innerHTML = user` / `dangerouslySetInnerHTML` | `textContent` / escaped render |
+| JS/TS | `jwt.verify(token)` without `algorithms` | `jwt.verify(token, key, { algorithms: ['HS256'] })` |
+| JS/TS | `_.merge({}, req.body)` (proto pollution) | `_.mergeWith(Object.create(null), …)` / sanitized keys |
+| Ruby | `where("col = '#{x}'")` / `find_by_sql("…#{x}")` | `where(col: x)` / `sanitize_sql_array` |
+| Ruby | `raw(x)` / `x.html_safe` / `<%== %>` | bare `<%= %>` (auto-escapes Rails ≥ 3) |
+| Ruby | `send(user_str)` / `constantize(x)` | `public_send(sym)` on an allowlist / `safe_constantize` |
+| Ruby | `YAML.load(x)` / `Marshal.load(x)` | `YAML.safe_load(x)` |
+| Python | `cursor.execute(f"…{x}")` / `.extra(where=…)` | `cursor.execute("… %s", [x])` / bound params |
+| Python | `render_template_string(user)` | `render_template(tpl, data=…)` (auto-escaped) |
+| Python | `|safe` / `mark_safe(user)` / `autoescape=False` | default Jinja/Django escaping |
+| Python | `yaml.load(x)` / `pickle.loads(x)` | `yaml.safe_load(x)` / JSON |
+| PHP | `{!! $x !!}` / `exec/system(x)` | `{{ $x }}` / `Symfony Process` argv array |
+| PHP | `unserialize(user)` | `json_decode` |
+| Go | `exec.Command("sh", "-c", "…"+x)` | `exec.Command(bin, args…)` |
+| Go | `text/template` on user input | `html/template` (auto-escapes) |
+| Go | `fmt.Sprintf` into SQL string | `db.Query("…=?", x)` |
+| Java | MyBatis `${}` in SQL | MyBatis `#{}` |
+| Java | `ObjectInputStream` / Jackson `@JsonTypeInfo` on user classes | explicit DTO binding |
+| .NET | `FromSql($"…{x}")` / `Process.Start("…"+x)` | `FromSql("…{0}", x)` parameterized / `ProcessStartInfo` argv |
+| .NET | `@Html.Raw(x)` / `BinaryFormatter` | `@x` (Razor escapes) / `JsonSerializer` |
+| All | identifier positions from user input (order by, column) | value positions, parameterized |
 
 ## Cross-cutting, all stacks
 
