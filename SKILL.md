@@ -137,6 +137,7 @@ there, so the next engagement looks for it by name.
 | Dependencies, CI/CD, lockfiles | `specs/14-dependencies-and-supply-chain.md` |
 | Docker, k8s, headers, TLS, proxies | `specs/15-infrastructure-and-deployment.md` |
 | LLM/AI/agent integrations, prompt injection | `specs/16-ai-and-llm-integrations.md` |
+| Native code, shipped binaries, desktop/mobile IPC | `specs/18-memory-safety-and-binary.md` |
 | Report structure, remediation, re-test | `specs/17-reporting-and-remediation.md` |
 
 Checklists (tick-list compression of the specs): `checklists/file-review.md` (per file),
