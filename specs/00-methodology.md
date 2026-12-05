@@ -106,8 +106,9 @@ doesn't need re-sending.
 
 **Budgets and forced wrap-up.**
 
-An engagement carries a budget (tokens and turns, set in `targets.yaml` or by
-the operator). Near the limit, the phase enters **forced wrap-up**: stop
+An engagement carries a budget (tokens and turns, and optionally a spend
+ceiling in USD — the operator converts from their model rates — set in
+`targets.yaml`). Near the limit, the phase enters **forced wrap-up**: stop
 opening new surfaces and new probes, land the conclusions already in hand,
 write findings and coverage state honestly, and hand off. A wrap-up overrides
 every "keep exploring" instruction in the phase prompts; the ledger records

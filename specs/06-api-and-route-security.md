@@ -45,6 +45,11 @@ For every endpoint (the ledger's endpoint table is the tracker):
 - **Unrestricted business flows:** signup, coupon, referral, resend, export — flows
   where automation turns a feature into an attack (SMS/email cost, inventory holds,
   vote stuffing).
+- **`expensive-api-abuse`:** endpoints calling expensive or metered APIs (LLM,
+  AI, paid third-party services) without per-caller abuse protection — one
+  unauthenticated or cheap-authenticated call fans out into real spend; a quota
+  belongs at the endpoint that spends, not only in a wrapper (see `specs/16` §
+  cost amplification for the AI-specific rules).
 
 ## Webhooks
 

@@ -35,7 +35,12 @@ API keys / service account JSON, Stripe (`sk_live_`, `rk_live_`), payment-platfo
 secrets, ecommerce/CMS platform secrets, Twilio, SendGrid, Mailgun, GitHub tokens
 (`ghp_`, `gho_`), Slack (`xox[baprs]-`), OpenAI/Anthropic keys, private key headers,
 JWTs, database URLs with embedded credentials, webhook signing secrets, generic
-`(api|secret|token|password|key)` assignment near a value that looks opaque.
+`(api|secret|token|password|key)` assignment near a value that looks opaque — and
+**`secret-in-fallback`**: a hardcoded fallback for a secret env var
+(`ENV['STRIPE_KEY'] || 'sk_live_…'`, `process.env.KEY ?? "literal-secret"`) —
+the secret ships in source even where env is set in prod, and the fallback quietly
+becomes the real credential when env is missing. Grep `\|\|` / `??` / `rescue`
+near env reads of secret-named variables.
 
 ## Configuration review
 

@@ -68,6 +68,8 @@ rules_of_engagement:             # defaults and full rules in specs/00-methodolo
   budget:                       # forced wrap-up near the limit (specs/00)
     max_tokens: 4000000          # whole engagement; blank = no cap
     max_turns: ""               # blank = no cap
+    max_cost_usd: ""            # optional spend ceiling — operator converts from
+                                #   their model rates; blank = no cap
   test_data_prefix: redteam-     # every record this engagement creates starts with this
   destructive_payloads: never   # never | staging-only | authorized (never in prod)
   payment_testing: test-cards-only
