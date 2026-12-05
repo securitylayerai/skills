@@ -1,4 +1,4 @@
-# 04 — Authorization and tenancy
+# 04 - Authorization and tenancy
 
 **OWASP:** A01:2021 Broken Access Control · **API Top 10:** API1:2023 BOLA,
 API5:2023 BFLA, API3:2023 (property level) · **ASVS:** V4 · **WSTG:** AUTHZ ·
@@ -6,7 +6,7 @@ API5:2023 BFLA, API3:2023 (property level) · **ASVS:** V4 · **WSTG:** AUTHZ ·
 
 The master rule of this entire suite: **authentication is not authorization.** A signed-in
 caller proves who they are. It says nothing about what they may touch. Every route with a
-caller-supplied identifier — URL param, query, body field, header — must prove the
+caller-supplied identifier - URL param, query, body field, header - must prove the
 authenticated caller owns or may access that identifier, at the layer that touches the
 data. Middleware proves identity; the query proves ownership.
 
@@ -15,11 +15,11 @@ live here.
 
 ## The five levels to check
 
-### 1. Object level (IDOR — broken object-level authorization)
+### 1. Object level (IDOR - broken object-level authorization)
 Caller-supplied identifier → storage. There must be a step that scopes the lookup to the
 caller (a join-table check, a scoped query, an ownership filter). Watch for:
 
-- `Model.find(params[:id])` / `getById(id)` / `findById(req.params.id)` — unscoped
+- `Model.find(params[:id])` / `getById(id)` / `findById(req.params.id)` - unscoped
 - Ownership checked in one branch but not the fallback/legacy/"try the old way" path
 - Scoping by a caller-supplied tenant id itself (`?siteId=` trusted because "the client
   sends its own"): the tenant id must be resolved from the verified identity, or the
@@ -37,10 +37,10 @@ Who may invoke this action? Admin/staff-only logic reachable by ordinary users:
 - Guards written as `if user.is_staff?` in one place while the route is reachable
   another way
 - **A staff or partner check that matches part of an email** (`include?("@company.com")`)
-  — anyone can register `x@company.com.evil.tld`. Grant staff from roles in your own
+  - anyone can register `x@company.com.evil.tld`. Grant staff from roles in your own
   data; if a domain is used, verified address + whole-domain comparison (`end_with?`).
 - Admin flags accepted from the request (`?debug=`, `?admin=`, `role` in body) by
-  non-admin callers — ignored unless explicitly granted
+  non-admin callers - ignored unless explicitly granted
 - Internal/system actions exposed on user-facing routes
 
 ### 3. Property level (mass assignment + over-exposure)
@@ -55,7 +55,7 @@ Who may invoke this action? Admin/staff-only logic reachable by ordinary users:
 Even with per-object checks right:
 
 - Aggregate queries (counts, group-bys, "does this exist?") running over the whole
-  table when the caller should only see their slice — cardinality and counts leak
+  table when the caller should only see their slice - cardinality and counts leak
   cross-tenant information
 - Search endpoints matching across tenants; autocomplete; suggestions
 - Uniqueness errors that name another tenant's row ("already used by user 4234")
@@ -64,7 +64,7 @@ Even with per-object checks right:
   where id is caller-supplied)
 
 ### 5. Flows that grant or transfer access
-The subtle ones — where authorization is correct at the object level but the *flow*
+The subtle ones - where authorization is correct at the object level but the *flow*
 creates the wrong relationship:
 
 - **Find-or-create that grants access to whatever it finds:** a lookup ending in a grant
@@ -72,7 +72,7 @@ creates the wrong relationship:
   a verified provider issued; otherwise it creates a new record. Guessable natural keys
   (name + URL + platform) let a stranger become an owner of someone else's thing.
 - **Claiming a record someone else made:** creating a record that carries a victim's
-  key (instance id, label it matches on) files it under the victim — the key is stored
+  key (instance id, label it matches on) files it under the victim - the key is stored
   only from a signed flow or a caller proven on it. And before an account claims,
   attaches, or adopts a record, every user already holding access must be proven there
   too.
@@ -88,7 +88,7 @@ creates the wrong relationship:
   without scope narrowing (a user endpoint that calls an admin service with the user's
   raw identifiers). The deputy's authority is the vulnerability.
 - **An entitlement/limit enforced only in a wrapper** (BFF, proxy, tool boundary,
-  admin UI) while the endpoint doing the work has none — see `specs/06` for the
+  admin UI) while the endpoint doing the work has none - see `specs/06` for the
   rate-limit twin of this.
 
 ## How to review (static)
@@ -98,9 +98,9 @@ creates the wrong relationship:
 2. Trace every caller-supplied identifier from boundary to storage (the endpoint
    checklist does this per-route).
 3. Grep the anti-patterns: unscoped `find(`, `present? || has_access` (an access check
-   written "missing OR allowed" skips the check for every record that exists — invert to
+   written "missing OR allowed" skips the check for every record that exists - invert to
    "exists AND allowed"), `only:` auth filter lists (auth should cover every action,
-   `except:` the public ones — an action left off an `only:` list is unguarded),
+   `except:` the public ones - an action left off an `only:` list is unguarded),
    raw-id loads in fallback branches.
 4. Check every "grant" verb (attach, adopt, claim, share, invite, connect, add) for
    the flow rules above.
@@ -111,7 +111,7 @@ scoping): `references/stack-guides.md`.
 
 ## Probes (dynamic)
 
-The two-account matrix — full procedure in `playbooks/two-account-authz.md`: victim
+The two-account matrix - full procedure in `playbooks/two-account-authz.md`: victim
 account A, attacker account B, signed-out, same-tenant member, staff/admin. For every
 state-changing endpoint: B touching A's ids, every identifier position, method overrides,
 mass-assignment extras, and the fallback branch.

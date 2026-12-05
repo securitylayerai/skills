@@ -1,4 +1,4 @@
-# Checklist — endpoint review (per route / handler / action / worker entry)
+# Checklist - endpoint review (per route / handler / action / worker entry)
 
 One row per endpoint in the ledger's endpoint table; this checklist fills the row. Run
 after the file review of the handler, or as the file review when the handler is small.
@@ -9,10 +9,10 @@ after the file review of the handler, or as the file review when the handler is 
   acceptance)
 - [ ] Auth mechanism(s) accepted here (cookie, bearer, JWT, platform token, service
   token, webhook signature, none)
-- [ ] Authorization check: what proves the caller may act? Name it — "auth
+- [ ] Authorization check: what proves the caller may act? Name it - "auth
   middleware" is not an answer (`specs/04`)
 - [ ] Caller-supplied identifiers (path, query, body, header): list every one
-- [ ] **Input fields — every one dispositioned** (`templates/coverage-ledger.md` §
+- [ ] **Input fields - every one dispositioned** (`templates/coverage-ledger.md` §
   Input inventory): each field ends `traced-to-sink`, `tested-safe`, or
   `eliminated` (with citation). An input used in three places is three traces;
   a safe path never clears the other paths; no input is silently dropped
@@ -20,11 +20,11 @@ after the file review of the handler, or as the file review when the handler is 
 - [ ] Side effects: what this changes (whose records), what it sends (email,
   webhook, charge, publish)
 - [ ] Outbound calls triggered (HTTP, LLM, queue) and their auth
-- [ ] Rate limit at this endpoint (not a wrapper) — present? keyed how? (`specs/06`)
+- [ ] Rate limit at this endpoint (not a wrapper) - present? keyed how? (`specs/06`)
 - [ ] Idempotency for money/repeat-sensitive actions (`specs/11`)
 - [ ] Error responses: uniform, no internals (`specs/10`)
 
-## Attack matrix — run per endpoint
+## Attack matrix - run per endpoint
 
 | Probe | Expected if defended |
 |---|---|
@@ -63,6 +63,6 @@ after the file review of the handler, or as the file review when the handler is 
 ## Record in the ledger
 
 - [ ] Endpoint row: auth, authz (named check), tenant ids, side effects, outbound,
-  rate limit — filled
+  rate limit - filled
 - [ ] Status: reviewed; findings referenced by id
 - [ ] Priority notes for dynamic phase (worth probing? which playbook?)

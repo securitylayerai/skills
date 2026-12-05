@@ -2,7 +2,7 @@
 
 # Security Layer Skills
 
-**Agent-run security review that reads every line — and leaves a work queue your engineers can resolve.**
+**Agent-run security review that reads every line - and leaves a work queue your engineers can resolve.**
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-6b34db.svg)](LICENSE)
 [![Skills](https://img.shields.io/badge/npx%20skills-install-5865F2.svg)](#installation)
@@ -18,20 +18,20 @@ Runs in Claude Code · OpenCode · Cursor · Codex · any agent that reads skill
 ---
 
 Security Layer Skills is a full-depth security review and penetration-testing
-harness for AI coding agents. Point it at any codebase — any language, any
-framework — and it runs a disciplined engagement:
+harness for AI coding agents. Point it at any codebase - any language, any
+framework - and it runs a disciplined engagement:
 
 - it **maps the attack surface** (every route, webhook, worker, and trust boundary),
-- **reads every first-party file at depth** — or records exactly why it was excluded,
+- **reads every first-party file at depth** - or records exactly why it was excluded,
 - **probes dynamically** where and only where you authorize it,
 - reviews the **supply chain and deployment** (dependencies, CI/CD, containers, config),
 - and delivers findings as **self-contained work orders**: severity, proof,
-  reproduction steps, a suggested fix, and an acceptance test — a queue an
+  reproduction steps, a suggested fix, and an acceptance test - a queue an
   engineering agent can resolve one commit at a time.
 
 It is designed to be **honest by construction**: a coverage ledger tracks every
 file and endpoint through the run, findings are machine-validated before the
-report ships, and the report's coverage statement is computed from the ledger —
+report ships, and the report's coverage statement is computed from the ledger -
 never asserted.
 
 ## What a run looks like
@@ -48,11 +48,11 @@ recon → static review → dynamic testing → supply chain & infra → report 
 | 2 Static | line-by-line review at assigned depth; input dispositions; coverage critic | read-only |
 | 3 Dynamic | playbooks (two-account authz, injection, CSRF, races, SSRF, secrets) | authorized environments only, sandbox-or-don't-execute |
 | 4 Supply chain | dependencies w/ reachability, CI/CD, Dockerfiles, helm, env parity | read-only + scans |
-| 5 Report | calibration, independent verification, machine validation, INDEX queue | — |
+| 5 Report | calibration, independent verification, machine validation, INDEX queue | - |
 | 6 Remediation | engineering agents work the queue: reproduce → fix → acceptance test → `fix(F-NNN): …` | in your repo |
 
 Every phase is resumable from the ledger. A run ends in exactly one of two
-states: **complete**, or **incomplete with an exact reason** — never silently.
+states: **complete**, or **incomplete with an exact reason** - never silently.
 
 The engagement workspace lands in your repo (gitignored), never inside the
 skill:
@@ -60,7 +60,7 @@ skill:
 ```
 .security-layer/engagements/<slug>/
 ├── attack-surface.md        # every entry point and trust boundary, ranked
-├── ledger.md                # the coverage ledger — every file, depth, status
+├── ledger.md                # the coverage ledger - every file, depth, status
 ├── findings/F-NNN.md        # one work order per finding
 ├── findings/INDEX.md        # the severity-sorted work queue
 └── report.md                # the deliverable
@@ -72,7 +72,7 @@ skill:
   depth or excluded with a recorded reason; every endpoint row names its
   authorization check. The ledger is the engagement's memory and the report's
   license. A bundled validator (`tools/validate-findings.cjs`, zero
-  dependencies) machine-checks the findings and index before they ship —
+  dependencies) machine-checks the findings and index before they ship -
   a failing set is an `incomplete` terminal state, not a silent pass.
 - **Findings as work orders.** Each finding is written for the engineering
   agent that will fix it: impact with a measured denominator, detailed
@@ -81,22 +81,22 @@ skill:
   as the definition of resolved. `INDEX.md` is the pickup queue; phase 6 is
   the resolution loop with retest statuses (`fixed` /
   `still-reproducible` / `cannot-confirm`).
-- **It learns.** Every confirmed finding adds its *shape* — the rule and the
-  check that proves it — to a known-traps list the next engagement checks by
+- **It learns.** Every confirmed finding adds its *shape* - the rule and the
+  check that proves it - to a known-traps list the next engagement checks by
   name. Holes found once are never rebuilt quietly.
 - **Precise about uncertainty.** A `needs-validation` record is a complete
   source trace blocked by an unobservable fact (a deployment control, an
   env value, provider behavior): exact blockers, a validation plan, and no
-  severity — never a guess presented as a finding.
+  severity - never a guess presented as a finding.
 - **Stack-agnostic, zero-dependency.** ~60 markdown files that work the same
   on a TypeScript monorepo, a Rails app, a Python service, Go, Java, .NET,
-  PHP, or a mix — with per-stack route discovery, dangerous sinks, and
+  PHP, or a mix - with per-stack route discovery, dangerous sinks, and
   safe-twin pairs. No install beyond the skill itself; the validator is
   optional Node. Nothing phones home.
 
 ## What's inside
 
-Start at [`skills/SKILL.md`](skills/SKILL.md) — it routes everything. The map:
+Start at [`skills/SKILL.md`](skills/SKILL.md) - it routes everything. The map:
 
 ### Vulnerability-class specs · [skills/specs/](skills/specs/) · 19
 
@@ -124,12 +124,12 @@ Start at [`skills/SKILL.md`](skills/SKILL.md) — it routes everything. The map:
 
 ### The rest of the kit
 
-- **Phase prompts** — [skills/prompts/](skills/prompts/) — standalone-runnable: [1 recon](skills/prompts/phase-1-recon.md) · [2 static](skills/prompts/phase-2-static-analysis.md) · [3 dynamic](skills/prompts/phase-3-dynamic-testing.md) · [4 supply chain & infra](skills/prompts/phase-4-supply-chain-and-infra.md) · [5 report](skills/prompts/phase-5-report.md) · [6 remediation](skills/prompts/phase-6-remediation.md)
-- **Dynamic-testing playbooks** — [skills/playbooks/](skills/playbooks/): [two-account authz](skills/playbooks/two-account-authz.md) · [injection probes](skills/playbooks/injection-probes.md) · [session & CSRF probes](skills/playbooks/session-and-csrf-probes.md) · [race conditions](skills/playbooks/race-conditions.md) · [API discovery & fuzzing](skills/playbooks/api-discovery-and-fuzzing.md) · [secrets sweep](skills/playbooks/secrets-sweep.md)
-- **Review checklists** — [skills/checklists/](skills/checklists/): [per-file, line by line](skills/checklists/file-review.md) · [per-endpoint attack matrix](skills/checklists/endpoint-review.md) · [repo hygiene](skills/checklists/repo-hygiene.md)
-- **Output templates** — [skills/templates/](skills/templates/): [finding work order](skills/templates/finding.md) · [findings index](skills/templates/findings-index.md) · [defense catalog](skills/templates/defense-catalog.md) · [report](skills/templates/report.md) · [coverage ledger](skills/templates/coverage-ledger.md)
-- **References** — [skills/references/](skills/references/): [severity & confidence rubric](skills/references/severity-and-confidence.md) · [standards mapping — OWASP Top 10 / API Top 10 / ASVS / WSTG](skills/references/standards-mapping.md) · [stack guides & safe twins](skills/references/stack-guides.md) · [known traps — 27 seeded shapes](skills/references/known-traps.md)
-- **Tools** — [skills/tools/](skills/tools/): [scanner toolchain catalog](skills/tools/toolchain.md) · [findings validator](skills/tools/validate-findings.cjs) (zero-dependency Node)
+- **Phase prompts** - [skills/prompts/](skills/prompts/) - standalone-runnable: [1 recon](skills/prompts/phase-1-recon.md) · [2 static](skills/prompts/phase-2-static-analysis.md) · [3 dynamic](skills/prompts/phase-3-dynamic-testing.md) · [4 supply chain & infra](skills/prompts/phase-4-supply-chain-and-infra.md) · [5 report](skills/prompts/phase-5-report.md) · [6 remediation](skills/prompts/phase-6-remediation.md)
+- **Dynamic-testing playbooks** - [skills/playbooks/](skills/playbooks/): [two-account authz](skills/playbooks/two-account-authz.md) · [injection probes](skills/playbooks/injection-probes.md) · [session & CSRF probes](skills/playbooks/session-and-csrf-probes.md) · [race conditions](skills/playbooks/race-conditions.md) · [API discovery & fuzzing](skills/playbooks/api-discovery-and-fuzzing.md) · [secrets sweep](skills/playbooks/secrets-sweep.md)
+- **Review checklists** - [skills/checklists/](skills/checklists/): [per-file, line by line](skills/checklists/file-review.md) · [per-endpoint attack matrix](skills/checklists/endpoint-review.md) · [repo hygiene](skills/checklists/repo-hygiene.md)
+- **Output templates** - [skills/templates/](skills/templates/): [finding work order](skills/templates/finding.md) · [findings index](skills/templates/findings-index.md) · [defense catalog](skills/templates/defense-catalog.md) · [report](skills/templates/report.md) · [coverage ledger](skills/templates/coverage-ledger.md)
+- **References** - [skills/references/](skills/references/): [severity & confidence rubric](skills/references/severity-and-confidence.md) · [standards mapping - OWASP Top 10 / API Top 10 / ASVS / WSTG](skills/references/standards-mapping.md) · [stack guides & safe twins](skills/references/stack-guides.md) · [known traps - 27 seeded shapes](skills/references/known-traps.md)
+- **Tools** - [skills/tools/](skills/tools/): [scanner toolchain catalog](skills/tools/toolchain.md) · [findings validator](skills/tools/validate-findings.cjs) (zero-dependency Node)
 
 ## Installation
 
@@ -146,7 +146,7 @@ other harnesses the CLI supports.
 
 ### Manual install
 
-The skill is just a directory of markdown — copy `skills/` wherever your
+The skill is just a directory of markdown - copy `skills/` wherever your
 harness reads skills (as `security-layer-skills/`):
 
 | Harness | Skill directory |
@@ -165,17 +165,17 @@ cp -r securitylayer-skills/skills <your-skills-directory>/security-layer-skills/
 ## Quick start
 
 1. Install (above), then from the repo you want reviewed, ask your agent in
-   any of these ways — the skill triggers on all of them:
+   any of these ways - the skill triggers on all of them:
    *"red team this repo"*, *"run a security audit"*, *"pentest this
    codebase"*, *"review our attack surface"*, *"find security holes"*.
 2. The first run writes
-   `.security-layer/engagements/<slug>/targets.yaml` — fill in the repo
+   `.security-layer/engagements/<slug>/targets.yaml` - fill in the repo
    path, apps, environments, and how much dynamic testing is authorized.
    Add `.security-layer/` to your `.gitignore` (the skill reminds you).
 3. Phases run in order. Each is resumable from the ledger; interrupt and
-   re-invoke freely — the run picks up where it stopped.
+   re-invoke freely - the run picks up where it stopped.
 4. The deliverable is `findings/INDEX.md`: a severity-sorted work queue.
-   Hand it to your engineering agents — each finding file is self-contained
+   Hand it to your engineering agents - each finding file is self-contained
    (phase 6 is the resolution loop), and every resolved finding can add its
    shape to the known-traps list so it never comes back.
 
@@ -185,21 +185,21 @@ Static phases are read-only and safe on any checkout. Dynamic testing runs
 only against environments you authorize in `targets.yaml`, paces itself by a
 noise profile, proves rather than destroys (boolean/time-based proofs, no
 destructive payloads, minimum data pulled), and masks secrets everywhere.
-Local execution of target code happens only inside an OS-enforced sandbox —
+Local execution of target code happens only inside an OS-enforced sandbox -
 if the controls can't be enforced, target code doesn't run. Full rules:
 [`skills/specs/00-methodology.md`](skills/specs/00-methodology.md) § Rules of engagement.
 
 ## Standing on the shoulders of giants
 
 The best ideas here are adapted from three open-source projects we admire.
-No code was copied — their licenses are theirs, our gratitude is real:
+No code was copied - their licenses are theirs, our gratitude is real:
 
-- **[Cloudflare's security-audit-skill](https://github.com/cloudflare/security-audit-skill)** (MIT) — the `needs-validation` record type and source-visibility rule, the coverage critic and independent verification, invocation-denominated budgets with terminal states, the sandbox doctrine, and the idea of machine-validating findings.
-- **[ARTEX](https://github.com/BaaRai/ARTEX)** (AGPL-3.0) — measured impact with denominators, the adversarial gate, defense catalogs, structured retest statuses, and noise profiles.
-- **[deepsec](https://github.com/vercel-labs/deepsec)** (Apache-2.0, Vercel Labs) — the per-repo trust model, safe-twin counter-examples, git-history fix detection, and ownership enrichment.
+- **[Cloudflare's security-audit-skill](https://github.com/cloudflare/security-audit-skill)** (MIT) - the `needs-validation` record type and source-visibility rule, the coverage critic and independent verification, invocation-denominated budgets with terminal states, the sandbox doctrine, and the idea of machine-validating findings.
+- **[deepsec](https://github.com/vercel-labs/deepsec)** from Vercel Labs (Apache-2.0) - the per-repo trust model, safe-twin counter-examples, git-history fix detection, and ownership enrichment.
+- **[ARTEX](https://github.com/BaaRai/ARTEX)** (AGPL-3.0) - measured impact with denominators, the adversarial gate, defense catalogs, structured retest statuses, and noise profiles.
 
 If this skill helps you, go star those three.
 
 ## License
 
-[MIT](LICENSE) — fork it, strip it, ship it.
+[MIT](LICENSE) - fork it, strip it, ship it.

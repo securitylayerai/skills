@@ -1,4 +1,4 @@
-# Toolchain — optional tools, install and use
+# Toolchain - optional tools, install and use
 
 All tools are **optional accelerators**. The core of this suite is the line-by-line
 protocol and the playbooks; where a tool is missing, its section degrades to manual
@@ -12,7 +12,7 @@ Install lines are HomeKit-style (`brew`); adapt per platform. Pin versions in CI
 | Tool | Use | Notes |
 |---|---|---|
 | `gitleaks` | tree + git history secret scan | `gitleaks detect --source . --log-opts="--all" --report-path …/gitleaks.json` (history: `--log-opts="--all"`; tree only: omit) |
-| `trufflehog` | deeper verification of found creds | `trufflehog git file://.` — slower; can verify provider-side |
+| `trufflehog` | deeper verification of found creds | `trufflehog git file://.` - slower; can verify provider-side |
 
 Procedure and triage: `playbooks/secrets-sweep.md`.
 
@@ -20,13 +20,13 @@ Procedure and triage: `playbooks/secrets-sweep.md`.
 
 | Tool | Use | Notes |
 |---|---|---|
-| `semgrep` | cross-language taint/pattern rules | `semgrep --config auto --json --output …/semgrep.json`; tune configs per stack — `p/typescript`, `p/ruby`, `p/python`, `p/golang`, `p/java`, `p/security` |
-| `brakeman` | Rails-only | `brakeman -o …/brakeman.json` — high signal in Rails repos |
+| `semgrep` | cross-language taint/pattern rules | `semgrep --config auto --json --output …/semgrep.json`; tune configs per stack - `p/typescript`, `p/ruby`, `p/python`, `p/golang`, `p/java`, `p/security` |
+| `brakeman` | Rails-only | `brakeman -o …/brakeman.json` - high signal in Rails repos |
 | `bandit` | Python-only | `bandit -r . -f json -o …/bandit.json` |
 | `gosec` | Go-only | `gosec ./...` |
 | `codeql` | deep, needs setup | worth it for large engagements; skip for quick passes |
 
-SAST output is **leads, not findings** — verify the taint path before filing
+SAST output is **leads, not findings** - verify the taint path before filing
 (`prompts/phase-2-static-analysis.md` Part A).
 
 ## Dependencies (SCA)
@@ -39,7 +39,7 @@ SAST output is **leads, not findings** — verify the taint path before filing
 | `pip-audit` | Python | `pip-audit -r requirements.txt -f json -o …/pip-audit.json` |
 | `cargo audit` / `govulncheck` | Rust / Go | per-ecosystem natives |
 
-Reachability triage: `specs/14` — a CVE without a reachable path is upgrade hygiene.
+Reachability triage: `specs/14` - a CVE without a reachable path is upgrade hygiene.
 
 ## Containers / images
 
@@ -58,7 +58,7 @@ Reachability triage: `specs/14` — a CVE without a reachable path is upgrade hy
 | `sqlmap` | SQLi confirmation | **only** on prefixed test data: `--batch --level=1 --risk=1 --technique=B --threads=1`; manual twin-payload proofs preferred for findings |
 | `jwt_tool` | JWT tampering | alg swaps, exp claims; or any local decoder + script |
 | `websocat` | websocket probing | if the target has realtime surfaces |
-| `nuclei` | template-driven checks | useful against authorized staging; noisy — select templates, don't run everything |
+| `nuclei` | template-driven checks | useful against authorized staging; noisy - select templates, don't run everything |
 
 ## Git / CI
 
@@ -70,7 +70,7 @@ Reachability triage: `specs/14` — a CVE without a reachable path is upgrade hy
 ## Discipline
 
 - Rate-limit every network tool (rules of engagement, `specs/00`).
-- Tools never write findings directly — humans/agents verify taint and write the
+- Tools never write findings directly - humans/agents verify taint and write the
   finding with evidence.
 - Tool versions recorded in the engagement log (reproducibility).
 - Where a tool is unavailable, say so in the report's coverage section; the manual

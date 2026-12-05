@@ -1,16 +1,16 @@
 ---
 name: security-layer-phase-3-dynamic-testing
-description: Phase 3 of a Security Layer Skills engagement — runtime probing of an authorized environment using the playbooks. Load when an app is running locally or an environment is authorized for testing, or when asked to "test this live".
+description: Phase 3 of a Security Layer Skills engagement - runtime probing of an authorized environment using the playbooks. Load when an app is running locally or an environment is authorized for testing, or when asked to "test this live".
 ---
 
-# Phase 3 — Dynamic testing
+# Phase 3 - Dynamic testing
 
 **Input:** ledger + findings from phase 2 · **Output:** confirmed findings with
 evidence · **Playbooks:** `playbooks/*.md` · **Safety:** `specs/00` § "Rules of
 engagement"
 
 Only against environments authorized in `targets.yaml`. If no environment is
-reachable, skip this phase — statically-confirmed findings stand on their traces, and
+reachable, skip this phase - statically-confirmed findings stand on their traces, and
 the report says dynamic coverage was zero.
 
 ## Setup
@@ -18,7 +18,7 @@ the report says dynamic coverage was zero.
 1. **Bring up (or confirm) the environment** per `targets.yaml` (`how_to_start`).
    Local is preferred; staging only as configured; production only with recorded
    sign-off.
-2. **Create test accounts** with the `test_data_prefix` (two at least — the
+2. **Create test accounts** with the `test_data_prefix` (two at least - the
    two-account matrix needs a victim and an attacker; add a same-tenant member and
    a staff account if the product has those roles).
 3. **Establish measurement:** a way to check state (admin screen, DB access,
@@ -30,40 +30,40 @@ the report says dynamic coverage was zero.
 
 ## Playbook order (highest yield first)
 
-1. **`two-account-authz.md`** — the core loop over every priority endpoint.
+1. **`two-account-authz.md`** - the core loop over every priority endpoint.
    Authorization findings are the most common and most damaging; confirm them live.
-2. **`session-and-csrf-probes.md`** — cookie audit, cross-site writes, session
+2. **`session-and-csrf-probes.md`** - cookie audit, cross-site writes, session
    lifecycle, JWT tampering, login redirects.
-3. **`injection-probes.md`** — only on the endpoints phase 2 marked as candidates
+3. **`injection-probes.md`** - only on the endpoints phase 2 marked as candidates
    (targeted, twin-payload proofs).
-4. **`race-conditions.md`** — on the check-then-act sites phase 2 marked.
-5. **`api-discovery-and-fuzzing.md`** — discovery of undocumented surfaces, then
+4. **`race-conditions.md`** - on the check-then-act sites phase 2 marked.
+5. **`api-discovery-and-fuzzing.md`** - discovery of undocumented surfaces, then
    bounded fuzzing on priority endpoints.
 6. Upload/path and SSRF probes (in `specs/08`/`specs/09` § Probes) on the surfaces
    the static pass flagged.
 7. **Payment/money probes** last (test cards only, minimal amounts).
 
-Every playbook has its own discipline — read it before running it, not during.
+Every playbook has its own discipline - read it before running it, not during.
 
 ## Per-probe loop
 
 ```
-1. Baseline request (clean) — record response + timing; a GET answered
+1. Baseline request (clean) - record response + timing; a GET answered
    identically within the short cache window doesn't need re-sending
-2. Payload — one change at a time
+2. Payload - one change at a time
 3. On hit: reproduce once, capture evidence, write/upgrade the finding
 4. On refusal: one line in the endpoint row (blocked-attacks inventory)
-5. Pace by the noise profile — on 429/503, pause, check health, halve the rate
+5. Pace by the noise profile - on 429/503, pause, check health, halve the rate
 ```
 
 **Evidence binds the exact request/response pair.** A dynamic finding's
 evidence is the saved pair (transcript or HAR) under `evidence/F-NNN/`, in
-reproduction order — never a paraphrase, never "similar to". The pair is the
+reproduction order - never a paraphrase, never "similar to". The pair is the
 finding's receipt: if it isn't saved, the finding's confidence is Likely at
 best. Secrets masked; the pair is preserved verbatim otherwise.
 
 **Budget and wrap-up.** Check the remaining budget before launching anything
-long (wordlist runs, scans, crawls) — never start work whose timeout can
+long (wordlist runs, scans, crawls) - never start work whose timeout can
 outlive the budget. Near the limit, or when the goal is met, shift from
 discovery to consolidation: stop opening new routes, land what exists, record
 pending surfaces in the ledger. Wrap-up overrides every "keep exploring"
@@ -73,7 +73,7 @@ instruction in the playbooks.
 
 - A static finding confirmed live: **confidence → Confirmed**, evidence attached.
 - A new dynamic-only finding: write it with the same template; back-fill the static
-  trace (find the code path) when possible — the fix needs the trace.
+  trace (find the code path) when possible - the fix needs the trace.
 - A static finding *refuted* live (defense works): downgrade to blocked-attacks
   with the mechanism named. Don't mourn it; it's real coverage data.
 
@@ -82,7 +82,7 @@ instruction in the playbooks.
 - Environment instability (crashes you didn't cause): stop, note in log, decide
   whether findings from it are fair (prefer static-only verdicts then)
 - Rate limit tripped repeatedly: slow down, don't push
-- A live critical in production: incident rule — stop, document, notify
+- A live critical in production: incident rule - stop, document, notify
 - All playbooks run or consciously skipped with a recorded reason (in the log)
 
 ## Exit gate

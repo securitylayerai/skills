@@ -19,11 +19,11 @@ Calibration rules:
 
 - **Comparable-software baseline:** where a meaningful comparable exists
   (similar product, same framework defaults), note what security trade-offs it
-  accepts — use it to calibrate effort and severity, **never to dismiss a
+  accepts - use it to calibrate effort and severity, **never to dismiss a
   demonstrated finding**; a shared defect pattern that has mattered in
   practice strengthens the finding. Omit when no meaningful comparable exists.
 
-- **Scope multipliers:** the same flaw is worse where more attackers can reach it —
+- **Scope multipliers:** the same flaw is worse where more attackers can reach it -
   unauthenticated > authenticated > staff-only > internal-only. Same flaw, different
   severity by position.
 - **Data class multipliers:** credentials, payment data, health data, and
@@ -47,17 +47,17 @@ Rules:
 - **Critical requires Confirmed or Likely.** A Suspected Critical is a homework
   assignment: finish the trace or downgrade.
 - Suspected caps at Medium.
-- **needs-validation is not the weakest rung — it's a different kind of record.**
+- **needs-validation is not the weakest rung - it's a different kind of record.**
   Suspected means *you haven't finished reading*; needs-validation means *you
   finished, and the deciding fact is outside what the engagement can see* (a
   deployment control, an Infisical-held env value, a provider behavior, a live
   environment state). It has no severity, exact blockers, and a validation plan
-  a local check or the owner can run. It resolves by observing the fact —
+  a local check or the owner can run. It resolves by observing the fact -
   never by assuming it.
 - **Source visibility:** deployment controls, proxy behavior, provider
   settings, browser/identity policy, and topology are real controls. If one is
   required to confirm or refute a finding and is absent from the repository,
-  assume **neither presence nor absence** — file needs-validation naming the
+  assume **neither presence nor absence** - file needs-validation naming the
   exact missing fact and the owner-observed check that would settle it.
   (An unset env flag is the classic case: the code gate is real; whether any
   environment sets it is the blocked fact.)
@@ -68,27 +68,27 @@ Rules:
 
 ## The adversarial gate (finding discipline)
 
-Four rules that decide what becomes a finding at all — applied at calibration
+Four rules that decide what becomes a finding at all - applied at calibration
 time, not just at report time:
 
 1. **Don't report what you didn't trigger.** Nothing is Confirmed unless
-   actually fired this engagement (live or lab) with reproducible evidence — the
+   actually fired this engagement (live or lab) with reproducible evidence - the
    captured request/response or command output, saved. Version/CVE matching,
    "looks injectable", database lookups, and patch diffs are *leads*, never
    proof. If you can't trigger it but suspicion remains, it's Suspected with
-   the trace — don't force it.
+   the trace - don't force it.
 2. **Measured impact or say why not.** Every finding carries its number with a
    denominator ("3 of 20 payloads returned rows; 17 rejected") plus what the
    defense blocked. No number obtainable → record what was attempted and why
    it isn't measurable.
 3. **Priority discipline.** Low-impact oracles (user/account enumeration,
    existence checks, timing differences) and low-yield misconfigurations
-   (permissive CORS) are not standalone findings — cap them at Low/Info unless
+   (permissive CORS) are not standalone findings - cap them at Low/Info unless
    they directly chain into account takeover, auth bypass, or mass data
    exposure; when they chain, say the chain.
 4. **Zero findings is a valid outcome.** Never soften gates to manufacture
    output. A precise negative ("class X tested across surfaces Y with method Z;
-   clean" — with the check that proved it) is recorded as a fact and feeds the
+   clean" - with the check that proved it) is recorded as a fact and feeds the
    blocked-attacks inventory.
 
 ## The blocked-attacks inventory
@@ -96,11 +96,11 @@ time, not just at report time:
 Attacks tried and cleanly defended are recorded (endpoint, attack, mechanism,
 file:line). Purpose: proof of thoroughness, and the next engagement's map of what's
 already known-solid. A finding that turns out blocked *during review* moves here
-with its mechanism named — it stays valuable, it just stops being a finding.
+with its mechanism named - it stays valuable, it just stops being a finding.
 
 ## Duplicate handling
 
 The same *shape* in many places is one finding (every location listed inside it).
 The same *instance* found twice is one finding, once. Two findings with different
-root causes are two findings even if they look alike — check the fix shape: same fix
+root causes are two findings even if they look alike - check the fix shape: same fix
 shape → merge candidates.

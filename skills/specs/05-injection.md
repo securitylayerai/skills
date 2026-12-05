@@ -1,10 +1,10 @@
-# 05 — Injection
+# 05 - Injection
 
 **OWASP:** A03:2021 Injection · **API Top 10:** API3:2023 Broken Object Property
 Level (in part) · **ASVS:** V5 · **WSTG:** INPV ·
 **Playbook:** `playbooks/injection-probes.md`
 
-The attacker's goal: turn data into code — in SQL, in a shell, in a template engine, in
+The attacker's goal: turn data into code - in SQL, in a shell, in a template engine, in
 a deserializer, in a query language, in the structure of an object.
 
 ## The classes and their sinks
@@ -14,7 +14,7 @@ a deserializer, in a query language, in the structure of an object.
   parameter. Per-stack raw-query idioms: `sql.raw(...)`, template-string SQL with
   interpolation, `.where("... #{x}")`, `text(f"...{x}")`, string-built queries.
 - **Identifier positions:** column names, table names, aliases, `ORDER BY` / `GROUP BY`
-  / sort-direction params taken from the request — must be allowlisted, not escaped.
+  / sort-direction params taken from the request - must be allowlisted, not escaped.
   A sort param of `id; DROP` or a column param of `foo.bar` (schema-qualified) passes
   naive regexes.
 - NoSQL: operator injection (`{"$gt": ""}`, `{"$where": ...}` in Mongo), untyped query
@@ -57,7 +57,7 @@ Newlines in user values reaching headers (response splitting), log files (forged
 lines, log injection to hide attacks), emails (header injection through `to`/`subject`).
 
 ### CSV / formula injection
-Exported CSVs where user data starts with `=`, `+`, `-`, `@` — opens code execution in
+Exported CSVs where user data starts with `=`, `+`, `-`, `@` - opens code execution in
 spreadsheet apps. Suffix/defang exports that mix user data.
 
 ### RegExp DoS (ReDoS)
@@ -66,13 +66,13 @@ User-controlled input against catastrophic patterns (nested quantifiers). User i
 
 ### XXE / parser abuse
 XML parsing with external entities enabled; also archive extraction (zip bombs) and
-image decoders — see `specs/08` for file handling.
+image decoders - see `specs/08` for file handling.
 
 ## How to review (static)
 
 1. Inventory the sinks per stack (stack-guides), then grep for them in first-party code.
 2. For each sink, trace back to the request field that feeds it. No reachable taint, no
-   finding — note it as defended.
+   finding - note it as defended.
 3. Check the two positions separately: values (parameterized?) and identifiers
    (allowlisted?).
 4. Check every place user data becomes *code-ish*: template strings, `send`/
@@ -88,7 +88,7 @@ Payload families and procedure in `playbooks/injection-probes.md`. The rules:
 - Prefer **boolean-based** and **time-based** proofs (they work everywhere and prove
   without damage). Error-based where the app leaks SQL in errors (itself a `specs/10`
   finding).
-- Never use destructive payloads (`DROP`, mass `UPDATE`/`DELETE`) — see rules of
+- Never use destructive payloads (`DROP`, mass `UPDATE`/`DELETE`) - see rules of
   engagement.
 - Automated tools (sqlmap) only with safe flags and on prefixed test data; manual
   confirmation beats tool output. The tool output goes to `tool-output/`, the finding
@@ -114,4 +114,4 @@ by internal/config data. Verify the taint path before filing.
 - Prototype pollution reachable to privilege escalation: **High**; DoS-only: **Medium**
 - CSV formula injection: **Medium**
 - ReDoS on an unauthenticated endpoint: **Medium**
-- Log/CRLF injection: **Low–Medium** (depends what trusts the log/headers)
+- Log/CRLF injection: **Low-Medium** (depends what trusts the log/headers)

@@ -1,4 +1,4 @@
-# Checklist — file review (line by line)
+# Checklist - file review (line by line)
 
 Run for every first-party file at its assigned depth. The ledger row is updated when the
 file is done; findings are written as they're found, not batched at the end.
@@ -10,7 +10,7 @@ file is done; findings are written as they're found, not batched at the end.
 - [ ] Who can reach this code (from the attack-surface map)? Unauthenticated?
   Authenticated? Staff? Internal only?
 
-## While reading, per line — what to ask
+## While reading, per line - what to ask
 
 **Identity and permission**
 - [ ] Does this line trust who the caller is? (`specs/03`)
@@ -34,13 +34,13 @@ file is done; findings are written as they're found, not batched at the end.
 **Dangerous operations**
 - [ ] Sinks: query building, command execution, template rendering, file paths,
   outbound URLs, deserialization, dynamic dispatch (`send`, `method()`,
-  `constantize`, eval-family) — input reaching them (`specs/05`, `08`, `09`)
+  `constantize`, eval-family) - input reaching them (`specs/05`, `08`, `09`)
 - [ ] Money/quantity math: who computes it (`specs/11`)?
 - [ ] Crypto: randomness, comparisons, key/algorithm choices (`specs/13`)
 - [ ] Outbound calls: what auth do they carry, where does the URL come from?
 
 **Control flow**
-- [ ] Error paths: what happens on failure — skip a check, leak data, half-write?
+- [ ] Error paths: what happens on failure - skip a check, leak data, half-write?
 - [ ] Fallback/legacy branches: do they repeat the main path's checks (`specs/04`'s
   classic)?
 - [ ] Check-then-act gaps: TOCTOU, double-submit, one-time values (`specs/11`)
@@ -50,11 +50,11 @@ file is done; findings are written as they're found, not batched at the end.
 - [ ] What does this line change? Whose record? Does a *read* path write
   (`specs/04`)?
 - [ ] Jobs/queues: what's enqueued, who consumes, with what authorization?
-- [ ] External effects: email, webhook, charge, publish — guarded by whose consent?
+- [ ] External effects: email, webhook, charge, publish - guarded by whose consent?
 
 **Secrets and config**
 - [ ] Any literal that looks like a key/token/password (`specs/02`)?
-- [ ] Any env-flag/conditional gating a security behavior — who sets it, in every
+- [ ] Any env-flag/conditional gating a security behavior - who sets it, in every
   environment?
 
 ## After reading

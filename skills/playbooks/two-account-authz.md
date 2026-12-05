@@ -1,4 +1,4 @@
-# Playbook — two-account authorization testing
+# Playbook - two-account authorization testing
 
 **Spec:** `specs/04` · **Requires:** authorized environment, two test accounts ·
 **Highest-yield playbook. Run it first.**
@@ -11,14 +11,14 @@ and try to touch another tenant's data, everywhere.
 1. Create (or use) two prefixed accounts: **A (victim)** and **B (attacker)**. Both
    carry the `test_data_prefix`.
 2. Seed A with realistic data: a record of every important type (a "site", a
-   "widget", an order, an upload, an integration — whatever the product's tenant
+   "widget", an order, an upload, an integration - whatever the product's tenant
    objects are), some with sensitive values.
 3. Record A's identifiers: internal ids, UUIDs, labels/handles, natural keys.
    Sequential ids mean enumeration is trivial; UUIDs mean we work from the record.
 4. Roles beyond B: a same-tenant member/collaborator (C, if the product has
    collaborator semantics), a staff/admin account (D, or note its absence), and
    signed-out.
-5. Capture B's session material (cookie, token) once; reuse it. Same for A's —
+5. Capture B's session material (cookie, token) once; reuse it. Same for A's -
    needed to generate ground truth.
 
 ## The core loop
@@ -36,7 +36,7 @@ For every state-changing and data-reading endpoint in the ledger's endpoint tabl
 ```
 
 Automate the mechanical parts (a small script per app: login helper, request helper,
-identifier substitution) — but review the responses by hand. The interesting failures
+identifier substitution) - but review the responses by hand. The interesting failures
 look like success.
 
 ## Identifier positions (exhaust them)
@@ -48,12 +48,12 @@ look like success.
 - Cookies/params in signed payloads where the client echoes a value
 - Composite keys: label + platform, name + URL, instance ids, emails
 - **The fallback branch:** endpoints that try a primary lookup then a legacy/raw-id
-  fallback — the fallback path is where the check is forgotten
+  fallback - the fallback path is where the check is forgotten
 
 ## Mass-assignment probes
 
 On every create/update: send the object's own fields plus one privileged extra at a
-time — `role`, `isAdmin`, `owner_id`, `user_id`, `tenant_id`, `price`, `plan_id`,
+time - `role`, `isAdmin`, `owner_id`, `user_id`, `tenant_id`, `price`, `plan_id`,
 `verified`, `staff`, `permissions[]`. A 200 that persists the extra is a finding.
 
 ## Special flows
@@ -64,25 +64,25 @@ time — `role`, `isAdmin`, `owner_id`, `user_id`, `tenant_id`, `price`, `plan_i
 - **Share/invite/collaborate:** as B, invite into A's context; accept A's invite from
   B's other identity; over-accept (a member token granting owner).
 - **Claim flows:** as B (and signed out), create records carrying A's keys (labels,
-  instance ids, emails) — does the flow attach B to A's world, or A to B's?
+  instance ids, emails) - does the flow attach B to A's world, or A to B's?
 - **Adoption:** as B, prove an inbox/address that A already uses (magic link to A's
-  address on a legacy flow) — does B land in A's account, and does A's old session
+  address on a legacy flow) - does B land in A's account, and does A's old session
   die? (`specs/03`)
 - **Aggregates:** as B, run counts/lists/searches that would include A's rows if
-  unscoped — compare with ground truth.
+  unscoped - compare with ground truth.
 
 ## Evidence
 
 For every hit: the exact request (method, path, headers minus secrets, body) and
 response, plus before/after of A's record. Save under `evidence/F-NNN/`. For every
 *refusal* on a priority endpoint, one line in the endpoint row ("B→A refused,
-404") — that's the blocked-attacks inventory.
+404") - that's the blocked-attacks inventory.
 
 ## Stop conditions
 
 Rate-limited per rules of engagement; stop an endpoint after proof. If a whole
 *class* of endpoints shares a helper (scoped lookup), proving the helper twice is
-enough — note the class in the finding, don't re-probe all fifty.
+enough - note the class in the finding, don't re-probe all fifty.
 
 ## Common outcomes
 

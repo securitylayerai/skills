@@ -1,9 +1,9 @@
 ---
 name: security-layer-phase-5-report
-description: Phase 5 of a Security Layer Skills engagement — assemble, calibrate, and deliver the report; update known-traps. Load when asked to "write the security report", "summarize findings", or when an engagement's phases are done.
+description: Phase 5 of a Security Layer Skills engagement - assemble, calibrate, and deliver the report; update known-traps. Load when asked to "write the security report", "summarize findings", or when an engagement's phases are done.
 ---
 
-# Phase 5 — Report
+# Phase 5 - Report
 
 **Input:** findings + ledger + evidence · **Output:** `report.md` +
 `references/known-traps.md` updates · **Spec:** `specs/17-reporting-and-remediation.md`
@@ -21,7 +21,7 @@ its first paragraph of scope. The coverage statement is the report's license.
 ### 2. Calibrate every finding
 
 - **Independent verification first:** every Critical and High finding is
-  re-verified by a fresh reviewer — not its finder, not its lane — who walks
+  re-verified by a fresh reviewer - not its finder, not its lane - who walks
   the code path against the finding's trace before it reaches the report. The
   verifier confirms the trace hop by hop, or the finding is corrected,
   downgraded, or refuted (a refutation moves it to blocked-attacks with the
@@ -41,7 +41,7 @@ its first paragraph of scope. The coverage statement is the report's license.
 - Executive summary: worst three, in operator language (data, money, access).
 - Scope and coverage (from step 1).
 - Findings by severity (ties: exploit ease), rendered from finding files.
-- Blocked attacks: the defenses proven during the engagement, with file:line —
+- Blocked attacks: the defenses proven during the engagement, with file:line -
   this is the completeness evidence and next engagement's starting map.
 - Remediation roadmap: risk-reduction per effort, shapes over spots, interim
   mitigations marked interim, dependencies between fixes noted.
@@ -53,21 +53,21 @@ its first paragraph of scope. The coverage statement is the report's license.
 
 The deliverable engineering agents pick up: severity-sorted table of every finding,
 the remediation queue (severity first, then `Blocks:` dependencies), the shape
-rollup (one helper fix resolving five findings beats five PRs — surface it), and
-the follow-ups section. Derived from the finding files — nothing new is decided
+rollup (one helper fix resolving five findings beats five PRs - surface it), and
+the follow-ups section. Derived from the finding files - nothing new is decided
 here, only organized.
 
 ### 5. Enrich findings with ownership
 
-For each finding, attach who last touched the affected code —
-`git log --format='%an' --since='6 months ago' -- <finding's files>` —
+For each finding, attach who last touched the affected code -
+`git log --format='%an' --since='6 months ago' -- <finding's files>` -
 recent committers recorded in the finding's front matter and the INDEX's
 owner column. Findings route to people who know the code; the retest loop
 and the roadmap both use it. Cheap, read-only, worth doing before handover.
 
 ### 6. Update `references/known-traps.md`
 
-Every confirmed finding adds its **shape** — one line for the shape, the rule new
+Every confirmed finding adds its **shape** - one line for the shape, the rule new
 code must follow, the check that proves it. Same PR as the eventual fix or when its
 story is filed; never "later". Format is at the top of that file.
 
@@ -94,13 +94,13 @@ story is filed; never "later". Format is at the top of that file.
 - [ ] `report.md` complete and calibrated
 - [ ] **Findings validated**: `node tools/validate-findings.cjs
       engagements/<slug>` passes (0 errors; warnings allowed) where Node is
-      available — an invalid findings set is the `incomplete` terminal state,
+      available - an invalid findings set is the `incomplete` terminal state,
       never a silent pass. Where Node is unavailable, the manual calibration
       checklist above governs; record the tool gap in the engagement log.
 - [ ] Coverage statement computed from the ledger
-- [ ] `findings/INDEX.md` generated — every finding, sorted, queued
+- [ ] `findings/INDEX.md` generated - every finding, sorted, queued
 - [ ] Every finding is a self-contained work order (reproduction, locations,
-      suggested solution, acceptance test — per `templates/finding.md`)
+      suggested solution, acceptance test - per `templates/finding.md`)
 - [ ] Known-traps updated for every confirmed finding
 - [ ] Test-data cleanup list delivered
 - [ ] Criticals notified

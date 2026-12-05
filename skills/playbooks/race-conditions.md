@@ -1,4 +1,4 @@
-# Playbook — race conditions
+# Playbook - race conditions
 
 **Spec:** `specs/11` · **Requires:** authorized environment, prefixed test accounts ·
 **Rule:** never race real users or real money.
@@ -19,7 +19,7 @@ The static pass marks every check-then-act it finds. Race those first:
 Per candidate, fire **N concurrent identical requests** as one prefixed test
 account:
 
-- N = 20–100 (start 20; escalate only if results are ambiguous)
+- N = 20-100 (start 20; escalate only if results are ambiguous)
 - All requests as close to simultaneous as possible: parallel connections, no
   serialization by a single client (see the recipe below)
 - Where the product provides an idempotency key: send the *same* key in all (the
@@ -41,7 +41,7 @@ seq "$N" | xargs -P "$N" -I{} curl -s -o /dev/null -w "%{http_code}\n" \
 # then compare state: SELECT COUNT(*) ... where name like 'redteam-%'
 ```
 
-(Python/Node equivalents fine — the requirements are true parallelism and
+(Python/Node equivalents fine - the requirements are true parallelism and
 state-based verification.)
 
 ## Verdict rules
@@ -52,7 +52,7 @@ state-based verification.)
 - **Defended:** exactly one effect across multiple bursts, *and* the mechanism is
   visible in code (unique constraint, atomic `UPDATE ... WHERE`, lock, serialized
   transaction). Name the mechanism in the blocked-attacks inventory.
-- **Ambiguous:** inconsistent results across runs — re-run once; if still mixed,
+- **Ambiguous:** inconsistent results across runs - re-run once; if still mixed,
   file as Suspected with the mixed evidence (the inconsistency is itself signal).
 
 ## One-time token reuse (special case)
@@ -64,7 +64,7 @@ catches the TOCTOU even when a flag check exists.
 ## Money double-spend (special case)
 
 With test cards only: two concurrent checkouts of the same test item/coupon/balance.
-Compare processor records vs local state — the processor's record is truth
+Compare processor records vs local state - the processor's record is truth
 (`specs/11`).
 
 ## Evidence
@@ -78,6 +78,6 @@ the finding).
 
 - Coupon/quota race without atomic check: High
 - Double-submit creating duplicate paid state: High
-- One-time token redeemable twice: Medium–High
+- One-time token redeemable twice: Medium-High
 - Balance over-spend: High
 - Defended via unique constraint (visible in code): blocked-attacks inventory

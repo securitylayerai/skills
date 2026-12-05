@@ -1,21 +1,21 @@
-# 07 — Sessions, tokens, and CSRF
+# 07 - Sessions, tokens, and CSRF
 
 **OWASP:** A01:2021, A07:2021 · **API Top 10:** API2:2023 · **ASVS:** V3 · **WSTG:**
 SESS · **Playbook:** `playbooks/session-and-csrf-probes.md`
 
-The attacker's goal: reuse, forge, fix, or ride someone else's session — or get the
+The attacker's goal: reuse, forge, fix, or ride someone else's session - or get the
 victim's browser to make a request they didn't intend.
 
 ## Sessions
 
 - **Cookie attributes:** `Secure`, `HttpOnly`, and a `SameSite` chosen deliberately.
   `SameSite=None` (needed when the app is embedded cross-site) is fine **only** with an
-  explicit cross-site write guard — see CSRF below.
+  explicit cross-site write guard - see CSRF below.
 - **Fixation:** session id regenerated on login and on privilege change? A pre-login
   session id controlled by the attacker that survives login is takeover.
 - **Rotation on privilege change:** staff elevation, MFA add, account merge.
 - **Invalidation:** logout kills the server-side session (and refresh tokens / issued
-  API tokens if the model allows) — not just clears the cookie. Password change /
+  API tokens if the model allows) - not just clears the cookie. Password change /
   email change / account adoption cuts every prior session and token (`specs/03`
   cross-ref).
 - **Session store:** what's stored in the cookie vs server-side? Anything signed but
@@ -29,33 +29,33 @@ The browser attack: another site makes the victim's browser send an authenticate
 request. Guards, in descending reliability:
 
 1. **Token-based CSRF:** per-session token, verified server-side on every
-   cookie-authenticated write — JSON endpoints included (framework defaults that skip
+   cookie-authenticated write - JSON endpoints included (framework defaults that skip
    `.json` requests are a hole). Token must be unguessable and not accepted from
    headers the attacker can set cross-site without preflight.
-2. **`Sec-Fetch-Site` / `Origin` checks:** modern, cheap, effective — verify against
+2. **`Sec-Fetch-Site` / `Origin` checks:** modern, cheap, effective - verify against
    the request's actual site, fall back gracefully for old browsers.
 3. **`SameSite` cookies:** helps, but `SameSite=None` apps need 1 or 2 anyway.
 
 What breaks each guard:
 
 - Guard skipped for a content type ("we're JSON, browsers can't send JSON
-  cross-site" — they can, via `fetch` with preflight *allowed* by CORS, or via forms
+  cross-site" - they can, via `fetch` with preflight *allowed* by CORS, or via forms
   with `text/plain` tricks).
 - **`_method` overrides:** a plain form POST with `_method=delete` becomes DELETE
-  server-side with no preflight — CORS never runs. Treat every override-able write as
+  server-side with no preflight - CORS never runs. Treat every override-able write as
   cross-site reachable.
-- Token not required on a route ("it's only an API route" — cookies ride APIs too).
+- Token not required on a route ("it's only an API route" - cookies ride APIs too).
 - Token compared non-constant-time (usually theoretical; note with crypto spec).
 
 ## Bearer tokens and JWTs
 
 - `alg` pinned; `none` rejected; HS/RS confusion impossible (a token signed with the
-  public key's *content* as an HMAC secret — see `specs/13`).
+  public key's *content* as an HMAC secret - see `specs/13`).
 - `exp` enforced server-side (never trust the client's claim); `nbf`; `iss`/`aud`
   checked; user still exists and is still active on each use.
 - **Where a route requires a bearer, identity comes from that bearer:** a route that
   checks only that a bearer is *present* (then falls back to the session cookie) lets
-  any sibling origin ride the cookie with `Bearer x` — the presence-only trap in
+  any sibling origin ride the cookie with `Bearer x` - the presence-only trap in
   known-traps.
 - Storage: localStorage/sessionStorage multiplies XSS blast radius (`specs/12`
   cross-ref); httpOnly cookies preferred where the model allows.
@@ -63,14 +63,14 @@ What breaks each guard:
 - Token exchange/handoff tokens: single-use, short expiry, bound to the flow that
   issued them (see `specs/03` for the flow rules).
 - Logout invalidates bearer tokens where the model allows (denylist/JTI or short
-  expiry — record which).
+  expiry - record which).
 
 ## OAuth (session side)
 
 - `state` unguessable and bound to the initiating session (see `specs/03` for the full
   flow rules).
 - Post-login redirects: `return_to`/`next`/`redirect` params validated as same-site
-  paths — `\A/` not followed by `/` or `\`, no control characters, no `javascript:` —
+  paths - `\A/` not followed by `/` or `\`, no control characters, no `javascript:` -
   re-checked at the point of use, not just at storage. Full URLs to other hosts only
   with a signature. Open redirects are `specs/09`'s sibling; login-flow redirects are
   session-hijack adjacent (the OAuth popup tab-drop).

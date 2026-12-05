@@ -1,20 +1,20 @@
 # Known traps
 
 Vulnerability **shapes** (not instances) that have bitten somewhere before. Every
-engagement checks new and reviewed code against every entry here — a shape found again
+engagement checks new and reviewed code against every entry here - a shape found again
 is a repeat finding, which is worse than a new one.
 
 ## Keeping this list
 
-- **A confirmed finding adds its shape** — in the same PR as the fix, or when its
+- **A confirmed finding adds its shape** - in the same PR as the fix, or when its
   story is filed if the fix comes later. Audits, pen tests, reviews, and incidents
   all count.
 - **Name the shape, not the instance.** "Contacts controller skips CSRF" fixes one
   controller; "a cookie-authenticated write with no cross-site check" stops the next
   one.
-- **Each entry names its check** — the request or test that proves the code complies.
+- **Each entry names its check** - the request or test that proves the code complies.
 - Entries are removed only when the shape can no longer be built (a lint rule, a
-  type, a shared helper every route must pass through) — and the PR says which.
+  type, a shared helper every route must pass through) - and the PR says which.
 - Generic seed shapes below have **Found:** blank; fill the date/engagement when one
   bites. The list grows per organization and per engagement; it is never trimmed for
   tidiness.
@@ -25,19 +25,19 @@ is a repeat finding, which is worse than a new one.
 ### <shape, one line>
 **Rule:** <what code must do>
 **Check:** <the request or test that proves it>
-**Found:** <engagement / date — fill when it bites>
+**Found:** <engagement / date - fill when it bites>
 ```
 
 ---
 
 ### A redirect target taken from request params
 **Rule:** a `return_to`/`next`/`redirect` value is stored and read only as a
-same-site path — a leading `/` not followed by `/` or `\`, no control or whitespace
-characters — re-checked where it is read, not just where it is stored. A full URL
+same-site path - a leading `/` not followed by `/` or `\`, no control or whitespace
+characters - re-checked where it is read, not just where it is stored. A full URL
 to another host only with a signature. Values interpolated into `<script>` contexts
 are JSON-escaped and raw-marked safely.
 **Check:** the login/redirect endpoint with `%2F%2Fexample.com`, `%5C%2Fexample.com`,
-`%2F%09%2Fexample.com`, and `javascript:alert(1)` — each lands on-site.
+`%2F%09%2Fexample.com`, and `javascript:alert(1)` - each lands on-site.
 **Found:**
 
 ### A security control behind an env flag no environment sets
@@ -52,7 +52,7 @@ config; every gate is explicitly set where the code runs.
 ### A client IP taken from the first `X-Forwarded-For` entry
 **Rule:** rate limits, bans, and allowlists key on the IP derived from the trusted
 proxy chain (framework's remote-ip with trusted proxies configured, or the CDN's
-real-IP header), never the first XFF entry — callers can forge it and proxies append
+real-IP header), never the first XFF entry - callers can forge it and proxies append
 the truth after it.
 **Check:** a request with `X-Forwarded-For: 203.0.113.9` is counted against the
 real client IP, not 203.0.113.9.
@@ -60,7 +60,7 @@ real client IP, not 203.0.113.9.
 
 ### A cookie-authenticated write with no cross-site check
 **Rule:** every state-changing request authenticated by a cookie rejects cross-site
-requests (`Sec-Fetch-Site`/`Origin`) or uses a CSRF token — JSON endpoints
+requests (`Sec-Fetch-Site`/`Origin`) or uses a CSRF token - JSON endpoints
 included, and method overrides included (a form POST with `_method=delete` becomes
 DELETE with no preflight). CORS is not a write guard.
 **Check:** the write with `Origin: https://evil.example` and
@@ -70,14 +70,14 @@ is refused.
 
 ### A limit enforced only in a wrapper
 **Rule:** a rate limit (or entitlement check) lives at the endpoint doing the work.
-A wrapper (proxy, BFF, gateway, agent tool boundary, admin UI) may add its own —
+A wrapper (proxy, BFF, gateway, agent tool boundary, admin UI) may add its own -
 never replace it.
 **Check:** burst the endpoint directly, past its own limit, and expect 429.
 **Found:**
 
 ### A consent flag supplied by the caller (or a model) treated as approval
-**Rule:** a `confirmed`/`approved`/`consent` argument in a request — including one
-a model fills in on an agent tool — is an accident guard, not the user's approval.
+**Rule:** a `confirmed`/`approved`/`consent` argument in a request - including one
+a model fills in on an agent tool - is an accident guard, not the user's approval.
 Consent for irreversible or outbound actions reaches the server from the user through
 a path the caller can't just assert.
 **Check:** the call with every confirmation parameter set as a caller/model would set
@@ -140,7 +140,7 @@ with another account's id is refused on every branch.
 
 ### A GET that changes state
 **Rule:** a request that creates, updates, deletes, connects, or disconnects is never
-a GET — cross-site `<img>`/link tags ride cookies on GETs and skip CSRF write
+a GET - cross-site `<img>`/link tags ride cookies on GETs and skip CSRF write
 guards.
 **Check:** the route list shows no GET among state-changing actions.
 **Found:**
@@ -157,7 +157,7 @@ access grant to A's world.
 
 ### A read path that writes the viewer's context onto the record
 **Rule:** a read or editor-load path writes to a record only for its owner, and only
-with owner-owned values — never values from whoever happens to be viewing.
+with owner-owned values - never values from whoever happens to be viewing.
 **Check:** a staff member and a collaborator open a record with a blank owner-scoped
 field; the field stays blank.
 **Found:**
@@ -213,7 +213,7 @@ Ruby runs no code.
 
 ### A provider secret posted to a caller-named URL
 **Rule:** an OAuth/callback flow never takes the token-exchange URL from the
-request — the provider's endpoint is fixed or derived from signed state.
+request - the provider's endpoint is fixed or derived from signed state.
 **Check:** the callback with an attacker-host URL completes without the secret
 leaving for that host.
 **Found:**
@@ -233,13 +233,13 @@ caller-controlled header.
 
 ### Notes/labels stored as HTML and rendered raw
 **Rule:** merchant/consumer-supplied text stored for staff or merchant views is
-data — the view escapes it and constructs any links itself; `html_safe` on
+data - the view escapes it and constructs any links itself; `html_safe` on
 stored content is a stored-XSS in the reader's session.
 **Check:** a label/note containing an `<img onerror>` renders as inert text.
 **Found:**
 
 ### An auth filter defined with an empty body
-**Rule:** a controller's guard methods have the guard's body — an empty
+**Rule:** a controller's guard methods have the guard's body - an empty
 `def requires_valid_user` silently unguards every action relying on it.
 **Check:** each action hit signed-out is refused; grep for empty guard defs.
 **Found:**
@@ -247,7 +247,7 @@ stored content is a stored-XSS in the reader's session.
 ### An authentication path whose only proof is public data
 **Rule:** a sign-in requires a secret the attacker can't derive (a token the
 integration holds, an HMAC over the payload, a platform signature). Public
-attributes (email, site URL, username) may locate the user — never
+attributes (email, site URL, username) may locate the user - never
 authenticate them.
 **Check:** the flow with correct public data but no/invalid token is refused.
 **Found:**

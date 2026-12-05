@@ -1,11 +1,11 @@
-# Stack guides — routes, sinks, and idioms per stack
+# Stack guides - routes, sinks, and idioms per stack
 
 Per-stack orientation for phases 1 and 2: how to enumerate entry points, where the
 dangerous sinks live, what correct authorization looks like. When a construct here is
 unfamiliar, learn it before judging code that uses it.
 
 **Safe twins:** for every dangerous pattern there is a safe twin that differs by one
-token — flag the dangerous form, never the safe one. The table at the end of this file
+token - flag the dangerous form, never the safe one. The table at the end of this file
 pairs them per stack; read a sink's safe twin before eliminating or flagging (a lane
 that only knows the dangerous half produces both false positives and missed patterns).
 Adapted from deepsec's matcher counter-examples.
@@ -34,7 +34,7 @@ JWT: `jwt.verify` without `algorithms`; randomness: `Math.random` for tokens;
 TLS-off: `rejectUnauthorized: false`, `NODE_TLS_REJECT_UNAUTHORIZED`.
 
 **Frontend:** client vs server code split conventions (server-only files, import
-boundaries) decide secret exposure — a secret imported into client code ships in the
+boundaries) decide secret exposure - a secret imported into client code ships in the
 bundle; source maps (`*.map`) in production.
 
 ## Ruby / Rails
@@ -45,13 +45,13 @@ bundle; source maps (`*.map`) in production.
 
 **Authz idioms:** `current_user.things.find(params[:id])` (scoped), `has_access?`
 helpers, `cancancan`/`pundit` policies. Mass assignment: `params.permit(...)`
-allowlists — `update(params)` without permit is the hole.
+allowlists - `update(params)` without permit is the hole.
 
 **Sinks:** `system`, backticks, `popen`, `IO.popen`; `eval`, `send`/`public_send`
 with user strings, `constantize`; `ERB.new(user_input).result` (SSTI), template
 auto-escape opt-outs: `raw`, `html_safe`, `<%==` (values that were "already JSON"
 need `json_escape(v.to_json)`); `YAML.load` (use `safe_load`), `Marshal.load`,
-`Oj.load` modes; `open-uri` (`open(url)` — SSRF); AR: `.where("... #{x}")`,
+`Oj.load` modes; `open-uri` (`open(url)` - SSRF); AR: `.where("... #{x}")`,
 `.order(params[:sort])`, `.group`, `.find_by_sql`, `Arel.sql`; files:
 `File.read/send_file` with user paths; `redirect_to(user_value)`.
 
@@ -65,7 +65,7 @@ initializers; `config.force_ssl`.
 viewsets), Flask (`@app.route`, blueprints), FastAPI (`@app.get` decorators,
 routers). Admin surfaces: Django `/admin/`, DRF browsable API.
 
-**Authz idioms:** `Model.objects.filter(user=request.user)` (scoped querysets —
+**Authz idioms:** `Model.objects.filter(user=request.user)` (scoped querysets -
 never `get(pk=...)` unscoped), `get_object_or_404(QuerySet, pk=...)` with a scoped
 queryset, DRF `permission_classes`, `has_object_permission`.
 
@@ -73,7 +73,7 @@ queryset, DRF `permission_classes`, `has_object_permission`.
 or string commands; `pickle.loads`, `yaml.load` (use `safe_load`); SQL: raw
 cursors, `.extra(where=...)`, `text(f"...{x}")` without bind params; files:
 `open(user_path)`, `send_file` (safe: `send_from_directory`); templates: Django/Jinja
-auto-escape by default — opt-outs `|safe`, `mark_safe`, `autoescape=False`,
+auto-escape by default - opt-outs `|safe`, `mark_safe`, `autoescape=False`,
 `render_template_string`; `redirect(user_value)`; `requests.get(url)` with user
 URLs; randomness: `random` for tokens (use `secrets`); config: `DEBUG=True`,
 `ALLOWED_HOSTS`.
@@ -104,7 +104,7 @@ middleware or context; check the middleware sets identity the handler actually r
 
 **Sinks:** `exec.Command` with `sh -c` and concatenated strings (safe: separate
 argv args); `html/template` auto-escapes, `text/template` does not; SQL: database/sql
-parameterizes naturally — `fmt.Sprintf` into query strings is the hole; files:
+parameterizes naturally - `fmt.Sprintf` into query strings is the hole; files:
 `os.Open`, `filepath.Join` with user input (also `..` survives Join in middle
 positions); randomness: `math/rand` for tokens (use `crypto/rand`); races: check
 mutex/atomicity around check-then-act; `unsafe`, `reflect` on user data.
@@ -124,7 +124,7 @@ input (`parseExpression`, `@Value` dynamic); deserialization: `ObjectInputStream
 Jackson polymorphic `@JsonTypeInfo`, XStream; SQL: MyBatis `${}` (injection) vs
 `#{}` (bound), JPA `@Query` with concatenation; SSTI: Freemarker/Velocity with user
 templates; files: `new File(userPath)`, `Files.read`; actuator endpoints
-(`/actuator/*`) — exposure is config; CSRF disabled in Security config; JSP scriptlets
+(`/actuator/*`) - exposure is config; CSRF disabled in Security config; JSP scriptlets
 (`<%= %>`) vs JSTL (escaped).
 
 ## C# / .NET
@@ -134,7 +134,7 @@ minimal APIs (`MapGet/MapPost`), `[Authorize]`/`[AllowAnonymous]` attributes and
 policy configurations.
 
 **Sinks:** `Process.Start`; deserialization: `BinaryFormatter` (dangerous),
-`Json.NET` with `TypeNameHandling`; SQL: EF Core LINQ translates safely —
+`Json.NET` with `TypeNameHandling`; SQL: EF Core LINQ translates safely -
 `FromSql`/`ExecuteSql` with interpolation is the hole, `SqlCommand` string
 concatenation; Razor: `@` escapes, `@Html.Raw` doesn't; files: `Path.Combine`
 with user input (`..` survives in middle segments); randomness: `Random` for tokens
@@ -143,7 +143,7 @@ with user input (`..` survives in middle segments); randomness: `Random` for tok
 ## GraphQL (any stack)
 
 **Discovery:** introspection query (off in prod?), schema files, persisted-query
-registries. **Checks:** field-level authz in resolvers (not just operation-level —
+registries. **Checks:** field-level authz in resolvers (not just operation-level -
 relations are IDOR paths), depth/complexity limits, pagination caps, error shapes,
 mutations with the two-account matrix, batching abuse (N operations per request as
 brute-force/limit bypass), subscriptions auth per event.
@@ -155,7 +155,7 @@ consumer registrations. **Checks:** auth via interceptors must cover **every**
 method (a method added without the interceptor is unauthenticated), message size
 limits, reflection exposure, consumer-side scoping of producer-supplied fields.
 
-## Safe twins — dangerous pattern ↔ its safe twin
+## Safe twins - dangerous pattern ↔ its safe twin
 
 Before flagging, confirm which side of the pair the code is on. One token apart,
 opposite verdicts.
@@ -188,10 +188,10 @@ opposite verdicts.
 ## Cross-cutting, all stacks
 
 - **Server vs client split:** find the convention (file suffixes, import
-  boundaries, build entries) — secrets on the wrong side ship to browsers.
-- **Env/config:** every security-relevant conditional — who sets it, in every
+  boundaries, build entries) - secrets on the wrong side ship to browsers.
+- **Env/config:** every security-relevant conditional - who sets it, in every
   environment (`specs/02`).
-- **"The framework handles it":** verify for *this* route — conventions have
+- **"The framework handles it":** verify for *this* route - conventions have
   exceptions per content-type, method, or filter list (`specs/06`, `specs/07`).
 - **Multi-stack repos:** run each stack's section; findings compare within their
   stack's idioms, not across.

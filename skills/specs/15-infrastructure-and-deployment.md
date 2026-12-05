@@ -1,4 +1,4 @@
-# 15 — Infrastructure and deployment
+# 15 - Infrastructure and deployment
 
 **OWASP:** A05:2021 Security Misconfiguration · **API Top 10:** API8:2023 ·
 **ASVS:** V14, V9 · **WSTG:** CONFIG
@@ -13,13 +13,13 @@ read what the platform leaks.
   healthchecks, exposed ports beyond the needed ones.
 - Compose files: host binds (`0.0.0.0:`), privileged services, shared volumes with
   secrets, networks spanning trust zones, database ports published to the host.
-- Image scanning (trivy/grype — `tools/toolchain.md`) on the built image.
+- Image scanning (trivy/grype - `tools/toolchain.md`) on the built image.
 
 ## Orchestrator and deploy config (helm/k8s/values)
 
 - Service accounts: which pods run as which SA; automount of token where unused;
   privileged/`hostNetwork`/`hostPath` holdouts.
-- Secrets: in values files/configmaps (plaintext — a finding), mounted files, env
+- Secrets: in values files/configmaps (plaintext - a finding), mounted files, env
   from secrets; image pull secrets scoping.
 - Network policies: default-deny between namespaces? Databases reachable from every
   workload? Admin surfaces on the internal network *is* the boundary (`specs/09`
@@ -59,9 +59,9 @@ middleware/proxy config statically):
 - Debug/development modes off in prod (framework and per-app: error pages, verbose
   logging, dev error handlers).
 - Internal/ops surfaces: admin panels, metrics (`/metrics`, prometheus), debug
-  (`/debug`), job UIs — network-restricted or auth'd; "internal only" that the
+  (`/debug`), job UIs - network-restricted or auth'd; "internal only" that the
   ingress doesn't actually enforce is a finding.
-- Environment parity: the flag that's set in staging but not prod (or vice versa —
+- Environment parity: the flag that's set in staging but not prod (or vice versa -
   either direction can be the hole; `specs/02`'s unset-flag trap is config *and*
   code).
 - Database: network exposure, auth, migrations containing credentials, seed users in

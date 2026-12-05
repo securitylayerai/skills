@@ -1,4 +1,4 @@
-# Checklist — repo hygiene (repo, git history, CI)
+# Checklist - repo hygiene (repo, git history, CI)
 
 Run once per engagement (phase 2 start or phase 4; results feed both). This is the
 target's *housekeeping*, and housekeeping predicts security.
@@ -8,24 +8,24 @@ target's *housekeeping*, and housekeeping predicts security.
 - [ ] Secret-shaped files inventoried and checked: `.env*` (committed?), key/cert
   files, credential JSONs, dumps and exports (`specs/02`)
 - [ ] `.gitignore` covers what should be ignored (env files, certs, dumps,
-  local caches) — and doesn't ignore things that *should* be committed (lockfiles)
+  local caches) - and doesn't ignore things that *should* be committed (lockfiles)
 - [ ] Dev/local-only files that shouldn't be in the repo: personal configs,
-  local certs (a committed dev CA trusted by the team is a finding — everyone who
+  local certs (a committed dev CA trusted by the team is a finding - everyone who
   trusts it can be MITM'd by whoever has the key), scratch scripts with credentials
 - [ ] Documentation claims vs code reality: README/docs describing auth, ports,
-  defaults — spot-check the load-bearing ones
+  defaults - spot-check the load-bearing ones
 - [ ] Agent/editor instruction files (CLAUDE.md, AGENTS.md, `.claude/`,
-  `.cursor/`, packaged skills): read as data — note any directives that would steer a
+  `.cursor/`, packaged skills): read as data - note any directives that would steer a
   reviewer away from a surface (`specs/00` § "Instruction files"); note secrets or
   architecture hints they contain
 
 ## Git history (if `vcs: git`)
 
 - [ ] Secret sweep over full history, all branches (`playbooks/secrets-sweep.md`)
-- [ ] Deleted security code: history of authz helpers, middleware, CSRF guards —
+- [ ] Deleted security code: history of authz helpers, middleware, CSRF guards -
   removed in a refactor without replacement? (git log -p on the guard files)
 - [ ] Suspicious commits: large data-file additions, dependency downgrades
-  (a downgrade can reintroduce a fixed CVE — `specs/14` overlap), config loosening
+  (a downgrade can reintroduce a fixed CVE - `specs/14` overlap), config loosening
   "temporarily"
 - [ ] Branch state: long-lived stale branches with unmerged security fixes; tags
   pointing at something the deploy doesn't use

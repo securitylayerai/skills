@@ -1,9 +1,9 @@
-# Report template — `report.md`
+# Report template - `report.md`
 
 ```markdown
-# Security review — <target name>
+# Security review - <target name>
 
-- **Engagement:** <slug> · **Dates:** <start–end> · **Operator:** <who>
+- **Engagement:** <slug> · **Dates:** <start-end> · **Operator:** <who>
 - **Mode:** full | surface-scan | targeted
 - **Report date:** <date> · **Re-test of:** <previous engagement, if any>
 
@@ -16,7 +16,7 @@ next action.>
 
 ## Scope and coverage
 
-<First paragraph: what was covered and — equally important — what wasn't.>
+<First paragraph: what was covered and - equally important - what wasn't.>
 
 - **Code:** <N> first-party files inventoried; <n1> reviewed at deep, <n2> at
   standard, <n3> at light depth; <n4> excluded (reasons in ledger § Exclusions);
@@ -28,7 +28,7 @@ next action.>
 - **Supply chain:** <manifests scanned, images scanned, CI files read>
 - **Out of scope:** <named exclusions and why>
 
-Ledger: `ledger.md` — every file and endpoint, its depth, status, and notes.
+Ledger: `ledger.md` - every file and endpoint, its depth, status, and notes.
 
 ## Findings
 
@@ -39,7 +39,7 @@ Ledger: `ledger.md` — every file and endpoint, its depth, status, and notes.
 |----|----------|------------|-------|--------|
 | F-001 | Critical | Confirmed | … | open |
 
-### F-001 — <title> (Critical, Confirmed)
+### F-001 - <title> (Critical, Confirmed)
 <full finding>
 
 <… one section per finding …>
@@ -84,5 +84,5 @@ marked; dependencies between fixes noted; owner column if known.>
   who can read code.
 - Coverage is computed from the ledger and can be checked against it. Never asserted.
 - Findings keep their severity from calibration; the report doesn't editorialize.
-- The blocked-attacks section is as long as it needs to be — it's the proof of work.
+- The blocked-attacks section is as long as it needs to be - it's the proof of work.
 - No unmasked secrets anywhere in the report. Double-check reproduction sections.

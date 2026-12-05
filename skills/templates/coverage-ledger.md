@@ -1,31 +1,31 @@
-# Coverage ledger template — `ledger.md`
+# Coverage ledger template - `ledger.md`
 
 The engagement's memory and the coverage statement's source. Every number in the report
 is computed from this file. Keep it current after every batch; it must survive a
 handoff to a fresh reviewer.
 
 ```markdown
-# Coverage ledger — <slug>
+# Coverage ledger - <slug>
 
 ## Engagement log (append-only)
 
 | When | Phase | What happened / next action |
 |------|-------|------------------------------|
 | 2026-12-04 10:00 | 1 | Recon complete; priorities set; phase 2 starts at apps/api/routes/ |
-| 2026-12-04 12:30 | 2 | 40 files deep-reviewed (findings F-001–F-004); stopping; resume: packages/auth/ |
+| 2026-12-04 12:30 | 2 | 40 files deep-reviewed (findings F-001-F-004); stopping; resume: packages/auth/ |
 | 2026-12-05 09:00 | 3 | Local env up; accounts redteam-a / redteam-b created; two-account playbook started |
 
 **Rules of engagement notes:** <deviations, authorizations, sign-offs, incident
-notifications — with dates and who approved>
+notifications - with dates and who approved>
 
 ## Coverage stats (recompute when updating)
 
 | | Count |
 |---|---|
 | Files inventoried | |
-| reviewed — deep | |
-| reviewed — standard | |
-| reviewed — light | |
+| reviewed - deep | |
+| reviewed - standard | |
+| reviewed - light | |
 | excluded (reasons below) | |
 | pending | |
 | Endpoints inventoried | |
@@ -33,7 +33,7 @@ notifications — with dates and who approved>
 | Endpoints dynamically probed | |
 | Findings open / fixed / follow-ups | |
 
-## File inventory — <app 1>
+## File inventory - <app 1>
 
 <One section per app / first-party root. Rows per file. Depth per specs/00 rubric.
 Statuses: pending | in-progress | reviewed | excluded.>
@@ -46,7 +46,7 @@ Statuses: pending | in-progress | reviewed | excluded.>
 
 <… every file …>
 
-## File inventory — <app 2 / package>
+## File inventory - <app 2 / package>
 
 <same table>
 
@@ -54,14 +54,14 @@ Statuses: pending | in-progress | reviewed | excluded.>
 
 | App | Method + path | Auth | Authorization (named check) | Tenant IDs | Side effects | Outbound | Rate limit | Status | Findings |
 |-----|---------------|------|------------------------------|-----------|--------------|----------|------------|--------|----------|
-| api | POST /api/widgets | cookie session | scoped lookup: user.widgets.where(id) in handler | widgetId | creates row | — | 60/min per user | reviewed, probed | F-002 |
-| api | POST /hooks/pay | webhook HMAC | signature over raw body (Hooks#verify) | — | marks paid | payment api | none | reviewed | F-005 |
+| api | POST /api/widgets | cookie session | scoped lookup: user.widgets.where(id) in handler | widgetId | creates row | - | 60/min per user | reviewed, probed | F-002 |
+| api | POST /hooks/pay | webhook HMAC | signature over raw body (Hooks#verify) | - | marks paid | payment api | none | reviewed | F-005 |
 
 <Auth column: mechanism(s). Authorization column: the named check or "auth
 middleware only" (= finding candidate per specs/04). Statuses: mapped | reviewed |
 probed | n/a.>
 
-## Input inventory (dispositions — no silent drops)
+## Input inventory (dispositions - no silent drops)
 
 <One row per caller-supplied input field on every reviewed endpoint: every
 input ends the review with an explicit disposition. Candidates are hypotheses
@@ -76,7 +76,7 @@ until dispositioned.>
 
 Dispositions: `traced-to-sink` (followed to its sink, verdict recorded) ·
 `tested-safe` (defense verified, catalog citation) · `eliminated` (citation:
-defense file:line, type constraint, or non-attacker origin — no citation, no
+defense file:line, type constraint, or non-attacker origin - no citation, no
 elimination). An input used in three places is three traces; a safe path never
 clears the other paths.
 
@@ -89,7 +89,7 @@ clears the other paths.
 | apps/web/src/generated/ | codegen output; generator reviewed instead |
 
 <Every exclusion has a reason. Generated code whose generator takes untrusted input
-gets the generator reviewed instead — note it here.>
+gets the generator reviewed instead - note it here.>
 
 ## Re-classifications
 
@@ -112,6 +112,6 @@ gets the generator reviewed instead — note it here.>
   deleted.
 - The engagement log is append-only. Resuming = read the last log line + next pending
   row.
-- The stats block is recomputed whenever the report needs it — not estimated.
+- The stats block is recomputed whenever the report needs it - not estimated.
 - If a whole directory shifts depth, add it to Re-classifications, don't rewrite
   history.

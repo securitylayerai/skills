@@ -16,7 +16,7 @@ substitute for reading the specs.
 | A06:2021 | Vulnerable and Outdated Components | 14 |
 | A07:2021 | Identification and Authentication Failures | 03, 07 (sessions/tokens) |
 | A08:2021 | Software and Data Integrity Failures | 14 (supply chain), 11 (deserialization side) |
-| A09:2021 | Security Logging and Monitoring Failures | 10 (log content) — monitoring itself is out of scope unless observable |
+| A09:2021 | Security Logging and Monitoring Failures | 10 (log content) - monitoring itself is out of scope unless observable |
 | A10:2021 | Server-Side Request Forgery (SSRF) | 09 |
 
 ## OWASP API Security Top 10 (2023)
@@ -60,9 +60,9 @@ INPV→05/08/09 · ERRC→10 · CRYP→13 · BUSL→11 · CLNT→12
 
 ## Other frameworks worth citing in reports
 
-- **OWASP Top 10 for LLM Applications** — maps to spec 16 (prompt injection,
+- **OWASP Top 10 for LLM Applications** - maps to spec 16 (prompt injection,
   sensitive disclosure, excessive agency, chain of actions).
-- **CWE** — use the specific CWE in finding `Category` when it sharpens the fix
+- **CWE** - use the specific CWE in finding `Category` when it sharpens the fix
   conversation (e.g., CWE-639 IDOR, CWE-79 XSS, CWE-89 SQLi, CWE-22 traversal,
   CWE-918 SSRF, CWE-352 CSRF, CWE-284 access control).
 

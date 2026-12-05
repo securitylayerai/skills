@@ -1,7 +1,7 @@
 # Security Layer Skills engagement configuration.
 #
 # Copy to engagements/<slug>/targets.yaml and fill in. This file is committed with the
-# engagement output, so NEVER put secret values here — reference where they live
+# engagement output, so NEVER put secret values here - reference where they live
 # (environment variable names, file paths, a secrets manager entry).
 #
 # An engagement covers one target repo (which may contain many apps) at one point in time.
@@ -16,7 +16,7 @@ engagement:
 target:
   repo: /absolute/path/to/repo   # the codebase under review
   vcs: git                       # git | none (git unlocks history review in phase 4)
-  languages: [typescript, ruby]  # hints only — phase 1 recon confirms from the tree
+  languages: [typescript, ruby]  # hints only - phase 1 recon confirms from the tree
   primary_stack: node-monorepo   # free text; see references/stack-guides.md for names
   first_party_roots:             # directories whose files ALL get ledger rows (files at
     - apps/                      # repo root outside these are still inventoried; fill in
@@ -40,9 +40,9 @@ apps:
     entry_hint: app/jobs/
 
 # How to reach each environment and what is authorized there. dynamic_testing levels:
-#   none    — do not send a single request
-#   probe   — safe, read-mostly requests (auth checks, header probes, OPTIONS)
-#   full    — playbooks including state-changing probes on prefixed test data
+#   none    - do not send a single request
+#   probe   - safe, read-mostly requests (auth checks, header probes, OPTIONS)
+#   full    - playbooks including state-changing probes on prefixed test data
 environments:
   local:
     reachable: true
@@ -53,7 +53,7 @@ environments:
     reachable: false
     base_urls: [https://staging.example.com]
     dynamic_testing: none
-    credentials: "secrets manager: staging/test-users"   # where creds live — never inline
+    credentials: "secrets manager: staging/test-users"   # where creds live - never inline
   production:
     reachable: false
     base_urls: [https://example.com]
@@ -65,17 +65,17 @@ rules_of_engagement:             # defaults and full rules in specs/00-methodolo
   # per-host overrides if a playbook needs them:
   # noise_overrides:
   #   api.example.com: { requests_per_second: 5, burst: 10 }
-  budget:                       # in agent invocations — the unit the engagement
+  budget:                       # in agent invocations - the unit the engagement
                                 #   can actually count (specs/00); reserves come
                                 #   first; USD caps live in your harness/provider
     max_agent_invocations: ""  # lanes + critic + verifier calls; blank = none
-    # scope is the other real budget: files-at-depth in the ledger — the
+    # scope is the other real budget: files-at-depth in the ledger - the
     # cheapest way to cut spend is surface-scan mode or fewer deep lanes
     # an over-budget run ends incomplete with an exact reason, never silently
   test_data_prefix: redteam-     # every record this engagement creates starts with this
   destructive_payloads: never   # never | staging-only | authorized (never in prod)
   payment_testing: test-cards-only
-  brute_force: limited          # limited (a few attempts) | none — avoid locking real users
+  brute_force: limited          # limited (a few attempts) | none - avoid locking real users
   notify_on_critical: "post in the security channel"   # who to tell the moment one is found
 
 findings_policy:

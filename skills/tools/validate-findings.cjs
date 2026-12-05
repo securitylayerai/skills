@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// validate-findings.cjs — machine-check an engagement's findings against the
+// validate-findings.cjs - machine-check an engagement's findings against the
 // suite's own format (templates/finding.md + findings-index.md).
 //
 //   node tools/validate-findings.cjs <engagement-dir>
@@ -7,7 +7,7 @@
 // Errors fail the run (exit 1); warnings don't. Fields from the original
 // format are hard-required; fields added by later adoptions (fingerprint,
 // proof basis, retest, measured impact) warn when absent, so findings from
-// before an adoption still validate. No dependencies; optional tooling —
+// before an adoption still validate. No dependencies; optional tooling -
 // where Node is unavailable, the manual calibration pass still governs.
 
 "use strict";
@@ -47,7 +47,7 @@ function validateFile(file, text, errors, warnings) {
     if (!fm[f]) errors.push(`${rel}: missing required field "${f}"`);
   }
   for (const f of LATER_FIELDS) {
-    if (!fm[f]) warnings.push(`${rel}: no "${f}" field (added by a later adoption — fill for full format)`);
+    if (!fm[f]) warnings.push(`${rel}: no "${f}" field (added by a later adoption - fill for full format)`);
   }
   if (fm.Severity && !SEVERITIES.has(fm.Severity)) errors.push(`${rel}: bad Severity "${fm.Severity}"`);
   if (fm.Confidence && !CONFIDENCE.has(fm.Confidence)) errors.push(`${rel}: bad Confidence "${fm.Confidence}"`);
@@ -96,7 +96,7 @@ function main() {
   }
   for (const w of warnings) console.warn(`warn: ${w}`);
   for (const e of errors) console.error(`error: ${e}`);
-  console.log(`validated ${files.length} findings — ${errors.length} error(s), ${warnings.length} warning(s)`);
+  console.log(`validated ${files.length} findings - ${errors.length} error(s), ${warnings.length} warning(s)`);
   if (errors.length) { console.log("state: incomplete (findings failed validation)"); process.exit(1); }
   console.log("state: complete");
 }

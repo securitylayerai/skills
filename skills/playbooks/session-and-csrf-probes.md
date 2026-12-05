@@ -1,4 +1,4 @@
-# Playbook — session and CSRF probes
+# Playbook - session and CSRF probes
 
 **Specs:** `specs/07`, `specs/03` · **Requires:** authorized environment
 
@@ -24,9 +24,9 @@ order):
 4. Content-type juggling: application/json sent as text/plain form trick
 ```
 
-Record which guard fired (token, origin check, SameSite) — the blocked-attacks
+Record which guard fired (token, origin check, SameSite) - the blocked-attacks
 inventory names the mechanism. A 200 on any of the above is a finding; note *which*
-endpoints are exempt and why ("it's only an API route" is not a reason — cookies
+endpoints are exempt and why ("it's only an API route" is not a reason - cookies
 ride APIs).
 
 ## Session lifecycle

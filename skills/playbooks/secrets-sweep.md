@@ -1,25 +1,25 @@
-# Playbook — secrets sweep
+# Playbook - secrets sweep
 
 **Spec:** `specs/02` · **Safety:** read-only by design; verifying a found credential
 is a decision, not a reflex (record it in the engagement log).
 
 ## The sweep
 
-1. **Tree scan** — current working copy, all files:
+1. **Tree scan** - current working copy, all files:
 
 ```bash
 gitleaks detect --source . --report-path tool-output/gitleaks.json
 # or: trufflehog filesystem . --only-verified=false
 ```
 
-2. **History scan** — every commit, every branch (the part teams forget):
+2. **History scan** - every commit, every branch (the part teams forget):
 
 ```bash
 gitleaks detect --source . --log-opts="--all" --report-path tool-output/gitleaks-history.json
 # or: trufflehog git file://.  (also scans refs)
 ```
 
-3. **Client bundles** — built frontend output (build the app if needed):
+3. **Client bundles** - built frontend output (build the app if needed):
 
 ```bash
 grep -rEoh "(sk_live_[a-zA-Z0-9]+|AKIA[0-9A-Z]{16}|ghp_[A-Za-z0-9]{36}|xox[baprs]-[A-Za-z0-9-]+|AIza[0-9A-Za-z_-]{35})" dist/ | sort | uniq -c
@@ -50,15 +50,15 @@ DB URLs:      (postgres|mysql|mongodb(\+srv)?|redis|amqp)://[^:]+:[^@]+@
 Generic:      (api[_-]?key|secret|token|password|passwd|pwd)["' ]*[:=]
 ```
 
-Generic catches need eyeballing — most are placeholders. **Verify before filing:**
+Generic catches need eyeballing - most are placeholders. **Verify before filing:**
 is the value used in real code paths? does `.env.example` reference it (placeholder)
 or does runtime config (a secret, nothing committed)?
 
 ## Triage per hit
 
 1. Real or placeholder? (placeholder examples, docs marked "replace me", test
-   fixtures with obvious fakes — downgraded to notes)
-2. Committed where? (file:line or commit sha) — history hits note when it was
+   fixtures with obvious fakes - downgraded to notes)
+2. Committed where? (file:line or commit sha) - history hits note when it was
    removed and whether rotation followed
 3. What does it unlock? (name the system, its privilege, its scope)
 4. Client-reachable? (frontend bundle hit = worst case)

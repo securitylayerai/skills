@@ -1,9 +1,9 @@
 ---
 name: security-layer-phase-4-supply-chain-and-infra
-description: Phase 4 of a Security Layer Skills engagement — dependencies, CI/CD pipelines, containers, deployment and infrastructure review. Read-only plus scanner runs. Can run alongside phase 2. Load when asked to "audit dependencies", "review CI/CD security", "check Docker/k8s config", or when continuing an engagement.
+description: Phase 4 of a Security Layer Skills engagement - dependencies, CI/CD pipelines, containers, deployment and infrastructure review. Read-only plus scanner runs. Can run alongside phase 2. Load when asked to "audit dependencies", "review CI/CD security", "check Docker/k8s config", or when continuing an engagement.
 ---
 
-# Phase 4 — Supply chain and infrastructure
+# Phase 4 - Supply chain and infrastructure
 
 **Input:** ledger from phase 1 · **Output:** findings + updated ledger · **Specs:**
 `specs/14-dependencies-and-supply-chain.md`, `specs/15-infrastructure-and-deployment.md`
@@ -17,7 +17,7 @@ description: Phase 4 of a Security Layer Skills engagement — dependencies, CI/
 2. **Scanner passes** (`tools/toolchain.md` recipes): osv-scanner (cross-ecosystem)
    plus language natives (npm/pnpm audit, bundler-audit, pip-audit, cargo audit,
    govulncheck). Raw output → `tool-output/`.
-3. **Triage each hit for reachability** — a CVE in a dependency the app actually
+3. **Triage each hit for reachability** - a CVE in a dependency the app actually
    exercises on a trust boundary is a finding; an unreachable one is a note. This
    is code reading, not tool output.
 4. **Read the patch layer** if the repo patches/forks/vendores dependencies: what
@@ -40,7 +40,7 @@ description: Phase 4 of a Security Layer Skills engagement — dependencies, CI/
 9. **Read every Dockerfile** (USER, multi-stage, secrets in layers, COPY scope,
    healthchecks) and compose files (binds, privileged, networks, volumes).
 10. **Scan built images** where the environment allows (trivy/grype: vulns +
-    secrets) — the image is the deployable truth, not the manifest.
+    secrets) - the image is the deployable truth, not the manifest.
 11. **Image history for build secrets** (`docker history` on images the repo
     builds).
 
@@ -61,7 +61,7 @@ description: Phase 4 of a Security Layer Skills engagement — dependencies, CI/
 - **The built artifact beats the manifest:** findings stand on what ships (images,
   built bundles), and evidence cites the file that produced them.
 - **Reachability is the triage:** dependency findings without a reachable path are
-  upgrade hygiene, not vulnerabilities — record them separately.
+  upgrade hygiene, not vulnerabilities - record them separately.
 - **Environment parity:** for every security-relevant config value, check it in
   *every* environment's config. The unset flag is a finding (`specs/02`'s trap).
 - **Don't run the pipelines** unless authorized; reading them is the review.

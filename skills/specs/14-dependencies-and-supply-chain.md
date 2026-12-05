@@ -1,22 +1,22 @@
-# 14 — Dependencies and supply chain
+# 14 - Dependencies and supply chain
 
 **OWASP:** A06:2021 Vulnerable and Outdated Components, A08:2021 Software and Data
 Integrity Failures · **ASVS:** V1, V10 · **Tools:** `tools/toolchain.md` (osv-scanner
 et al.)
 
-The attacker's goal: get their code into your runtime — through a vulnerable dependency,
+The attacker's goal: get their code into your runtime - through a vulnerable dependency,
 a typosquat, an install script, or your own CI pipeline.
 
 ## Known-vulnerable dependencies
 
 - Run the manifests through a scanner (osv-scanner covers many ecosystems; language
-  natives: npm/pnpm audit, bundler-audit, pip-audit, cargo audit, govulncheck —
+  natives: npm/pnpm audit, bundler-audit, pip-audit, cargo audit, govulncheck -
   full recipes in `tools/toolchain.md`).
 - For each hit: is the vulnerable code path *reachable*? A CVE in a transitive dev
   dependency you never call is a note; in an internet-reachable parsing path it's a
-  finding. Reachability is a code-reading judgment — record it.
+  finding. Reachability is a code-reading judgment - record it.
 - EOL/unmaintained dependencies on trust boundaries (the XML parser that parses uploads,
-  the sanitizer that guards XSS) — flag for upgrade even without a CVE.
+  the sanitizer that guards XSS) - flag for upgrade even without a CVE.
 - **Patch layer hygiene:** vendored patches / `patch-package` / forked packages:
   read each patch (what does it change? what does it skip?); check that the patch
   still applies to the current version and doesn't silently disable a security default.
@@ -30,13 +30,13 @@ a typosquat, an install script, or your own CI pipeline.
   by character, especially recently added ones and low-download ones.
 - Git deps: SSH URLs, commit pins vs mutable branches (a branch dep is mutable code
   in your build); submodules pinned and reviewed.
-- Private-registry deps: scoped correctly; no public fallback (dependency confusion —
+- Private-registry deps: scoped correctly; no public fallback (dependency confusion -
   a public package shadowing an internal name).
 
 ## Install-time code execution
 
 - Postinstall/preinstall scripts in dependencies (npm lifecycle), gem extension
-  builds, setup.py — code that runs on `install`. Note which packages carry scripts;
+  builds, setup.py - code that runs on `install`. Note which packages carry scripts;
   the ones that do are the interesting ones.
 - Lockfile changes in CI that pull new versions without review; CI caching that
   trusts a poisoned cache.
@@ -44,7 +44,7 @@ a typosquat, an install script, or your own CI pipeline.
 ## CI/CD pipelines (the target's own)
 
 - Workflow triggers: `pull_request_target` with checkout of the PR (untrusted code
-  with repo secrets — a classic RCE-in-CI).
+  with repo secrets - a classic RCE-in-CI).
 - Third-party actions: pinned by commit SHA (not tag), maintainer sane, inputs from
   PRs not interpolated into `run:` blocks unquoted.
 - Secrets: scoped per job, not org-wide; not echoed into logs; ephemeral tokens.
@@ -57,7 +57,7 @@ a typosquat, an install script, or your own CI pipeline.
   built image, not just the manifest.
 - Build-time secrets: build args visible in image history; multi-stage separation so
   secrets don't ship in the final layer; SSH agent forwarding vs keys copied into
-  layers (forwarding is the good pattern — verify which one it is).
+  layers (forwarding is the good pattern - verify which one it is).
 - What runs in the container: unprivileged user; no host mounts that shouldn't be
   there; no `curl | sh` in Dockerfiles.
 
@@ -86,4 +86,4 @@ workflow file for each finding, image history lines for build-secret findings.
 - Typosquat/lookalike present: **High** if plausible, **Info** if it's a famous
   name with different scope
 - Floating ranges / missing lockfile discipline: **Medium**
-- Unreachable CVE: **Info–Low** (note for upgrade hygiene)
+- Unreachable CVE: **Info-Low** (note for upgrade hygiene)

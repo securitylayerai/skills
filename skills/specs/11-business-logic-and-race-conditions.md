@@ -1,11 +1,11 @@
-# 11 — Business logic and race conditions
+# 11 - Business logic and race conditions
 
 **OWASP:** A04:2021 Insecure Design · **API Top 10:** API6:2023 Unrestricted Access to
 Sensitive Business Flows · **ASVS:** V11 · **WSTG:** BUSL ·
 **Playbook:** `playbooks/race-conditions.md`
 
 The attacker's goal: use the system exactly as designed, but in an order, quantity, or
-combination nobody intended — pay less, get more, act twice, or skip a step.
+combination nobody intended - pay less, get more, act twice, or skip a step.
 
 ## Money and quantities
 
@@ -27,7 +27,7 @@ combination nobody intended — pay less, get more, act twice, or skip a step.
 - **A payment marked paid on the processor's HTTP success or the outer order status.**
   Processors answer 2xx with declines inside (a declined capture inside a completed
   order; a session object reporting success while the intent failed). Mark paid only
-  when the processor's own record of the money says so — read back the authoritative
+  when the processor's own record of the money says so - read back the authoritative
   status. No payment method is exempt.
 - Webhook vs redirect: which one marks paid? Both must be idempotent and signature-
   verified (`specs/06`), and neither should trust a client-side "success" redirect.
@@ -45,7 +45,7 @@ combination nobody intended — pay less, get more, act twice, or skip a step.
   once and trusted.
 - Entitlement enforcement in the wrong layer: plan limits checked in the UI or a
   wrapper while the endpoint accepts anything (`specs/04`'s confused deputy).
-- One-time values: coupons, tokens, credits, invites — consumed exactly once
+- One-time values: coupons, tokens, credits, invites - consumed exactly once
   atomically.
 
 ## Race conditions (TOCTOU)
@@ -66,7 +66,7 @@ idempotency keys) or a demonstrated race.
 
 ## Consent and irreversibility
 
-- **A confirmation/consent flag supplied by the caller** (or by a model — `specs/16`)
+- **A confirmation/consent flag supplied by the caller** (or by a model - `specs/16`)
   treated as the user's approval for an irreversible or outbound action. Consent must
   reach the server from the user through a path the caller can't just *assert*.
 - Irreversible actions (send, publish, delete, disconnect, transfer) verify their own
@@ -74,7 +74,7 @@ idempotency keys) or a demonstrated race.
 
 ## How to review (static)
 
-1. Follow the money: every amount, price, coupon, refund, credit — who computes it,
+1. Follow the money: every amount, price, coupon, refund, credit - who computes it,
    where is it taken from the request?
 2. For every state change: is there a state machine? Which transitions are enforced,
    at which layer? What's skipped by direct API calls?
@@ -95,7 +95,7 @@ idempotency keys) or a demonstrated race.
 ## Evidence to capture
 
 Before/after state (balance, order status), the request sequence (timing matters for
-races — include timestamps or a note on how the burst was fired), processor records
+races - include timestamps or a note on how the burst was fired), processor records
 vs local state for payment findings.
 
 ## Severity defaults

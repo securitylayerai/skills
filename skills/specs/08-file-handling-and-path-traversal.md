@@ -1,4 +1,4 @@
-# 08 — File handling and path traversal
+# 08 - File handling and path traversal
 
 **OWASP:** A01:2021 Broken Access Control (path abuse), A04:2021 Insecure Design ·
 **ASVS:** V12 · **WSTG:** INPV (path traversal),_BUSL · **Related:** `specs/05`
@@ -21,8 +21,8 @@ Every place a request influences a filesystem path:
 
 **Payload families:** `../` runs (also `%2e%2e%2f`, `..%2f`, `%2e%2e/`, `..\\`),
 absolute paths, null bytes (older stacks), overlong runs, encoded forms mixed
-(double-encode `%252e`), and dotfiles (`.env`, `.git/config` — also a `specs/02`
-bridge). Windows: backslashes and drive letters. Each framework resolves differently —
+(double-encode `%252e`), and dotfiles (`.env`, `.git/config` - also a `specs/02`
+bridge). Windows: backslashes and drive letters. Each framework resolves differently -
 `references/stack-guides.md` notes which helpers are safe (`send_from_directory`-style
 vs raw `File.read`).
 
@@ -38,9 +38,9 @@ root; ids not names as storage keys (server derives the path); allowlisted exten
   checks access); filenames server-generated (uuid or id-keyed) or sanitized
   (strip directories, unicode, nulls, double extensions); collision behavior.
 - **Serving:** `Content-Disposition: attachment` for dangerous types; correct
-  `Content-Type` (a `.svg` served inline executes script — SVG is HTML);
+  `Content-Type` (a `.svg` served inline executes script - SVG is HTML);
   `X-Content-Type-Options: nosniff` on the serving route; and **access control on
-  retrieval** — can tenant B fetch tenant A's upload by guessing/iterating the URL?
+  retrieval** - can tenant B fetch tenant A's upload by guessing/iterating the URL?
   Public, unguessable URLs are a policy; guessable ones with private data are a
   `specs/04` finding.
 - **Size and count limits:** per file and per request; otherwise storage DoS and
@@ -51,7 +51,7 @@ root; ids not names as storage keys (server derives the path); allowlisted exten
   AV scanning) runs the risk of parser exploits; check whether processing happens
   synchronously on request, and with what library (flag EOL parser versions).
 - **User-controlled content re-rendered:** HTML exports, "your file rendered" pages,
-  SVG previews — the upload round-trips into XSS (`specs/12`).
+  SVG previews - the upload round-trips into XSS (`specs/12`).
 
 ## How to review (static)
 
@@ -59,7 +59,7 @@ root; ids not names as storage keys (server derives the path); allowlisted exten
    `copy` that involves a request-derived path or name (stack-guides grep recipes).
 2. Trace: request field → path component → resolution → open. Note canonicalization
    or its absence.
-3. For upload flows: follow the file through storage, serving, and processing — three
+3. For upload flows: follow the file through storage, serving, and processing - three
    different vuln classes live on that path.
 4. Check the serving routes for tenancy (who can fetch what).
 
@@ -68,7 +68,7 @@ root; ids not names as storage keys (server derives the path); allowlisted exten
 - Traversal families on every download/serve endpoint; confirm with a known-content
   file. Save transcripts.
 - Upload: wrong-type payloads (renamed extensions, polyglots), SVG with embedded
-  script served inline, oversized files (bounded — DoS is proven with a factor, not a
+  script served inline, oversized files (bounded - DoS is proven with a factor, not a
   crash), filename payloads (`../../`, unicode, nulls), then fetch the stored file
   and check headers and access control.
 - Archive upload (if supported): zip-slip entry, bomb-lite (nested but small), then
@@ -81,7 +81,7 @@ served-file headers for upload findings, before/after listing for writes.
 
 ## Severity defaults
 
-- Traversal read of arbitrary files (`.env`, keys): **Critical–High**
+- Traversal read of arbitrary files (`.env`, keys): **Critical-High**
 - Traversal write / webroot write: **Critical**
 - Upload leading to stored XSS (SVG/HTML served inline): **High**
 - Upload content-type confusion leading to execution (`.php` etc.): **Critical**
