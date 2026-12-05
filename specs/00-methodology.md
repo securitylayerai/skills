@@ -106,15 +106,22 @@ doesn't need re-sending.
 
 **Budgets and forced wrap-up.**
 
-An engagement carries a budget (tokens and turns, and optionally a spend
-ceiling in USD — the operator converts from their model rates — set in
-`targets.yaml`). Near the limit, the phase enters **forced wrap-up**: stop
-opening new surfaces and new probes, land the conclusions already in hand,
-write findings and coverage state honestly, and hand off. A wrap-up overrides
-every "keep exploring" instruction in the phase prompts; the ledger records
-budget state so a resumed engagement picks up where wrap-up left off. What
-survives is the record — an unfinished surface is `pending` in the ledger,
-never silently dropped.
+The skill controls *work*; the harness controls *spend*. The engagement's
+budget knobs are the ones it can actually observe: **scope** (files-at-depth
+in the ledger — the real budget; surface-scan mode and lane count are how you
+spend less) and **turns** (roughly observable, set in `targets.yaml`). Near
+the limit, the phase enters **forced wrap-up**: stop opening new surfaces and
+new probes, land the conclusions already in hand, write findings and coverage
+state honestly, and hand off. A wrap-up overrides every "keep exploring"
+instruction in the phase prompts; the ledger records budget state so a resumed
+engagement picks up where wrap-up left off. What survives is the record — an
+unfinished surface is `pending` in the ledger, never silently dropped.
+
+USD cost is managed where it is metered — the operator's harness or provider
+spend caps. The skill never converts tokens to dollars: it makes cost
+*predictable* (scope discipline, stop rules, run-report token estimates), not
+*enforced*. Never re-introduce a `max_cost_usd` field — it would require
+assuming a model and its rates, which the skill deliberately doesn't know.
 
 **Secrets.** Findings and evidence mask secrets (first 4 + last 4 characters). Found
 credentials are verified only to the extent `targets.yaml` authorizes (existence, not

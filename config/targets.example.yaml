@@ -65,11 +65,12 @@ rules_of_engagement:             # defaults and full rules in specs/00-methodolo
   # per-host overrides if a playbook needs them:
   # noise_overrides:
   #   api.example.com: { requests_per_second: 5, burst: 10 }
-  budget:                       # forced wrap-up near the limit (specs/00)
-    max_tokens: 4000000          # whole engagement; blank = no cap
-    max_turns: ""               # blank = no cap
-    max_cost_usd: ""            # optional spend ceiling — operator converts from
-                                #   their model rates; blank = no cap
+  budget:                       # planning targets w/ forced wrap-up (specs/00);
+                                #   USD caps live where metering lives — set them
+                                #   in your harness/provider, not here
+    max_turns: ""               # roughly observable by the engagement; blank = none
+    # scope is the real budget: files-at-depth in the ledger — the cheapest way
+    # to cut spend is surface-scan mode or fewer deep lanes, not a number here
   test_data_prefix: redteam-     # every record this engagement creates starts with this
   destructive_payloads: never   # never | staging-only | authorized (never in prod)
   payment_testing: test-cards-only
