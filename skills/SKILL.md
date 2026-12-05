@@ -174,6 +174,10 @@ Full rules in `specs/00-methodology.md` § "Rules of engagement". The short vers
   with redaction (`gitleaks --redact`), raw reports stay unread in `tool-output/`, hand
   greps print `file:line` plus a first-4/last-4 mask. Triage needs the location and the
   masked value, not the secret. Procedure: `playbooks/secrets-sweep.md`.
+- Test-account passwords and tokens are exported by the operator as environment
+  variables and referenced only as `$VAR` - never typed into commands, files, or chat.
+  Session cookies stay in shell variables (`$SESSION`). Procedure:
+  `playbooks/two-account-authz.md` § "Test-account credentials".
 - Found credentials are never used, exported, or sent anywhere beyond the minimal validity
   check `targets.yaml` explicitly authorizes.
 

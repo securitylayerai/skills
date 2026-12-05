@@ -77,7 +77,9 @@ finding's receipt: if it isn't saved, the finding's confidence is Likely at
 best. Credentials are masked before the pair is saved - `Cookie`,
 `Set-Cookie`, `Authorization`, API-key headers, CSRF tokens, and any token in a
 URL or body (first 4 + last 4 only); session values stay in shell variables
-(`$SESSION`) rather than being echoed. The pair is preserved verbatim otherwise.
+(`$SESSION`) rather than being echoed. Test-account passwords come from operator-exported
+environment variables and are referenced only by name (`playbooks/two-account-authz.md`
+§ "Test-account credentials"). The pair is preserved verbatim otherwise.
 
 **Budget and wrap-up.** Check the remaining budget before launching anything
 long (wordlist runs, scans, crawls) - never start work whose timeout can
