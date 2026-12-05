@@ -82,4 +82,20 @@ limit, idempotency).
 - [ ] All tool output triaged (verified, dismissed with note, or pending)
 - [ ] Findings written with traces and evidence
 - [ ] Repo-hygiene and known-traps passes done
+- [ ] **Coverage-critic pass run** (below)
 - [ ] Engagement log updated with stats for the coverage statement
+
+## Coverage-critic pass (before phase exit)
+
+A fresh reviewer — not any lane's author — reads `attack-surface.md`, the
+ledger, and the defense catalog with one question: *what did the lanes not
+cover?* It hunts for: entry points in the attack surface with no reviewed
+endpoint row; endpoints whose rows lack the named authorization check; lanes
+closed without evidence (empty notes, no findings, no verified-solid lines);
+exclusions whose reason is weak; surfaces the route files mention that no lane
+owned; trust-model entries with no corresponding review. It proposes coverage,
+not findings. Its output: a gap list, each gap either (a) assigned to a
+follow-up lane while budget allows (reserves honored — `specs/00`), or
+(b) recorded in the ledger as `deferred` with its reason, disclosed in the
+report's coverage statement. A run is not complete until the critic returns no
+gaps or every gap is deferred-with-reason.

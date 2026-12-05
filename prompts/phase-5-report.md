@@ -20,6 +20,12 @@ its first paragraph of scope. The coverage statement is the report's license.
 
 ### 2. Calibrate every finding
 
+- **Independent verification first:** every Critical and High finding is
+  re-verified by a fresh reviewer — not its finder, not its lane — who walks
+  the code path against the finding's trace before it reaches the report. The
+  verifier confirms the trace hop by hop, or the finding is corrected,
+  downgraded, or refuted (a refutation moves it to blocked-attacks with the
+  mechanism named). This is the verification reserve `specs/00` budgets for.
 - Severity + confidence against `references/severity-and-confidence.md`. Critical
   requires Confirmed (dynamic reproduction) or Likely (complete code trace).
 - Merge duplicates into **one shape-level finding** listing every location (a shape
