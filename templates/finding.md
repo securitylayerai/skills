@@ -14,6 +14,8 @@ shape-level finding listing all locations.
 
 - **Severity:** Critical | High | Medium | Low | Info
 - **Confidence:** Confirmed | Likely | Suspected
+- **Proof basis:** executed-live | executed-lab | static-unexecuted
+- **Retest:** untested | still-reproducible | fixed | cannot-confirm (<date>)
 - **Category:** <OWASP Top 10 2021 code> · <OWASP API Top 10 2023 code> · <CWE-nnn>
 - **Spec:** specs/<NN>-<name>.md § <section>
 - **Status:** open | in-progress | fix-ready | verified | accepted-risk | false-positive
@@ -26,6 +28,13 @@ shape-level finding listing all locations.
 outsider / hostile tenant / insider / supply chain), what they do, and what they
 get — worst realistic case. If it can't be said in one sentence, it isn't
 understood yet.>
+
+**Measured impact:** the attacker outcome as a number with its denominator, plus
+what the defense blocked — "3 of 20 payload variants returned other-tenant rows;
+17 rejected", "commands executed: 2, output returned: yes". "The attacker can
+dump the table" is a claim; "3 of 20 payloads returned rows" is a measurement.
+If no number is obtainable (static finding, no environment), record what was
+attempted and why it is not measurable — never leave it implicit.
 
 ## Detailed specification — the flaw
 
@@ -63,7 +72,10 @@ code-path observation plus, where possible, how to confirm it live.>
 
 <Links to evidence/F-NNN/… — transcripts, payloads, screenshots, before/after
 state. Secrets masked (first 4 + last 4 characters). The minimum data that proves
-the point — never a dump.>
+the point — never a dump. **Dynamic findings carry the exact request/response
+pair** (a saved transcript or HAR, not a paraphrase) under `evidence/F-NNN/`,
+in reproduction order — the pair is the finding's receipt. Static findings carry
+the full trace instead.>
 
 ## Suggested solution
 
@@ -108,6 +120,16 @@ Check. Written at reporting time; lands with the fix.>
 - **Severity** and **Confidence** per `references/severity-and-confidence.md`. A
   Critical with Confidence `Suspected` doesn't exist — upgrade the evidence or the
   severity.
+- **Proof basis** refines Confidence: `executed-live` (triggered against the
+  real target this engagement), `executed-lab` (triggered in a local/lab copy),
+  `static-unexecuted` (traced in code, never fired). An executed proof outranks
+  a static conclusion; anything never actually triggered is at most
+  Likely — never report it as triggered.
+- **Measured impact** is required — number + denominator, or the recorded
+  reason it's not measurable (see Impact).
+- **Retest** records the last re-run outcome (`still-reproducible` /
+  `fixed` / `cannot-confirm`, with date) — original evidence is never replaced
+  or deleted, the retest appends.
 - **Status lifecycle:** `open` → `in-progress` (agent picked it up) → `fix-ready`
   (code changed, awaiting verification) → `verified` (acceptance test passed).
   `accepted-risk` and `false-positive` are terminal, with the deciding human

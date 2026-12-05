@@ -45,6 +45,31 @@ Rules:
 - "The tool said so" is not confidence. Tools produce leads; confidence comes from
   your trace or your reproduction.
 
+## The adversarial gate (finding discipline)
+
+Four rules that decide what becomes a finding at all — applied at calibration
+time, not just at report time:
+
+1. **Don't report what you didn't trigger.** Nothing is Confirmed unless
+   actually fired this engagement (live or lab) with reproducible evidence — the
+   captured request/response or command output, saved. Version/CVE matching,
+   "looks injectable", database lookups, and patch diffs are *leads*, never
+   proof. If you can't trigger it but suspicion remains, it's Suspected with
+   the trace — don't force it.
+2. **Measured impact or say why not.** Every finding carries its number with a
+   denominator ("3 of 20 payloads returned rows; 17 rejected") plus what the
+   defense blocked. No number obtainable → record what was attempted and why
+   it isn't measurable.
+3. **Priority discipline.** Low-impact oracles (user/account enumeration,
+   existence checks, timing differences) and low-yield misconfigurations
+   (permissive CORS) are not standalone findings — cap them at Low/Info unless
+   they directly chain into account takeover, auth bypass, or mass data
+   exposure; when they chain, say the chain.
+4. **Zero findings is a valid outcome.** Never soften gates to manufacture
+   output. A precise negative ("class X tested across surfaces Y with method Z;
+   clean" — with the check that proved it) is recorded as a fact and feeds the
+   blocked-attacks inventory.
+
 ## The blocked-attacks inventory
 
 Attacks tried and cleanly defended are recorded (endpoint, attack, mechanism,
