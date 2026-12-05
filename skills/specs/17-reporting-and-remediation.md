@@ -23,7 +23,8 @@ Structure per `templates/report.md`:
 4. **Blocked attacks** - what was tried and defended, with file:line. This is the
    proof of thoroughness and the map of what *not* to re-litigate next time.
 5. **Remediation roadmap** - ordered, effort-estimated, dependency-aware.
-6. **Known-traps additions** - the shapes this engagement added.
+6. **Known-traps additions** - the shapes this engagement added to the target repo's
+   `.security-layer/known-traps.md`.
 
 ## Findings
 
@@ -84,8 +85,10 @@ known-trap entry in the same PR. The roadmap here decides the order:
 
 ## Known-traps loop
 
-Every confirmed finding adds a shape to `references/known-traps.md` - one line for
-the shape, the rule new code must follow, and the check that proves it. This is how
+Every confirmed finding adds a shape to the target repo's
+`.security-layer/known-traps.md` - one line for the shape, the rule new code must
+follow, and the check that proves it. The skill's own `references/known-traps.md` is
+the read-only seed list; engagements read it but never write to it. This is how
 the engagement's value compounds: the next engagement (and the next code review)
 starts from everything this one found. The trap goes in **the same PR as the fix, or
 when its story is filed if the fix comes later** - never "later, maybe".

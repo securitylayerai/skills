@@ -1,12 +1,12 @@
 ---
 name: security-layer-phase-5-report
-description: Phase 5 of a Security Layer Skills engagement - assemble, calibrate, and deliver the report; update known-traps. Load when asked to "write the security report", "summarize findings", or when an engagement's phases are done.
+description: Phase 5 of a Security Layer Skills engagement - assemble, calibrate, and deliver the report; update the target repo's known traps. Load when asked to "write the security report", "summarize findings", or when an engagement's phases are done.
 ---
 
 # Phase 5 - Report
 
 **Input:** findings + ledger + evidence · **Output:** `report.md` +
-`references/known-traps.md` updates · **Spec:** `specs/17-reporting-and-remediation.md`
+target repo's `.security-layer/known-traps.md` updates · **Spec:** `specs/17-reporting-and-remediation.md`
 · **Templates:** `templates/report.md`, `templates/finding.md`
 
 ## Procedure
@@ -65,11 +65,15 @@ recent committers recorded in the finding's front matter and the INDEX's
 owner column. Findings route to people who know the code; the retest loop
 and the roadmap both use it. Cheap, read-only, worth doing before handover.
 
-### 6. Update `references/known-traps.md`
+### 6. Update the target repo's `.security-layer/known-traps.md`
 
 Every confirmed finding adds its **shape** - one line for the shape, the rule new
 code must follow, the check that proves it. Same PR as the eventual fix or when its
-story is filed; never "later". Format is at the top of that file.
+story is filed; never "later". The entry format is at the top of the skill's
+`references/known-traps.md`; create the target file on first use. Never write to the
+skill's own `references/known-traps.md` - it is the shipped seed list, and an install
+or update replaces it. A shape that is fully generic can be suggested upstream in the
+report's Known-traps additions section.
 
 ### 7. Deliver
 
@@ -101,7 +105,7 @@ story is filed; never "later". Format is at the top of that file.
 - [ ] `findings/INDEX.md` generated - every finding, sorted, queued
 - [ ] Every finding is a self-contained work order (reproduction, locations,
       suggested solution, acceptance test - per `templates/finding.md`)
-- [ ] Known-traps updated for every confirmed finding
+- [ ] Target repo's `.security-layer/known-traps.md` updated for every confirmed finding
 - [ ] Test-data cleanup list delivered
 - [ ] Criticals notified
 - [ ] Engagement log closed out with dates, final stats, and the terminal

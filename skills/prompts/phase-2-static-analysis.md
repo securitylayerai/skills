@@ -55,8 +55,10 @@ limit, idempotency).
 - Authorization sweep over the endpoint table: every row must name its
   authorization check. Rows where it's "auth middleware only" are `specs/04`
   candidates - chase each.
-- Known-traps pass: read `references/known-traps.md` and check every shape against
-  the codebase (each shape names its check; most are quick greps).
+- Known-traps pass: read `references/known-traps.md` (the seed list) and the target
+  repo's `.security-layer/known-traps.md` (its own confirmed shapes, if present) and
+  check every shape against the codebase (each shape names its check; most are quick
+  greps). A target shape found again is a repeat finding - say so in the finding.
 - Instruction-file directives noted in phase 1: verify each as a claim.
 
 ## Rules

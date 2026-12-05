@@ -11,7 +11,7 @@ engagement:
   started: 2026-12-04
   operator: who-is-running-this  # person or agent accountable for the engagement
   mode: full                     # full | surface-scan | targeted
-  output_dir: ""                 # blank = engagements/<slug>/ inside the skill directory
+  output_dir: ""                 # blank = <target repo>/.security-layer/engagements/<slug>/
 
 target:
   repo: /absolute/path/to/repo   # the codebase under review

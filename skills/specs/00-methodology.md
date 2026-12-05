@@ -59,7 +59,7 @@ a one-line reason ("turned out to parse webhook payloads → deep").
 | 2 Static | Phase 1 exit | Every ledger file `reviewed` at depth or `excluded` with reason; every endpoint reviewed; findings written as they're found |
 | 3 Dynamic | An authorized reachable environment; test accounts exist | Every applicable playbook run or consciously skipped with reason; evidence captured |
 | 4 Supply chain & infra | Phase 1 exit (can parallel 2) | Dependency, CI/CD, container, and deployment review complete |
-| 5 Report | 2, 3, 4 complete (or consciously truncated with recorded reason) | `report.md` calibrated, coverage statement computed from ledger, known-traps updated |
+| 5 Report | 2, 3, 4 complete (or consciously truncated with recorded reason) | `report.md` calibrated, coverage statement computed from ledger, target repo's `.security-layer/known-traps.md` updated |
 
 Phases can be stopped at any point - the ledger records where; the next session resumes from
 it. Never re-do what the ledger already shows done.
@@ -208,4 +208,5 @@ signal). Dynamic testing does not parallelize safely - one lane, sequenced playb
 An engagement is done when: the ledger shows every file and endpoint dispositioned; every
 finding is written to a finding file with severity, confidence, evidence, fix, and
 regression check; `report.md` is assembled and calibrated; confirmed shapes are added to
-`references/known-traps.md`; and the engagement log names who was notified of criticals.
+the target repo's `.security-layer/known-traps.md` (never the skill's seed list); and the
+engagement log names who was notified of criticals.

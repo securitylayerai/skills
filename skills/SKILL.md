@@ -33,8 +33,10 @@ pick surface scan.
 ## The engagement workspace
 
 All output goes to `.security-layer/engagements/<slug>/` in the **target repo** (gitignored;
-`output_dir` in the targets file overrides) - runtime data never lives inside the skill. When
-running from a standalone checkout, it defaults to `<target-repo>/.security-layer/engagements/<slug>/` beside the skill:
+`output_dir` in the targets file overrides) - runtime data never lives inside the skill, which
+may be a shared, global, or read-only install that `npx skills update` replaces. Ignore
+`.security-layer/engagements/` in the target's `.gitignore` (check at setup and remind the
+operator if it isn't); keep `.security-layer/known-traps.md` tracked (see Known traps):
 
 ```
 engagements/<slug>/
@@ -63,7 +65,7 @@ any of these files - mask per `specs/02-secrets-and-configuration.md`.
 | 2 Static | `prompts/phase-2-static-analysis.md` | line-by-line findings | read-only |
 | 3 Dynamic | `prompts/phase-3-dynamic-testing.md` | runtime findings + evidence | authorized environments only |
 | 4 Supply chain & infra | `prompts/phase-4-supply-chain-and-infra.md` | dependency/CI/deploy findings | read-only (+ scans) |
-| 5 Report | `prompts/phase-5-report.md` | `report.md`, `findings/INDEX.md`, known-traps updates | - |
+| 5 Report | `prompts/phase-5-report.md` | `report.md`, `findings/INDEX.md`, `.security-layer/known-traps.md` updates | - |
 | 6 Remediation | `prompts/phase-6-remediation.md` | fixed code + verified findings | runs in the target repo |
 
 Run phases 1-5 in order. Phase 3 may run alongside 2 and 4 when environments allow.
@@ -112,10 +114,21 @@ Depth assignment rules and exclusion categories: `specs/00-methodology.md`. Ledg
 
 ## Known traps
 
-Read `references/known-traps.md` at the start of every engagement and again before
-reporting. It lists vulnerability *shapes* (not instances) that have bitten before, each
-with its rule and its check. Every confirmed finding from every engagement adds its shape
-there, so the next engagement looks for it by name.
+Known traps are vulnerability *shapes* (not instances) that have bitten before, each with
+its rule and its check. There are two lists, and every engagement reads both at the start
+and again before reporting:
+
+- **`references/known-traps.md`** - the generic seed list shipped with this skill. Read-only
+  during an engagement: the skill directory may be a shared or global install, and
+  `npx skills update` replaces it.
+- **`.security-layer/known-traps.md` in the target repo** - the shapes this codebase's
+  own engagements confirmed, same entry format. Created on the first confirmed finding,
+  committed with the code (not gitignored), and reviewed in the same PR as the fix.
+
+Every confirmed finding adds its shape to the **target repo's** list, so the next
+engagement against that repo looks for it by name. A shape that is generic and contains
+nothing target-specific can also be proposed upstream to the seed list as a PR to this
+skill - never written there by an engagement.
 
 ## Dispatch - where to look for what
 

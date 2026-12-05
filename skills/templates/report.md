@@ -67,7 +67,8 @@ marked; dependencies between fixes noted; owner column if known.>
 
 ## Known-traps additions
 
-<The shapes this engagement added to references/known-traps.md, one line each.>
+<The shapes this engagement added to the target repo's .security-layer/known-traps.md,
+one line each. Mark any fully generic shape as a candidate for the skill's seed list.>
 
 ## Appendices
 
