@@ -158,8 +158,8 @@ harness reads skills (as `security-layer-skills/`):
 | Anything else | any skills directory your tooling reads |
 
 ```bash
-git clone https://github.com/securitylayerai/skills.git
-cp -r skills/skills/* <your-skills-directory>/security-layer-skills/
+git clone https://github.com/securitylayerai/skills.git securitylayer-skills
+cp -r securitylayer-skills/skills <your-skills-directory>/security-layer-skills/
 ```
 
 ## Quick start
