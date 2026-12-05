@@ -41,7 +41,11 @@ coverage claims) hangs on this map being complete.
 
 6. **Rank** per `specs/01`'s priority formula and write `attack-surface.md` in its
    format (one section per app, tables of surfaces with auth/tenant/data/outbound
-   columns).
+   columns) — **including the Trust model section** (`specs/01` § output): what's
+   trusted in this repo vs attacker-reachable. Every later lane reads it before
+   its first finding: a missing-validation finding on a trusted input is noise,
+   on an untrusted one it's a finding. Where the code says "internal only,"
+   note what actually enforces it (or doesn't).
 
 7. **Seed the ledger** (`templates/coverage-ledger.md`): file table (every
    first-party file, depth assigned per the rubric in `specs/00`, status `pending`),

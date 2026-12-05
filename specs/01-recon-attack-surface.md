@@ -40,6 +40,16 @@ flows, platform session tokens/signed instances, service-to-service tokens, API 
 HMAC-signed webhooks, mTLS. For each: where it's verified, and which entry points accept
 it. Map service-to-service trust too (which internal calls are trusted how).
 
+**Trust model** — what is *trusted* in this repo vs attacker-reachable, written down
+because it controls almost every triage call: which entry points face untrusted
+callers (public routes, webhooks, consumer widgets) vs which are developer- or
+operator-controlled (CLI commands, cron, internal-only services, config files,
+admin-only surfaces). A missing-validation finding on a trusted input is noise;
+on an untrusted one it's a finding. Record the trusted list explicitly — it
+kills the biggest static-review false-positive class at the source, and it's
+also where wrong assumptions live ("internal only" routes that the ingress
+doesn't actually restrict — `specs/15`).
+
 **Surfaces with teeth:**
 
 - Anything that moves money (payments, refunds, credits, subscriptions, prices)
@@ -95,6 +105,16 @@ One section per app, then:
 
 ### Auth mechanisms
 <which, verified where, which entry points accept which>
+
+### Trust model — read this first; it controls almost every triage call
+<what is TRUSTED in this repo and should not be flagged for missing validation:
+CLI entry points (developer-typed), config the operator owns, internal-only
+services (with the evidence they're actually internal), cron, admin surfaces
+behind verified auth. And what is ATTACKER-REACHABLE: public routes, webhooks,
+consumer-facing widgets, importers, anything parsing third-party bytes. State it
+as a table if the repo has both worlds — e.g. "CLI flags: trusted (no
+untrusted caller); `/api/*` routes: untrusted (public internet)". A finding
+must name its input's side of this table.>
 
 ### Data stores and tenancy
 <store, tenancy model, isolation notes>
