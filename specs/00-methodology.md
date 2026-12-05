@@ -137,6 +137,23 @@ discloses its gap in the report's first paragraph; unvalidated candidates
 stay linked to their ledger units with the unresolved reason — never
 presented as findings. Never exceed a set budget silently.
 
+**Sandbox or don't execute.** When phase 3 runs target code locally (bringing
+up the app for verification, executing a payload check, running a PoC), the
+process runs only inside an OS-enforced sandbox providing all of these: no
+external network (isolated loopback only when the check needs local
+client/server traffic); an empty environment populated from an explicit
+allowlist of safe values — never redacted after the fact; read-only target
+and toolchain, with the target process writing only inside its assigned
+scratch directory; explicit low CPU/memory/file-size/disk/wall-clock limits.
+No dependency installs or fetches — only what's already present locally. If
+every control cannot be enforced, **do not execute target code**: file a
+needs-validation record naming the missing sandbox capability, with the safe
+local or owner-observed check that would settle it. And always stop at the
+minimum result — the wrong return value or the one unauthorized dummy record
+that proves the boundary; never extend local checks into persistence,
+post-fault, or impact-expansion material. Source inspection remains
+read-only everywhere.
+
 **Secrets.** Findings and evidence mask secrets (first 4 + last 4 characters). Found
 credentials are verified only to the extent `targets.yaml` authorizes (existence, not
 exploitation — e.g., `whoami` on a found AWS key is a decision, not a reflex). Never move

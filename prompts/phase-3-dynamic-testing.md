@@ -25,7 +25,8 @@ the report says dynamic coverage was zero.
    response diffs). Without ground truth, dynamic findings can't be confirmed.
 4. **Re-read the rules of engagement** (`specs/00`): the noise profile, no
    destructive payloads, data minimization, stop-after-proof, the budget and
-   wrap-up rule, the incident rule for prod.
+   wrap-up rule, the sandbox-or-don't-execute doctrine for any local target
+   execution, and the incident rule for prod.
 
 ## Playbook order (highest yield first)
 
