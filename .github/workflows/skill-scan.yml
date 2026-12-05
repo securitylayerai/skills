@@ -1,0 +1,57 @@
+name: Skill security scan
+
+# Runs Snyk Agent Scan over the skill on every PR and every push to main.
+# skills.sh audits a skill with the same scanner and keeps the first result
+# it sees, so a version that fails here must never reach main.
+#
+# Required: repo secret SNYK_TOKEN (https://app.snyk.io/account -> API Token).
+# Branch protection on main requires the "snyk-agent-scan" check to pass.
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: skill-scan-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  snyk-agent-scan:
+    name: snyk-agent-scan
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+
+      - name: Check for SNYK_TOKEN
+        env:
+          SNYK_TOKEN: ${{ secrets.SNYK_TOKEN }}
+        run: |
+          if [ -z "$SNYK_TOKEN" ]; then
+            echo "::error::SNYK_TOKEN is not available. Add it as a repository secret. PRs from forks don't receive secrets; a maintainer must re-run the scan from a branch in this repo."
+            exit 1
+          fi
+
+      # 0.5.x reports the same issue codes skills.sh shows (W007, W011, ...).
+      # --ci exits 1 when any issue or scan failure remains.
+      # --dangerously-run-mcp-servers is required with --ci in non-interactive
+      # runs; this runner has no MCP servers configured, and only the skill
+      # path below is scanned.
+      - name: Scan skill
+        env:
+          SNYK_TOKEN: ${{ secrets.SNYK_TOKEN }}
+        run: |
+          uvx snyk-agent-scan@0.5.17 \
+            --ci \
+            --dangerously-run-mcp-servers \
+            --print-full-descriptions \
+            skills/SKILL.md
