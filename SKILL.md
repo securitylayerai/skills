@@ -58,7 +58,7 @@ any of these files — mask per `specs/02-secrets-and-configuration.md`.
 | Phase | Run | Produces | Safety |
 |---|---|---|---|
 | 0 Setup | copy + fill `config/targets.example.yaml` | `engagements/<slug>/targets.yaml` | — |
-| 1 Recon | `prompts/phase-1-recon.md` | `attack-surface.md`, ledger seed | read-only |
+| 1 Recon | `prompts/phase-1-recon.md` | `attack-surface.md`, ledger seed, defense catalog | read-only |
 | 2 Static | `prompts/phase-2-static-analysis.md` | line-by-line findings | read-only |
 | 3 Dynamic | `prompts/phase-3-dynamic-testing.md` | runtime findings + evidence | authorized environments only |
 | 4 Supply chain & infra | `prompts/phase-4-supply-chain-and-infra.md` | dependency/CI/deploy findings | read-only (+ scans) |

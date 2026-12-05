@@ -23,8 +23,9 @@ the report says dynamic coverage was zero.
    a staff account if the product has those roles).
 3. **Establish measurement:** a way to check state (admin screen, DB access,
    response diffs). Without ground truth, dynamic findings can't be confirmed.
-4. **Re-read the rules of engagement** (`specs/00`): rate limits, no destructive
-   payloads, data minimization, stop-after-proof, incident rule for prod.
+4. **Re-read the rules of engagement** (`specs/00`): the noise profile, no
+   destructive payloads, data minimization, stop-after-proof, the budget and
+   wrap-up rule, the incident rule for prod.
 
 ## Playbook order (highest yield first)
 
@@ -46,12 +47,26 @@ Every playbook has its own discipline — read it before running it, not during.
 ## Per-probe loop
 
 ```
-1. Baseline request (clean) — record response + timing
+1. Baseline request (clean) — record response + timing; a GET answered
+   identically within the short cache window doesn't need re-sending
 2. Payload — one change at a time
-3. Compare; on hit: reproduce once, capture evidence, write/upgrade the finding
+3. On hit: reproduce once, capture evidence, write/upgrade the finding
 4. On refusal: one line in the endpoint row (blocked-attacks inventory)
-5. Rate-limit yourself; pause on 429/5xx and check app health
+5. Pace by the noise profile — on 429/503, pause, check health, halve the rate
 ```
+
+**Evidence binds the exact request/response pair.** A dynamic finding's
+evidence is the saved pair (transcript or HAR) under `evidence/F-NNN/`, in
+reproduction order — never a paraphrase, never "similar to". The pair is the
+finding's receipt: if it isn't saved, the finding's confidence is Likely at
+best. Secrets masked; the pair is preserved verbatim otherwise.
+
+**Budget and wrap-up.** Check the remaining budget before launching anything
+long (wordlist runs, scans, crawls) — never start work whose timeout can
+outlive the budget. Near the limit, or when the goal is met, shift from
+discovery to consolidation: stop opening new routes, land what exists, record
+pending surfaces in the ledger. Wrap-up overrides every "keep exploring"
+instruction in the playbooks.
 
 ## Finding integration
 

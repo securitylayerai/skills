@@ -61,11 +61,17 @@ environments:
     credentials: "secrets manager: prod/test-users"
 
 rules_of_engagement:             # defaults and full rules in specs/00-methodology.md
-  max_requests_per_second: 2    # per endpoint, unless a playbook says otherwise
+  noise_profile: quiet          # quiet (≤2 rps/host, burst 5) | balanced | aggressive
+  # per-host overrides if a playbook needs them:
+  # noise_overrides:
+  #   api.example.com: { requests_per_second: 5, burst: 10 }
+  budget:                       # forced wrap-up near the limit (specs/00)
+    max_tokens: 4000000          # whole engagement; blank = no cap
+    max_turns: ""               # blank = no cap
   test_data_prefix: redteam-     # every record this engagement creates starts with this
   destructive_payloads: never   # never | staging-only | authorized (never in prod)
   payment_testing: test-cards-only
-  brute_force: limited           # limited (a few attempts) | none — avoid locking real users
+  brute_force: limited          # limited (a few attempts) | none — avoid locking real users
   notify_on_critical: "post in the security channel"   # who to tell the moment one is found
 
 findings_policy:
