@@ -21,6 +21,29 @@ and try to touch another tenant's data, everywhere.
 5. Capture B's session material (cookie, token) once; reuse it. Same for A's -
    needed to generate ground truth.
 
+### Test-account credentials
+
+Passwords and tokens for test accounts never pass through the agent's context.
+The operator exports them before the session (from the location `targets.yaml`
+names); the agent refers to them only by variable name:
+
+```bash
+# bash (uses ${!name} indirection). Adjust the login path, field names, and cookie name.
+# Operator, outside the agent session:  export A_PASSWORD=...  B_PASSWORD=...
+# Agent: the login helper reads the variables and keeps only the session cookie
+login() {  # login <email> <password-var-name>  → prints nothing, sets $SESSION
+  SESSION=$(curl -s -o /dev/null -c - -X POST "$BASE/login" \
+    --data-urlencode "email=$1" --data-urlencode "password=${!2}" \
+    | awk '$6=="session"{print $7}')
+}
+login redteam-b@example.test B_PASSWORD   # never a literal password on the command line
+```
+
+- Never write a password, token, or cookie value literally in a command, script,
+  file, or message - reference `$VAR` only, and never `echo`/`printenv` it.
+- If the variables aren't set, stop and ask the operator to export them - don't
+  ask for the value in chat, and don't read it from a secrets manager yourself.
+
 ## The core loop
 
 For every state-changing and data-reading endpoint in the ledger's endpoint table
