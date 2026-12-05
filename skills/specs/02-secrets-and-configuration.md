@@ -82,6 +82,14 @@ Config is security when it decides whether a defense runs:
 
 ## Evidence and masking
 
+**Credential values never enter agent context.** Every sweep command prints
+locations and masked values only - secret scanners run with redaction
+(`gitleaks --redact`), raw reports stay in `tool-output/` unread, and hand greps
+pipe through the playbook's `mask` helper. Triage (real vs placeholder, what it
+unlocks, where it's reachable) works from location, rule id, masked value, and
+the surrounding code - none of which needs the full secret. If a full value is
+ever needed for an authorized validity check, the human operator handles it.
+
 Findings and evidence show first 4 + last 4 characters of a secret only - never the full
 value. `Where` cites file:line or commit. Verifying a found credential (does it work?) is
 a decision per `specs/00` rules of engagement, recorded in the engagement log - never a
