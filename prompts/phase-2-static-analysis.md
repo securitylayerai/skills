@@ -22,6 +22,11 @@ finding.
 
 ## Part B — The file loop
 
+Read `defense-catalog.md` first (phase 1 seeds it): before eliminating any
+candidate because "a guard handles it," check the catalog — a lane that never
+reads the CSRF middleware still needs to know it exists. When your slice
+contains a shared guard the catalog doesn't list, add it with file:line.
+
 Process ledger rows in priority order (phase 1's ranking), in batches by directory
 (same-package files share context and conventions). For each file:
 

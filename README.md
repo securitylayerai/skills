@@ -111,6 +111,8 @@ redteam/
 │   ├── finding.md           # the per-finding work order
 │   ├── findings-index.md    # the deliverable queue: sorted table, remediation
 │   │                       #   order, shape rollup
+│   ├── defense-catalog.md   # shared protective-code inventory (built phase 1,
+│   │                       #   grown phase 2; no uncited eliminations)
 │   ├── report.md
 │   └── coverage-ledger.md
 ├── references/              # Calibration and cross-cutting knowledge

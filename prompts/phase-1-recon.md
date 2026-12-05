@@ -48,7 +48,13 @@ coverage claims) hangs on this map being complete.
    endpoint table (every inventoried surface, auth/authz columns empty), exclusions
    with reasons, engagement log entry.
 
-8. **Gate check before exiting:**
+8. **Seed the defense catalog** (`templates/defense-catalog.md`): inventory the
+   shared protective code — middleware, auth wrappers, sanitizers, ORM base
+   classes, scoped-lookup helpers, cross-site write guards, webhook
+   verifiers — with file:line. Lanes see only their slice; this catalog is
+   how a lane knows what guards exist elsewhere before it claims absence.
+
+9. **Gate check before exiting:**
    - [ ] Every app in `targets.yaml` has a section (or a recorded reason it doesn't)
    - [ ] Every first-party file has a ledger row
    - [ ] Every inventoried endpoint has a row
