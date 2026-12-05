@@ -9,7 +9,7 @@ read what the platform leaks.
 ## Containers and images
 
 - Dockerfile review: USER (root by default is a finding), multi-stage separation,
-  secrets in layers (`docker history`), `COPY .` bringing `.env`/`.git` into images,
+  secrets in layers (`docker history`, values masked - `playbooks/secrets-sweep.md`), `COPY .` bringing `.env`/`.git` into images,
   healthchecks, exposed ports beyond the needed ones.
 - Compose files: host binds (`0.0.0.0:`), privileged services, shared volumes with
   secrets, networks spanning trust zones, database ports published to the host.
@@ -81,8 +81,9 @@ middleware/proxy config statically):
 
 ## Evidence to capture
 
-Config file lines for static findings; header dumps, `docker history` output, port
-listings for runtime ones.
+Config file lines for static findings; header dumps, masked `docker history` ENV/ARG
+lines (`playbooks/secrets-sweep.md` - never the raw output), port listings for runtime
+ones. Mask any credential in captured headers or config (first 4 + last 4).
 
 ## Severity defaults.
 
