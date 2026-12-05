@@ -92,6 +92,11 @@ story is filed; never "later". Format is at the top of that file.
 ## Exit gate (engagement done)
 
 - [ ] `report.md` complete and calibrated
+- [ ] **Findings validated**: `node tools/validate-findings.cjs
+      engagements/<slug>` passes (0 errors; warnings allowed) where Node is
+      available — an invalid findings set is the `incomplete` terminal state,
+      never a silent pass. Where Node is unavailable, the manual calibration
+      checklist above governs; record the tool gap in the engagement log.
 - [ ] Coverage statement computed from the ledger
 - [ ] `findings/INDEX.md` generated — every finding, sorted, queued
 - [ ] Every finding is a self-contained work order (reproduction, locations,
@@ -99,4 +104,5 @@ story is filed; never "later". Format is at the top of that file.
 - [ ] Known-traps updated for every confirmed finding
 - [ ] Test-data cleanup list delivered
 - [ ] Criticals notified
-- [ ] Engagement log closed out with dates and final stats
+- [ ] Engagement log closed out with dates, final stats, and the terminal
+      state (complete / incomplete + reason code)

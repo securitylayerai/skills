@@ -120,8 +120,11 @@ redteam/
 │   ├── standards-mapping.md # OWASP Top 10 / API Top 10 / ASVS / WSTG
 │   ├── stack-guides.md      # per-stack route discovery, sinks, idioms
 │   └── known-traps.md      # grows with every confirmed finding
-└── tools/
-    └── toolchain.md         # optional scanners: install, invoke, interpret
+├── tools/
+    ├── toolchain.md           # optional scanners: install, invoke, interpret
+    └── validate-findings.cjs # machine-check findings + INDEX against the
+                              #   format (zero deps; optional where Node
+                              #   is unavailable)
 ```
 
 ## Calibration
