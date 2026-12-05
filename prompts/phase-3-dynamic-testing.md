@@ -1,6 +1,6 @@
 ---
-name: redteam-phase-3-dynamic-testing
-description: Phase 3 of a redteam engagement — runtime probing of an authorized environment using the playbooks. Load when an app is running locally or an environment is authorized for testing, or when asked to "test this live".
+name: security-layer-phase-3-dynamic-testing
+description: Phase 3 of a Security Layer Skills engagement — runtime probing of an authorized environment using the playbooks. Load when an app is running locally or an environment is authorized for testing, or when asked to "test this live".
 ---
 
 # Phase 3 — Dynamic testing

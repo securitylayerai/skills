@@ -1,6 +1,6 @@
 ---
-name: redteam-phase-5-report
-description: Phase 5 of a redteam engagement — assemble, calibrate, and deliver the report; update known-traps. Load when asked to "write the security report", "summarize findings", or when an engagement's phases are done.
+name: security-layer-phase-5-report
+description: Phase 5 of a Security Layer Skills engagement — assemble, calibrate, and deliver the report; update known-traps. Load when asked to "write the security report", "summarize findings", or when an engagement's phases are done.
 ---
 
 # Phase 5 — Report

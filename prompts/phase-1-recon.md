@@ -1,6 +1,6 @@
 ---
-name: redteam-phase-1-recon
-description: Phase 1 of a redteam engagement — map the attack surface and seed the coverage ledger for a target repo. Produces attack-surface.md and the ledger. Read-only and safe on any checkout. Load when starting an engagement, or when asked to "map the attack surface".
+name: security-layer-phase-1-recon
+description: Phase 1 of a Security Layer Skills engagement — map the attack surface and seed the coverage ledger for a target repo. Produces attack-surface.md and the ledger. Read-only and safe on any checkout. Load when starting an engagement, or when asked to "map the attack surface".
 ---
 
 # Phase 1 — Recon and attack-surface mapping

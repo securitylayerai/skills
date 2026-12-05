@@ -1,6 +1,6 @@
 ---
-name: redteam-phase-4-supply-chain-and-infra
-description: Phase 4 of a redteam engagement — dependencies, CI/CD pipelines, containers, deployment and infrastructure review. Read-only plus scanner runs. Can run alongside phase 2. Load when asked to "audit dependencies", "review CI/CD security", "check Docker/k8s config", or when continuing an engagement.
+name: security-layer-phase-4-supply-chain-and-infra
+description: Phase 4 of a Security Layer Skills engagement — dependencies, CI/CD pipelines, containers, deployment and infrastructure review. Read-only plus scanner runs. Can run alongside phase 2. Load when asked to "audit dependencies", "review CI/CD security", "check Docker/k8s config", or when continuing an engagement.
 ---
 
 # Phase 4 — Supply chain and infrastructure

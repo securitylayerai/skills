@@ -1,6 +1,6 @@
 ---
-name: redteam-phase-2-static-analysis
-description: Phase 2 of a redteam engagement — line-by-line static review of every first-party file and endpoint. Tools first, then the file-by-file loop with checklists, writing findings as they're found. Read-only. Load when asked to "review the code", "static analysis", or when continuing an engagement after recon.
+name: security-layer-phase-2-static-analysis
+description: Phase 2 of a Security Layer Skills engagement — line-by-line static review of every first-party file and endpoint. Tools first, then the file-by-file loop with checklists, writing findings as they're found. Read-only. Load when asked to "review the code", "static analysis", or when continuing an engagement after recon.
 ---
 
 # Phase 2 — Static analysis (line by line)

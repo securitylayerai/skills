@@ -1,9 +1,9 @@
 ---
-name: redteam
+name: security-layer-skills
 description: Full-depth security review, red team, and penetration testing of any codebase and its apps, backends, APIs, routes, endpoints, workers, dependencies, and deployment. Load when asked to red team, penetration test, pentest, security audit or security scan a repo, map or review an attack surface, find security holes or vulnerabilities, or check every endpoint, route, or file for security issues. Runs phased engagements (recon, line-by-line static review, dynamic testing, supply chain and infrastructure, reporting) with a coverage ledger, severity and confidence calibrated findings, evidence, and a known-traps loop.
 ---
 
-# Redteam
+# Security Layer Skills
 
 A full-depth security review and penetration testing harness for any codebase. It is driven by
 five phase prompts, a knowledge base of specs (one per vulnerability class), checklists,
@@ -32,8 +32,9 @@ pick surface scan.
 
 ## The engagement workspace
 
-All output goes to `engagements/<slug>/` inside this skill directory (or the `output_dir`
-named in the targets file):
+All output goes to `.security-layer/engagements/<slug>/` in the **target repo** (gitignored;
+`output_dir` in the targets file overrides) — runtime data never lives inside the skill. When
+running from a standalone checkout, it defaults to `<target-repo>/.security-layer/engagements/<slug>/` beside the skill:
 
 ```
 engagements/<slug>/
@@ -57,7 +58,7 @@ any of these files — mask per `specs/02-secrets-and-configuration.md`.
 
 | Phase | Run | Produces | Safety |
 |---|---|---|---|
-| 0 Setup | copy + fill `config/targets.example.yaml` | `engagements/<slug>/targets.yaml` | — |
+| 0 Setup | copy + fill `config/targets.example.yaml` | `.security-layer/engagements/<slug>/targets.yaml` | — |
 | 1 Recon | `prompts/phase-1-recon.md` | `attack-surface.md`, ledger seed, defense catalog | read-only |
 | 2 Static | `prompts/phase-2-static-analysis.md` | line-by-line findings | read-only |
 | 3 Dynamic | `prompts/phase-3-dynamic-testing.md` | runtime findings + evidence | authorized environments only |

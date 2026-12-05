@@ -1,4 +1,4 @@
-# Redteam engagement configuration.
+# Security Layer Skills engagement configuration.
 #
 # Copy to engagements/<slug>/targets.yaml and fill in. This file is committed with the
 # engagement output, so NEVER put secret values here — reference where they live

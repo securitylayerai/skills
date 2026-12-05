@@ -1,6 +1,6 @@
 ---
-name: redteam-phase-6-remediation
-description: Phase 6 of a redteam engagement — an engineering agent resolves findings from the findings index. Each finding file is a self-contained work order (reproduce, implement the suggested solution, verify with the acceptance test, update status). Load when asked to fix, resolve, or remediate security findings from an engagement.
+name: security-layer-phase-6-remediation
+description: Phase 6 of a Security Layer Skills engagement — an engineering agent resolves findings from the findings index. Each finding file is a self-contained work order (reproduce, implement the suggested solution, verify with the acceptance test, update status). Load when asked to fix, resolve, or remediate security findings from an engagement.
 ---
 
 # Phase 6 — Remediation (engineering agent)
