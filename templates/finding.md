@@ -92,7 +92,10 @@ and records the deviation and why.>
 
 - **Fix shape:** the pattern to apply and the layer it belongs in (e.g., "scope
   the lookup in the query layer via the existing scoped-find helper", "verify the
-  HMAC over the raw body before parsing").
+  HMAC over the raw body before parsing"). Name the **last trusted decision
+  point** — the latest place the code still knows the caller's authority — and
+  put the fix there: the smallest source change that enforces the invariant,
+  not generic hardening around it.
 - **Per location:** for each entry in *Where*, what changes there — enough to
   start implementing without re-tracing. Where locations share a root cause, one
   helper/base-class fix updates them all.

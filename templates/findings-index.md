@@ -52,6 +52,9 @@ aren't rediscovered as "new" next engagement.>
 
 - **IDs are never reused.** A reopened finding keeps its id; a regression of a
   fixed shape is a new finding that references the old one.
+- **Merge by fingerprint first, then shape.** Two findings sharing a root-cause
+  fingerprint are one finding with all locations — regardless of which lane
+  found them or how the prose is phrased. The shape rollup groups fingerprints.
 - **Status words match the finding files exactly** — the index is a view, not a
   second source of truth. If they disagree, the finding file wins; fix the index.
 - **Every open finding must be in the queue** (or explicitly deferred with a reason

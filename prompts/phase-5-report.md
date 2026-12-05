@@ -28,8 +28,10 @@ its first paragraph of scope. The coverage statement is the report's license.
   mechanism named). This is the verification reserve `specs/00` budgets for.
 - Severity + confidence against `references/severity-and-confidence.md`. Critical
   requires Confirmed (dynamic reproduction) or Likely (complete code trace).
-- Merge duplicates into **one shape-level finding** listing every location (a shape
-  found in 12 controllers is one finding, not twelve).
+- Merge duplicates by **fingerprint** first (same root-cause key = one
+  finding, all locations), then by prose shape, into one shape-level finding
+  listing every location (a shape found in 12 controllers is one finding, not
+  twelve).
 - Suspected findings: complete the trace now, or downgrade to a follow-up.
 - Every finding names its attack, reproduction/trace, fix shape, and regression
   check. Anything missing → back to the finding file, not a workaround in prose.

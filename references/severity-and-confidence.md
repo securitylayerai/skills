@@ -17,6 +17,12 @@ Judge impact at the worst *realistic* case, assuming the attack works as describ
 
 Calibration rules:
 
+- **Comparable-software baseline:** where a meaningful comparable exists
+  (similar product, same framework defaults), note what security trade-offs it
+  accepts — use it to calibrate effort and severity, **never to dismiss a
+  demonstrated finding**; a shared defect pattern that has mattered in
+  practice strengthens the finding. Omit when no meaningful comparable exists.
+
 - **Scope multipliers:** the same flaw is worse where more attackers can reach it —
   unauthenticated > authenticated > staff-only > internal-only. Same flaw, different
   severity by position.
