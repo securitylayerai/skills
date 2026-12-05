@@ -11,10 +11,12 @@ Install lines are HomeKit-style (`brew`); adapt per platform. Pin versions in CI
 
 | Tool | Use | Notes |
 |---|---|---|
-| `gitleaks` | tree + git history secret scan | `gitleaks detect --source . --log-opts="--all" --report-path …/gitleaks.json` (history: `--log-opts="--all"`; tree only: omit) |
-| `trufflehog` | deeper verification of found creds | `trufflehog git file://.` - slower; can verify provider-side |
+| `gitleaks` | tree + git history secret scan | `gitleaks detect --source . --redact --no-banner --log-opts="--all" --report-path …/gitleaks.json` (history: `--log-opts="--all"`; tree only: omit). **Always `--redact`.** |
+| `trufflehog` | deeper detectors | `trufflehog git file://. --json --no-verification > …/trufflehog.jsonl`, read only via `jq` on the `Redacted` field - never print `Raw`. Provider verification only when `targets.yaml` authorizes it. |
 
-Procedure and triage: `playbooks/secrets-sweep.md`.
+Secret scanners never print full credential values to the terminal: redaction on,
+reports written to `tool-output/` and read only through the masked summaries in
+`playbooks/secrets-sweep.md` (procedure, masking helper, and triage).
 
 ## SAST
 
@@ -45,9 +47,9 @@ Reachability triage: `specs/14` - a CVE without a reachable path is upgrade hygi
 
 | Tool | Use | Notes |
 |---|---|---|
-| `trivy` | image vulns + secrets + misconfig | `trivy image --scanners vuln,secret,misconfig <image>`; also `trivy config` for IaC (Dockerfile, k8s, helm) |
+| `trivy` | image vulns + secrets + misconfig | `trivy image --scanners vuln,secret,misconfig --format json --output …/trivy.json <image>` (trivy masks secret matches); also `trivy config` for IaC (Dockerfile, k8s, helm) |
 | `grype` | image vulns | alternative to trivy |
-| `docker history --no-trunc <image>` | build-secret leak check | manual read of ARG/ENV lines |
+| `docker history --no-trunc <image>` | build-secret leak check | ARG/ENV lines only, values masked - command in `playbooks/secrets-sweep.md` |
 
 ## Dynamic
 
@@ -70,6 +72,8 @@ Reachability triage: `specs/14` - a CVE without a reachable path is upgrade hygi
 ## Discipline
 
 - Rate-limit every network tool (rules of engagement, `specs/00`).
+- Secret values never reach tool output: scanners redact, greps mask
+  (`playbooks/secrets-sweep.md` § "Credential handling rule").
 - Tools never write findings directly - humans/agents verify taint and write the
   finding with evidence.
 - Tool versions recorded in the engagement log (reproducibility).

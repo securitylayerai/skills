@@ -3,37 +3,81 @@
 **Spec:** `specs/02` · **Safety:** read-only by design; verifying a found credential
 is a decision, not a reflex (record it in the engagement log).
 
+## Credential handling rule (read first)
+
+Secret values never enter tool output, the conversation, or any engagement file.
+Every command in this playbook is written so that it prints **locations and
+masked values only**:
+
+- Scanners run with redaction on (`gitleaks --redact`) or write to a file that
+  is only ever read through a masking filter (trufflehog → `jq` keeping the
+  `Redacted` field, never `Raw`/`RawV2`).
+- Hand greps print `file:line` plus a first-4/last-4 mask - never the match.
+- Raw scanner reports in `tool-output/` are not `cat`-ed, opened, or pasted.
+  Triage works from the redacted summaries below. If a full value is genuinely
+  needed (authorized validity check), the human operator reads it directly -
+  the agent does not.
+- If a command would print a full value (a tool without a redact mode, an
+  unfamiliar output format), don't run it - use the masked variant or stop and
+  ask.
+
+The masking helper used below (first 4 + last 4, per `specs/02`):
+
+```bash
+mask() { awk -F: '{v=$NF; if (length(v)>8) v=substr(v,1,4)"…"substr(v,length(v)-3); else v="••••"; $NF=v; print}' OFS=:; }
+```
+
 ## The sweep
 
 1. **Tree scan** - current working copy, all files:
 
 ```bash
-gitleaks detect --source . --report-path tool-output/gitleaks.json
-# or: trufflehog filesystem . --only-verified=false
+gitleaks detect --source . --redact --no-banner --report-path tool-output/gitleaks.json
+jq -r '.[] | "\(.File):\(.StartLine)  \(.RuleID)"' tool-output/gitleaks.json
 ```
 
 2. **History scan** - every commit, every branch (the part teams forget):
 
 ```bash
-gitleaks detect --source . --log-opts="--all" --report-path tool-output/gitleaks-history.json
-# or: trufflehog git file://.  (also scans refs)
+gitleaks detect --source . --redact --no-banner --log-opts="--all" --report-path tool-output/gitleaks-history.json
+jq -r '.[] | "\(.Commit[0:10]) \(.File):\(.StartLine)  \(.RuleID)"' tool-output/gitleaks-history.json
 ```
 
-3. **Client bundles** - built frontend output (build the app if needed):
+Alternative (deeper detectors): trufflehog, output to file, read only through
+the redacting filter:
 
 ```bash
-grep -rEoh "(sk_live_[a-zA-Z0-9]+|AKIA[0-9A-Z]{16}|ghp_[A-Za-z0-9]{36}|xox[baprs]-[A-Za-z0-9-]+|AIza[0-9A-Za-z_-]{35})" dist/ | sort | uniq -c
-# plus: *.map files present? open one and skim for keys/paths
+trufflehog git file://. --json --no-update --no-verification > tool-output/trufflehog.jsonl 2>/dev/null
+jq -r '[.DetectorName, (.SourceMetadata.Data.Git.file // .SourceMetadata.Data.Filesystem.file), (.SourceMetadata.Data.Git.line|tostring), .Redacted] | @tsv' tool-output/trufflehog.jsonl
+```
+
+Provider verification stays off (`--no-verification`)
+unless `targets.yaml` authorizes validity checks - verification sends the found
+credential to the provider.
+
+3. **Client bundles** - built frontend output (build the app if needed). Print
+   locations with masked values, never the raw match:
+
+```bash
+grep -rEon "(sk_live_[a-zA-Z0-9]+|AKIA[0-9A-Z]{16}|ghp_[A-Za-z0-9]{36}|xox[baprs]-[A-Za-z0-9-]+|AIza[0-9A-Za-z_-]{35})" dist/ | mask
+# plus: *.map files present? list them (ls dist/**/*.map); grep them with the same | mask
 ```
 
 4. **Image history** (if images are built in phase 4):
 
 ```bash
-docker history --no-trunc <image>    # look for ARG/ENV lines carrying secrets
-trivy image --scanners secret <image>
+# ENV/ARG lines only, values masked
+docker history --no-trunc --format '{{.CreatedBy}}' <image> | grep -E '(ENV|ARG) ' \
+  | sed -E 's/=([^ ]{4})[^ ]{1,}([^ ]{4})/=\1…\2/g; s/=([^ ]{1,8})( |$)/=••••\2/g'
+# trivy masks secret matches in its own output; keep JSON in tool-output/
+trivy image --scanners secret --format json --output tool-output/trivy-secrets.json <image>
+jq -r '.Results[]? | .Target as $t | .Secrets[]? | "\($t):\(.StartLine)  \(.RuleID)"' tool-output/trivy-secrets.json
 ```
 
 ## Pattern families (when grepping by hand)
+
+Always `grep -rEon '<pattern>' <path> | mask` - never plain `grep` or `-o` without
+the mask.
 
 ```
 AWS:          AKIA[0-9A-Z]{16}
