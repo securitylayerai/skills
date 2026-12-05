@@ -42,7 +42,8 @@ description: Phase 4 of a Security Layer Skills engagement - dependencies, CI/CD
 10. **Scan built images** where the environment allows (trivy/grype: vulns +
     secrets) - the image is the deployable truth, not the manifest.
 11. **Image history for build secrets** (`docker history` on images the repo
-    builds).
+    builds, run through the masking command in `playbooks/secrets-sweep.md` -
+    raw history output can print secret values).
 
 ### Deployment and infrastructure (`specs/15`)
 
