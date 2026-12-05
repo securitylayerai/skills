@@ -1,0 +1,95 @@
+name: Skill security scan
+
+# Runs Snyk Agent Scan over the skill on every PR that changes it.
+# skills.sh audits a skill with the same scanner and keeps the first result
+# it sees, so a version that fails here must never reach main.
+#
+# The free Snyk tier has a daily scan limit, so the scan only runs when the
+# PR changes skills/ or this workflow; other PRs pass the check without
+# spending a scan. Content reaching main was already scanned in its PR, so
+# pushes to main are not re-scanned. Run it by hand with workflow_dispatch.
+# Snyk's analysis API being unavailable or out of quota (X007) does not
+# block the merge: the job passes with a warning annotation saying the skill
+# was NOT scanned. Real findings (W007, W011, E-codes, ...) still fail it.
+#
+# Required: repo secret SNYK_TOKEN (https://app.snyk.io/account -> API Token).
+# Branch protection on main requires the "snyk-agent-scan" check to pass.
+
+on:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: skill-scan-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  snyk-agent-scan:
+    name: snyk-agent-scan
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+
+      - name: Decide whether the skill changed
+        id: changes
+        env:
+          EVENT: ${{ github.event_name }}
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+        run: |
+          if [ "$EVENT" != "pull_request" ]; then
+            echo "scan=true" >> "$GITHUB_OUTPUT"; exit 0
+          fi
+          changed=$(git diff --name-only "$BASE_SHA" "$HEAD_SHA" -- skills/ .github/workflows/skill-scan.yml)
+          if [ -n "$changed" ]; then
+            echo "Skill files changed:"; echo "$changed"
+            echo "scan=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "No changes under skills/ - skipping the scan."
+            echo "scan=false" >> "$GITHUB_OUTPUT"
+          fi
+
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+        if: steps.changes.outputs.scan == 'true'
+        with:
+          enable-cache: false
+
+      - name: Check for SNYK_TOKEN
+        if: steps.changes.outputs.scan == 'true'
+        env:
+          SNYK_TOKEN: ${{ secrets.SNYK_TOKEN }}
+        run: |
+          if [ -z "$SNYK_TOKEN" ]; then
+            echo "::error::SNYK_TOKEN is not available. Add it as a repository secret. PRs from forks don't receive secrets; a maintainer must re-run the scan from a branch in this repo."
+            exit 1
+          fi
+
+      # 0.5.x reports the same issue codes skills.sh shows (W007, W011, ...).
+      # --ci exits 1 when any issue or scan failure remains.
+      # --ignore-issues-codes X007: an unreachable/out-of-quota analysis API
+      # is not a finding, so it doesn't fail CI (warned about below).
+      # --dangerously-run-mcp-servers is required with --ci in non-interactive
+      # runs; this runner has no MCP servers configured, and only the skill
+      # path below is scanned.
+      - name: Scan skill
+        if: steps.changes.outputs.scan == 'true'
+        env:
+          SNYK_TOKEN: ${{ secrets.SNYK_TOKEN }}
+        run: |
+          set -o pipefail
+          uvx snyk-agent-scan@0.5.17 \
+            --ci \
+            --ignore-issues-codes X007 \
+            --dangerously-run-mcp-servers \
+            --print-full-descriptions \
+            skills/SKILL.md 2>&1 | tee scan-output.txt
+          if grep -q "X007" scan-output.txt; then
+            echo "::warning title=Skill NOT scanned::Snyk Agent Scan could not analyze the skill (X007: analysis API unavailable or daily limit reached). The check passed without a security scan - re-run it later from the Actions tab."
+          fi
