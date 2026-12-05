@@ -65,12 +65,13 @@ rules_of_engagement:             # defaults and full rules in specs/00-methodolo
   # per-host overrides if a playbook needs them:
   # noise_overrides:
   #   api.example.com: { requests_per_second: 5, burst: 10 }
-  budget:                       # planning targets w/ forced wrap-up (specs/00);
-                                #   USD caps live where metering lives — set them
-                                #   in your harness/provider, not here
-    max_turns: ""               # roughly observable by the engagement; blank = none
-    # scope is the real budget: files-at-depth in the ledger — the cheapest way
-    # to cut spend is surface-scan mode or fewer deep lanes, not a number here
+  budget:                       # in agent invocations — the unit the engagement
+                                #   can actually count (specs/00); reserves come
+                                #   first; USD caps live in your harness/provider
+    max_agent_invocations: ""  # lanes + critic + verifier calls; blank = none
+    # scope is the other real budget: files-at-depth in the ledger — the
+    # cheapest way to cut spend is surface-scan mode or fewer deep lanes
+    # an over-budget run ends incomplete with an exact reason, never silently
   test_data_prefix: redteam-     # every record this engagement creates starts with this
   destructive_payloads: never   # never | staging-only | authorized (never in prod)
   payment_testing: test-cards-only

@@ -107,21 +107,35 @@ doesn't need re-sending.
 **Budgets and forced wrap-up.**
 
 The skill controls *work*; the harness controls *spend*. The engagement's
-budget knobs are the ones it can actually observe: **scope** (files-at-depth
-in the ledger — the real budget; surface-scan mode and lane count are how you
-spend less) and **turns** (roughly observable, set in `targets.yaml`). Near
-the limit, the phase enters **forced wrap-up**: stop opening new surfaces and
-new probes, land the conclusions already in hand, write findings and coverage
-state honestly, and hand off. A wrap-up overrides every "keep exploring"
-instruction in the phase prompts; the ledger records budget state so a resumed
-engagement picks up where wrap-up left off. What survives is the record — an
-unfinished surface is `pending` in the ledger, never silently dropped.
+budget is denominated in **agent invocations** — the unit the parent can
+actually count: one lane ≈ one invocation, plus the coverage-critic pass and
+the verification calls (one or two per surviving Critical/High). Scope is the
+other real lever (files-at-depth in the ledger; surface-scan mode and lane
+count are how you spend less). USD cost is managed where it is metered
+(harness/provider caps); the skill never converts tokens to dollars — it makes
+cost *predictable* (scope discipline, run-report estimates), not *enforced*.
 
-USD cost is managed where it is metered — the operator's harness or provider
-spend caps. The skill never converts tokens to dollars: it makes cost
-*predictable* (scope discipline, stop rules, run-report token estimates), not
-*enforced*. Never re-introduce a `max_cost_usd` field — it would require
-assuming a model and its rates, which the skill deliberately doesn't know.
+Reserve-first spending: before launching lanes, reserve the coverage-critic
+pass and the verification reserve (~30% of balance when in doubt); never
+spend reserves on more lanes. If the remaining budget cannot fund a lane plus
+its reserved share, launch no lane. Near the limit, the phase enters
+**forced wrap-up**: stop opening new surfaces and new probes, land the
+conclusions already in hand, write findings and coverage state honestly, and
+hand off. A wrap-up overrides every "keep exploring" instruction in the
+phase prompts; the ledger records budget state so a resumed engagement picks
+up where wrap-up left off. What survives is the record — an unfinished
+surface is `pending` in the ledger, never silently dropped.
+
+**Terminal states.** An engagement ends in exactly one of two states, never
+mid-phase: **complete** (all artifacts written, findings validated, coverage
+statement computed from the ledger) or **incomplete**, recorded in the
+engagement log with an exact reason code —
+`budget_cannot_reserve_critic_and_verification`,
+`validation_budget_exhausted`, `environment_unavailable`,
+`operator_input_required`, or a specific named blocker. An incomplete run
+discloses its gap in the report's first paragraph; unvalidated candidates
+stay linked to their ledger units with the unresolved reason — never
+presented as findings. Never exceed a set budget silently.
 
 **Secrets.** Findings and evidence mask secrets (first 4 + last 4 characters). Found
 credentials are verified only to the extent `targets.yaml` authorizes (existence, not
