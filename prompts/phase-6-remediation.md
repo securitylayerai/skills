@@ -44,19 +44,27 @@ One finding at a time. Verified before the next.
    this phase is normal development inside the target, just driven by a work
    order.
 
-4. **Verify with the acceptance test.** Re-run the reproduction steps: the proof
-   observation must flip to the fixed behavior. Where the repo takes tests, add
-   the regression check the finding names — asserting the defense (the attack is
-   refused), never the implementation. Run the repo's suite for what you touched.
+4. **Verify with the acceptance test — then record the retest outcome.** Re-run
+   the reproduction steps: the proof observation must flip to the fixed
+   behavior. Where the repo takes tests, add the regression check the finding
+   names — asserting the defense (the attack is refused), never the
+   implementation. Run the repo's suite for what you touched. Then update the
+   finding's **Retest** field with the outcome and date:
+   - `fixed` — the acceptance test passes; status → `verified`
+   - `still-reproducible` — the proof observation persists; status stays
+     `fix-ready`, record what was observed on re-run, iterate (the fix
+     didn't land or missed a branch)
+   - `cannot-confirm` — the retest couldn't run (environment gone, data
+     changed); record why; status stays `fix-ready` with the blocker noted
+   Original evidence and the original reproduction are **never replaced** —
+   each retest appends (date, outcome, observation). A finding may cycle
+   `still-reproducible → fix → fixed`; the history is the point.
 
-5. **Update the finding file**: status → `verified`, append `## Resolution`
-   (date, what changed, deviations). Update the INDEX row. Never delete evidence.
-
-6. **Known trap.** The shape's entry in `references/known-traps.md` (in the skill
+5. **Known trap.** The shape's entry in `references/known-traps.md` (in the skill
    repo) must exist and match the fix — it lands in the same PR as the fix. This
    is what stops the shape from being rebuilt.
 
-7. **Re-check related findings** the verification section names — fixes interact,
+6. **Re-check related findings** the verification section names — fixes interact,
    and one finding's fix can break another's defense.
 
 ## Rules
@@ -82,6 +90,8 @@ One finding at a time. Verified before the next.
 - [ ] Flaw reproduced (or statically confirmed) before fixing
 - [ ] Suggested solution implemented — or deviation recorded
 - [ ] Acceptance test passes; regression check added where the repo takes tests
+- [ ] Retest field updated: fixed / still-reproducible (iterate) / cannot-confirm
+      (blocker noted) — original evidence never replaced, retests append
 - [ ] Finding file: status + Resolution note; INDEX row updated
 - [ ] Known-trap entry exists and matches the fix
 - [ ] One commit referencing the finding id
