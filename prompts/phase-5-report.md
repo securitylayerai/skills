@@ -49,13 +49,21 @@ rollup (one helper fix resolving five findings beats five PRs — surface it), a
 the follow-ups section. Derived from the finding files — nothing new is decided
 here, only organized.
 
-### 5. Update `references/known-traps.md`
+### 5. Enrich findings with ownership
+
+For each finding, attach who last touched the affected code —
+`git log --format='%an' --since='6 months ago' -- <finding's files>` —
+recent committers recorded in the finding's front matter and the INDEX's
+owner column. Findings route to people who know the code; the retest loop
+and the roadmap both use it. Cheap, read-only, worth doing before handover.
+
+### 6. Update `references/known-traps.md`
 
 Every confirmed finding adds its **shape** — one line for the shape, the rule new
 code must follow, the check that proves it. Same PR as the eventual fix or when its
 story is filed; never "later". Format is at the top of that file.
 
-### 6. Deliver
+### 7. Deliver
 
 - Notify per `notify_on_critical` if any Critical is open.
 - Hand over: report path, **`findings/INDEX.md` as the work queue** (each finding

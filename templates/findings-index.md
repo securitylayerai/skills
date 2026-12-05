@@ -15,11 +15,11 @@ Each finding file is a self-contained work order: impact, detailed spec, steps t
 reproduce, suggested solution, acceptance test. Resolution workflow:
 `prompts/phase-6-remediation.md`.
 
-| ID | Sev | Conf | Title | Spec | Status | Primary location |
-|----|-----|------|-------|------|--------|------------------|
-| F-001 | Critical | Confirmed | Contact import reads any tenant's rows | specs/04 § object level | verified | app/services/import.rb:41 |
-| F-002 | High | Likely | Sort param concatenated into SQL | specs/05 § SQL | open | apps/api/routes/items.ts:88 |
-| F-007 | High | Likely | …shares F-002's shape | specs/05 § SQL | open | apps/api/routes/users.ts:120 |
+| ID | Sev | Conf | Title | Spec | Status | Primary location | Owner (committers) |
+|----|-----|------|-------|------|--------|------------------|--------------------|
+| F-001 | Critical | Confirmed | Contact import reads any tenant's rows | specs/04 § object level | verified | app/services/import.rb:41 | jane, kimo |
+| F-002 | High | Likely | Sort param concatenated into SQL | specs/05 § SQL | open | apps/api/routes/items.ts:88 | |
+| F-007 | High | Likely | …shares F-002's shape | specs/05 § SQL | open | apps/api/routes/users.ts:120 | |
 
 <Rows sorted: severity desc, then exploit ease, then id. Every finding appears —
 including Info/follow-ups, in their own trailing section if preferred.>

@@ -30,6 +30,11 @@ One finding at a time. Verified before the next.
    first — a work order that can't be executed is a bug in the report; record it.
 
 2. **Reproduce before fixing.**
+   - **Check git history first:** has a fix already landed on the finding's
+     files since the engagement date? (`git log --oneline <engagement-date>..HEAD
+     -- <files>`.) If a plausible fix is there, verify it against this
+     finding's proof observation — if it holds, the retest outcome is `fixed`
+     with the commit named, and no code is needed. Don't re-fix what's fixed.
    - Dynamic findings: run the reproduction steps against the same environment the
      finder used (or record why static verification is used instead — e.g., the
      environment is gone).

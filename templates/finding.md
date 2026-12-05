@@ -20,6 +20,8 @@ shape-level finding listing all locations.
 - **Spec:** specs/<NN>-<name>.md § <section>
 - **Status:** open | in-progress | fix-ready | verified | accepted-risk | false-positive
 - **Found in phase:** 2 static | 3 dynamic | 4 supply-chain
+- **Recent committers:** <names from `git log --format='%an' -- <files>` —
+  phase 5 enrichment; who knows this code>
 - **Blocks:** <finding ids that must be resolved first, if any>
 
 ## Impact — the attack
