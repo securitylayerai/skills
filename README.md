@@ -96,16 +96,40 @@ skill:
 
 ## What's inside
 
-19 vulnerability-class specs (authorization & tenancy, injection, payments
-& races, sessions & CSRF, SSRF, uploads, secrets, crypto, supply chain,
-infrastructure, AI/LLM, memory safety & local IPC, …) · 3 review checklists
-· 6 dynamic-testing playbooks · 6 phase prompts (standalone-runnable) · 5
-output templates (finding work orders, findings index, defense catalog,
-report, coverage ledger) · a calibration rubric with severity/confidence rules ·
-an OWASP Top 10 / API Top 10 / ASVS / WSTG mapping · 27 seeded known-trap
-shapes · the findings validator.
+Start at [`skills/SKILL.md`](skills/SKILL.md) — it routes everything. The map:
 
-Start at [`skills/SKILL.md`](skills/SKILL.md) — it routes everything.
+### Vulnerability-class specs · [skills/specs/](skills/specs/) · 19
+
+| Spec | What it covers |
+|---|---|
+| [`00 · Methodology`](skills/specs/00-methodology.md) | the coverage model, depth rubric, rules of engagement, budgets & terminal states |
+| [`01 · Recon & attack surface`](skills/specs/01-recon-attack-surface.md) | entry-point inventory, per-repo trust model, route discovery, priorities |
+| [`02 · Secrets & configuration`](skills/specs/02-secrets-and-configuration.md) | committed secrets, pattern families, the unset-env-flag trap |
+| [`03 · Authentication`](skills/specs/03-authentication.md) | login flows, recovery proofs, account adoption, tokens & service auth |
+| [`04 · Authorization & tenancy`](skills/specs/04-authorization-and-tenancy.md) | IDOR, roles, tenant isolation, flows that grant or transfer access |
+| [`05 · Injection`](skills/specs/05-injection.md) | SQL, command, SSTI, deserialization, prototype pollution, ReDoS |
+| [`06 · API & route security`](skills/specs/06-api-and-route-security.md) | route hygiene, webhooks, GraphQL, rate limits, method semantics |
+| [`07 · Sessions, tokens & CSRF`](skills/specs/07-sessions-tokens-csrf.md) | cookies, cross-site writes, JWT, OAuth state, login redirects |
+| [`08 · Files & path traversal`](skills/specs/08-file-handling-and-path-traversal.md) | uploads, serving, traversal payload families, archives |
+| [`09 · SSRF & outbound calls`](skills/specs/09-ssrf-and-outbound-calls.md) | user URLs to server fetches, internal targets, redirect chains |
+| [`10 · Data exposure & privacy`](skills/specs/10-data-exposure-and-privacy.md) | over-fetching, error leakage, PII, logging, cache tenancy |
+| [`11 · Business logic & races`](skills/specs/11-business-logic-and-race-conditions.md) | money & prices, workflow, one-time values, TOCTOU |
+| [`12 · Frontend & client-side`](skills/specs/12-frontend-and-client-side.md) | XSS sinks, CSP, postMessage, client storage |
+| [`13 · Cryptography`](skills/specs/13-cryptography.md) | password storage, randomness, constant-time compares, key management |
+| [`14 · Supply chain`](skills/specs/14-dependencies-and-supply-chain.md) | dependencies with reachability triage, CI/CD, images, lockfile integrity |
+| [`15 · Infrastructure & deployment`](skills/specs/15-infrastructure-and-deployment.md) | Dockerfiles, helm values, headers, proxy trust, TLS |
+| [`16 · AI & LLM integrations`](skills/specs/16-ai-and-llm-integrations.md) | prompt injection, tool authorization, consent, cost bounds |
+| [`17 · Reporting & remediation`](skills/specs/17-reporting-and-remediation.md) | report structure, calibration, re-test protocol |
+| [`18 · Memory safety & binary`](skills/specs/18-memory-safety-and-binary.md) | native code, shipped binaries, desktop/mobile/local IPC |
+
+### The rest of the kit
+
+- **Phase prompts** — [skills/prompts/](skills/prompts/) — standalone-runnable: [1 recon](skills/prompts/phase-1-recon.md) · [2 static](skills/prompts/phase-2-static-analysis.md) · [3 dynamic](skills/prompts/phase-3-dynamic-testing.md) · [4 supply chain & infra](skills/prompts/phase-4-supply-chain-and-infra.md) · [5 report](skills/prompts/phase-5-report.md) · [6 remediation](skills/prompts/phase-6-remediation.md)
+- **Dynamic-testing playbooks** — [skills/playbooks/](skills/playbooks/): [two-account authz](skills/playbooks/two-account-authz.md) · [injection probes](skills/playbooks/injection-probes.md) · [session & CSRF probes](skills/playbooks/session-and-csrf-probes.md) · [race conditions](skills/playbooks/race-conditions.md) · [API discovery & fuzzing](skills/playbooks/api-discovery-and-fuzzing.md) · [secrets sweep](skills/playbooks/secrets-sweep.md)
+- **Review checklists** — [skills/checklists/](skills/checklists/): [per-file, line by line](skills/checklists/file-review.md) · [per-endpoint attack matrix](skills/checklists/endpoint-review.md) · [repo hygiene](skills/checklists/repo-hygiene.md)
+- **Output templates** — [skills/templates/](skills/templates/): [finding work order](skills/templates/finding.md) · [findings index](skills/templates/findings-index.md) · [defense catalog](skills/templates/defense-catalog.md) · [report](skills/templates/report.md) · [coverage ledger](skills/templates/coverage-ledger.md)
+- **References** — [skills/references/](skills/references/): [severity & confidence rubric](skills/references/severity-and-confidence.md) · [standards mapping — OWASP Top 10 / API Top 10 / ASVS / WSTG](skills/references/standards-mapping.md) · [stack guides & safe twins](skills/references/stack-guides.md) · [known traps — 27 seeded shapes](skills/references/known-traps.md)
+- **Tools** — [skills/tools/](skills/tools/): [scanner toolchain catalog](skills/tools/toolchain.md) · [findings validator](skills/tools/validate-findings.cjs) (zero-dependency Node)
 
 ## Installation
 
